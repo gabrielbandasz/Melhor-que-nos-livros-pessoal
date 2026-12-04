@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 — Pelos meus olhos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Pinyon+Script&family=Marcellus&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #fdf4e7;
+  --cream-dark: #f5e8d0;
+  --parchment: #ede0c4;
+  --ink: #1a0f08;
+  --ink-soft: #3d2416;
+  --ink-faint: #7a5a42;
+  --rose: #a0403a;
+  --rose-mid: #c06860;
+  --rose-light: #d9928c;
+  --rose-blush: #f0d5d2;
+  --gold: #a07830;
+  --gold-light: #c9a660;
+  --gold-pale: #e8d5a8;
+  --wine: #2a0e0b;
+  --wine-2: #4a1a18;
+}
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: #120800;
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, #2a1208 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 80% 90%, #160800 0%, transparent 60%),
+    #120800;
+}
+main { position: relative; z-index: 1; }
+
+#prog { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 50;
+  background: linear-gradient(90deg, var(--gold), var(--rose-light)); }
+.back {
+  position: fixed; top: 12px; left: 12px; z-index: 50;
+  font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold-light); text-decoration: none;
+  padding: 8px 12px; border: 1px solid rgba(201,166,96,.3); border-radius: 2px;
+  background: rgba(18,8,0,.65); backdrop-filter: blur(6px);
+  transition: opacity .4s ease;
+}
+.back.hide { opacity: 0; pointer-events: none; }
+
+/* ───────── COVER ───────── */
+.cover {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 80px 28px 60px; position: relative; overflow: hidden;
+}
+.cover::before {
+  content: ''; position: absolute; top: 38%; left: 50%; width: 520px; height: 520px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(181,83,74,.22) 0%, transparent 68%);
+  pointer-events: none;
+}
+.c-kicker { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--gold-light); opacity: .8; margin-bottom: 26px; position: relative; }
+.c-year { font-family: 'Marcellus', serif; font-size: clamp(76px, 24vw, 128px); line-height: 1;
+  color: var(--cream); letter-spacing: 4px; position: relative; }
+.c-sub { font-family: 'Pinyon Script', cursive; font-size: clamp(38px, 11vw, 58px); color: var(--rose-light);
+  line-height: 1.1; margin-top: 4px; position: relative; }
+.c-line { width: 56px; height: 1px; margin: 28px auto; position: relative;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent); }
+.c-tag { font-style: italic; font-weight: 300; font-size: clamp(16px, 4.4vw, 19px); line-height: 1.8;
+  color: rgba(253,244,231,.62); max-width: 290px; position: relative; }
+.pov { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold-light); opacity: .75; margin-top: 22px; position: relative; }
+.c-hint { position: absolute; bottom: 28px; left: 0; right: 0; font-family: 'Jost', sans-serif;
+  font-weight: 300; font-size: 9px; letter-spacing: 3.5px; text-transform: uppercase;
+  color: rgba(253,244,231,.4); animation: bob 2.6s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); opacity: .35; } 50% { transform: translateY(6px); opacity: .7; } }
+
+/* ───────── TOC ───────── */
+.toc { padding: 40px 28px 70px; max-width: 460px; margin: 0 auto; text-align: center; }
+.toc h3 { font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 34px; color: var(--rose-light); margin-bottom: 22px; }
+.toc ul { list-style: none; }
+.toc li { border-bottom: 1px solid rgba(201,166,96,.14); }
+.toc li:first-child { border-top: 1px solid rgba(201,166,96,.14); }
+.toc a { display: flex; align-items: baseline; gap: 14px; padding: 13px 4px; text-decoration: none; text-align: left; }
+.t-k { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 8.5px; letter-spacing: 2.6px;
+  text-transform: uppercase; color: var(--gold-light); opacity: .8; width: 78px; flex-shrink: 0; }
+.t-t { font-style: italic; font-size: clamp(16px, 4.3vw, 18px); color: rgba(253,244,231,.82); line-height: 1.4; }
+
+/* ───────── DIVIDER (transição entre lembranças) ───────── */
+.divider {
+  min-height: 78vh; min-height: 78svh; display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 90px 28px; position: relative;
+  background: linear-gradient(180deg, transparent 0%, var(--wine) 22%, var(--wine-2) 50%, var(--wine) 78%, transparent 100%);
+}
+.d-kicker { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--gold-light); opacity: .8; }
+.d-numeral { font-family: 'Marcellus', serif; font-size: clamp(96px, 30vw, 150px); line-height: 1.05;
+  color: transparent; -webkit-text-stroke: 1px rgba(201,166,96,.55); margin: 6px 0 2px; }
+.d-date { font-family: 'Pinyon Script', cursive; font-size: clamp(26px, 7.5vw, 34px); color: var(--rose-light); margin-bottom: 8px; }
+.d-title { font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(23px, 6.6vw, 32px);
+  color: var(--cream); line-height: 1.3; max-width: 330px; margin: 0 auto; }
+.d-line { width: 46px; height: 1px; margin: 24px auto 0; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); }
+.divider .pov { margin-top: 18px; }
+
+/* ───────── PAPER (a página) ───────── */
+.paper-wrap { padding: 0 12px 90px; }
+.paper {
+  width: min(520px, 100%); margin: 0 auto; position: relative;
+  background: var(--cream); border-radius: 2px;
+  padding: 44px 26px 52px 50px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.4), 0 12px 40px rgba(0,0,0,.6), inset 0 0 80px rgba(160,120,48,.04);
+}
+.paper::before { content: ''; position: absolute; top: 0; left: -2px; right: -2px; height: 4px;
+  background: linear-gradient(90deg, #5c3a18, #8b6030, #5c3a18); border-radius: 2px 2px 0 0; }
+.paper::after { content: ''; position: absolute; top: 0; bottom: 0; left: 36px; width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(160,80,70,.14) 6%, rgba(160,80,70,.14) 94%, transparent); }
+
+.paper p { font-size: clamp(17px, 4.5vw, 19.5px); line-height: 1.95; color: var(--ink-soft); margin-bottom: 14px; }
+.paper p.beat { font-style: italic; color: var(--ink); margin-bottom: 9px; }
+.paper p.first::first-letter { font-family: 'Marcellus', serif; font-size: 3.4em; font-weight: 400;
+  color: var(--rose); float: left; line-height: .76; margin: 8px 10px 0 0; }
+.paper strong { font-weight: 600; color: var(--ink); }
+.paper p.highlight { font-family: 'Pinyon Script', cursive; font-style: normal; font-size: clamp(27px, 7.4vw, 34px);
+  color: var(--rose); text-align: center; line-height: 1.5; margin: 26px -6px;
+  padding: 14px 10px; border-top: 1px solid rgba(160,120,48,.25); border-bottom: 1px solid rgba(160,120,48,.25); }
+.paper p.highlight strong { font-weight: 400; color: var(--rose); }
+
+/* citações dos capítulos antigos */
+.cite { margin: 24px 0 26px; padding: 16px 18px 8px 20px; position: relative;
+  background: linear-gradient(135deg, rgba(232,213,168,.38), rgba(245,232,208,.5));
+  border-left: 3px solid var(--gold-light); border-radius: 0 4px 4px 0; }
+.cite-label { display: block; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 8px;
+  letter-spacing: 2.8px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.cite p { font-style: italic; font-size: clamp(18px, 4.8vw, 21px); color: var(--ink); line-height: 1.7; margin-bottom: 8px; }
+
+/* fotos reais */
+.polaroid { width: 80%; margin: 28px auto 30px; background: #fffdf8; padding: 10px 10px 12px;
+  box-shadow: 0 8px 22px rgba(26,15,8,.28), 0 1px 3px rgba(26,15,8,.2); --r: -1.4deg; }
+.polaroid:nth-of-type(even) { --r: 1.3deg; }
+.polaroid .ph img { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: cover; }
+.polaroid figcaption { font-family: 'Pinyon Script', cursive; font-size: 22px; color: var(--rose);
+  text-align: center; padding-top: 10px; line-height: 1.2; }
+
+.orn { text-align: center; color: var(--gold-light); letter-spacing: 8px; font-size: 11px; margin-top: 34px; opacity: .8; }
+
+/* ───────── CARTA FINAL ───────── */
+.part.letter .divider {
+  background: linear-gradient(180deg, transparent 0%, #200806 20%, #5a1d1a 52%, #200806 80%, transparent 100%);
+}
+.part.letter .d-numeral { -webkit-text-stroke: 1px rgba(217,146,140,.6); }
+.part.letter .paper { background: linear-gradient(180deg, #fbf0dc, #f5e6c8);
+  box-shadow: 0 2px 6px rgba(0,0,0,.4), 0 16px 50px rgba(0,0,0,.65), inset 0 0 0 9px #f5e6c8, inset 0 0 0 10px rgba(160,120,48,.45), inset 0 0 90px rgba(160,120,48,.08); }
+.part.letter .paper p { font-size: clamp(18px, 4.7vw, 20.5px); }
+.salutation { font-family: 'Pinyon Script', cursive !important; font-size: clamp(40px, 11vw, 52px) !important;
+  color: var(--rose) !important; line-height: 1.2 !important; margin-bottom: 18px !important; }
+.signature { text-align: center; margin-top: 38px; padding-top: 22px; border-top: 1px solid rgba(160,120,48,.25); }
+.sig-1 { font-family: 'Pinyon Script', cursive; font-size: 32px; color: var(--ink-soft); }
+.sig-2 { font-family: 'Pinyon Script', cursive; font-size: clamp(54px, 15vw, 70px); color: var(--rose); line-height: 1.1; margin-top: 2px; }
+.sig-heart { color: var(--rose-light); font-size: 22px; margin-top: 6px; }
+
+/* ───────── FIM ───────── */
+.end { text-align: center; padding: 70px 28px 110px; }
+.end .e-year { font-family: 'Marcellus', serif; font-size: 13px; letter-spacing: 6px; color: var(--gold-light); opacity: .85; }
+.end .e-script { font-family: 'Pinyon Script', cursive; font-size: clamp(30px, 8.5vw, 40px); color: var(--rose-light);
+  margin: 18px auto 30px; max-width: 320px; line-height: 1.35; }
+.end a { display: inline-block; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 3.5px;
+  text-transform: uppercase; color: var(--gold-light); text-decoration: none; padding: 13px 30px;
+  border: 1px solid rgba(212,174,106,.4); }
+
+/* ───────── REVEAL ───────── */
+.reveal { opacity: 0; transform: translateY(16px) rotate(var(--r, 0deg)); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: rotate(var(--r, 0deg)); transition: none; }
+  .c-hint { animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<a class="back" href="index.html">← livro</a>
+
+<main>
+  <header class="cover">
+    <p class="c-kicker">edição especial</p>
+    <h1 class="c-year">2026</h1>
+    <p class="c-sub">Pelos meus olhos</p>
+    <div class="c-line"></div>
+    <p class="c-tag">Um ano inteiro de sonhos que deixaram de ser apenas sonhos.</p>
+    <p class="pov">✦ ponto de vista do Gabriel</p>
+    <p class="c-hint">role para folhear ↓</p>
+  </header>
+
+  <nav class="toc">
+    <h3>neste ano</h3>
+    <ul>
+<li><a href="#abertura"><span class="t-k">abertura</span><span class="t-t">Antes de começar...</span></a></li>
+<li><a href="#parte-1"><span class="t-k">parte 1</span><span class="t-t">Quando um sonho ganhou voz</span></a></li>
+<li><a href="#parte-2"><span class="t-k">parte 2</span><span class="t-t">O dia em que as palavras não foram suficientes</span></a></li>
+<li><a href="#parte-3"><span class="t-k">parte 3</span><span class="t-t">Quando aprendi a deixar alguém entrar</span></a></li>
+<li><a href="#parte-4"><span class="t-k">parte 4</span><span class="t-t">O primeiro abraço e tantos outros detalhes</span></a></li>
+<li><a href="#parte-5"><span class="t-k">parte 5</span><span class="t-t">Tu começou a fazer parte de todos os lugares</span></a></li>
+<li><a href="#parte-6"><span class="t-k">parte 6</span><span class="t-t">Um flash do futuro</span></a></li>
+<li><a href="#parte-7"><span class="t-k">parte 7</span><span class="t-t">Mesmo quando estou longe, quero dividir tudo contigo</span></a></li>
+<li><a href="#parte-8"><span class="t-k">parte 8</span><span class="t-t">Vinte e quatro horas ainda parecem pouco</span></a></li>
+<li><a href="#parte-9"><span class="t-k">parte 9</span><span class="t-t">O que mudou em mim</span></a></li>
+<li><a href="#parte-10"><span class="t-k">parte 10</span><span class="t-t">Obrigado, Deus</span></a></li>
+<li><a href="#carta"><span class="t-k">carta final</span><span class="t-t">Se eu pudesse te dizer tudo mais uma vez...</span></a></li>
+    </ul>
+  </nav>
+
+
+<section class="part" id="abertura">
+  <div class="divider">
+    <div class="d-inner reveal">
+      <p class="d-kicker">abertura</p>
+      <div class="d-numeral">✦</div>
+      
+      <h2 class="d-title">Antes de começar...</h2>
+      <div class="d-line"></div>
+      
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <article class="paper">
+      <p class="reveal first">Se eu pudesse escolher uma única coisa para fazer com tudo o que vivi neste ano, seria voltar ao começo e viver cada momento novamente.</p>
+<p class="reveal beat">Não para mudar alguma coisa.</p>
+<p class="reveal beat">Mas para sentir tudo outra vez.</p>
+<p class="reveal ">2026 foi um daqueles anos que parecem bons demais para serem verdade. Um ano em que tantos sonhos começaram a sair da minha imaginação e ganharam espaço na minha realidade.</p>
+<p class="reveal ">Quando olho para trás, percebo que não foram apenas os grandes acontecimentos que fizeram esse ano ser tão especial. Foram também as pequenas coisas. As conversas sem hora para acabar, os olhares durante as músicas, as risadas, as brincadeiras, os abraços e até os momentos em que simplesmente não estávamos fazendo nada.</p>
+<p class="reveal ">Antes de tudo isso, eu já tinha escrito algumas coisas sobre nós.</p>
+<p class="reveal beat">Em um dos primeiros capítulos, escrevi:</p>
+<blockquote class="cite reveal"><span class="cite-label">dos meus capítulos</span><p>Eu sempre senti. Isso nunca foi o problema.</p><p>O problema era mostrar.</p></blockquote>
+<p class="reveal beat">E, por muito tempo, foi exatamente assim.</p>
+<p class="reveal beat">Também escrevi:</p>
+<blockquote class="cite reveal"><span class="cite-label">dos meus capítulos</span><p>E mesmo assim… eu não consegui ir embora.</p></blockquote>
+<p class="reveal ">Hoje, olhando para tudo o que aconteceu, percebo o quanto aquele Gabriel mudou.</p>
+<p class="reveal ">Porque, neste ano, não apenas continuei sentindo. Aprendi a demonstrar. Aprendi a compartilhar, a confiar, a me abrir e a permitir que tu conhecesse partes de mim que quase ninguém conhecia.</p>
+<p class="reveal ">E, se existe uma coisa que quero que tu perceba ao ler esta retrospectiva, é que eu não passei por este ano simplesmente vivendo momentos contigo.</p>
+<p class="reveal beat">Eu prestei atenção.</p>
+<p class="reveal beat">Eu guardei.</p>
+<p class="reveal beat">Eu senti.</p>
+<p class="reveal beat">E eu amei cada pedacinho dele.</p>
+      <div class="orn">✦ ✦ ✦</div>
+    </article>
+  </div>
+</section>
+
+<section class="part" id="parte-1">
+  <div class="divider">
+    <div class="d-inner reveal">
+      <p class="d-kicker">parte 1</p>
+      <div class="d-numeral">I</div>
+      <p class="d-date">19 de abril de 2026</p>
+      <h2 class="d-title">Quando um sonho ganhou voz</h2>
+      <div class="d-line"></div>
+      
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <article class="paper">
+      <p class="reveal first">Existe uma coisa que eu sonhava muito em fazer contigo: cantar juntos.</p>
+<p class="reveal ">E, naquele dia, esse sonho se tornou realidade.</p>
+<p class="reveal ">Cantamos <em>Dono da Minha Afeição</em>, da fhop, em um culto de jovens.</p>
+<p class="reveal ">Eu toquei, tive meus momentos cantando sozinho e tu também teve o teu. Mas uma das partes que mais guardo foi quando chegou a ponte da música.</p>
+<p class="reveal ">Eu estava tocando um pequeno solo e tu precisava entrar cantando. Tu não sabia exatamente quando entrar, olhou para mim e eu fiz o sinal para te ajudar.</p>
+<p class="reveal beat">E tu entrou.</p>
+<p class="reveal ">Nossas vozes se encontraram de uma maneira tão bonita que, até hoje, lembrar daquele momento me emociona.</p>
+<figure class="polaroid reveal"><div class="ph"><img src="fotos/foto35.jpg" alt="19 de abril ♡" loading="lazy" onerror="this.closest('figure').style.display='none'"></div><figcaption>19 de abril ♡</figcaption></figure>
+<p class="reveal ">Depois, algumas pessoas vieram falar que a música tinha ficado perfeita.</p>
+<p class="reveal ">Mas acho que elas não sabiam o quanto aquilo significava para mim.</p>
+<p class="reveal ">Não era apenas uma apresentação que tinha dado certo.</p>
+<p class="reveal beat">Era um sonho antigo acontecendo.</p>
+<p class="reveal ">Eu estava cantando e tocando ao lado de alguém que amo tanto.</p>
+<p class="reveal ">E, para completar, ainda tivemos aquela foto tão especial da guitarra e do microfone, que acabou virando o papel de parede do meu relógio.</p>
+<p class="reveal ">Pode parecer uma lembrança pequena, mas ela representa muito para mim.</p>
+<p class="reveal ">Naquele dia, mais uma vez, percebi como é bom poder compartilhar contigo algo que também faz parte de quem eu sou.</p>
+<p class="reveal ">E como tua voz consegue me deixar ainda mais apaixonado.</p>
+      <div class="orn">✦ ✦ ✦</div>
+    </article>
+  </div>
+</section>
+
+<section class="part" id="parte-2">
+  <div class="divider">
+    <div class="d-inner reveal">
+      <p class="d-kicker">parte 2</p>
+      <div class="d-numeral">II</div>
+      
+      <h2 class="d-title">O dia em que as palavras não foram suficientes</h2>
+      <div class="d-line"></div>
+      
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <article class="paper">
+      <p class="reveal first">Existe um momento deste ano que dificilmente vou esquecer.</p>
+<p class="reveal ">Aquele em que decidi transformar nosso livro em um site.</p>
+<p class="reveal ">Nós já tínhamos conversado sobre essa possibilidade, e eu resolvi colocar a ideia em prática. Passei horas trabalhando em cada detalhe, tentando fazer com que tudo ficasse especial.</p>
+<p class="reveal ">E, enquanto construía aquilo, me emocionei várias vezes.</p>
+<p class="reveal beat">Chorei.</p>
+<p class="reveal ">Não porque estivesse triste, mas porque estava fazendo algo que significava muito para mim.</p>
+<p class="reveal ">Eu estava colocando em palavras e em páginas uma história que, durante tanto tempo, só existiu nos meus pensamentos.</p>
+<p class="reveal beat">Quando terminei, te enviei o link.</p>
+<p class="reveal ">E então começou uma das experiências mais emocionantes da minha vida.</p>
+<p class="reveal ">Tu demorou um pouquinho para responder. Quando vi tua mensagem começando com "GABRIEL", confesso que fiquei assustado por alguns segundos KKKKK.</p>
+<p class="reveal beat">Mas logo descobri que tu tinha amado.</p>
+<p class="reveal ">Tu foi ler, se emocionou, chorou e precisou até se trancar no banheiro para conseguir terminar.</p>
+<p class="reveal ">E eu descobri que não estava sozinho naquela emoção.</p>
+<p class="reveal ">Foi a primeira vez que choramos juntos por causa da nossa história.</p>
+<figure class="polaroid reveal"><div class="ph"><img src="fotos/foto36.PNG" alt="o livro dentro do livro" loading="lazy" onerror="this.closest('figure').style.display='none'"></div><figcaption>o livro dentro do livro</figcaption></figure>
+<p class="reveal ">Tu me disse coisas que vou guardar para sempre. Disse que eu era muito especial, que nem sempre sabia expressar tudo o que sentia e que não sabia como agradecer por aquilo.</p>
+<p class="reveal ">E então encontrou aquela página que eu tinha preparado escondida.</p>
+<p class="reveal beat">A página que dizia:</p>
+<p class="highlight reveal"><strong>Te amo.</strong></p>
+<p class="reveal ">Foi ali que dissemos isso um ao outro pela primeira vez.</p>
+<p class="reveal ">E eu não consigo pensar naquele momento sem sorrir.</p>
+<p class="reveal ">Naquele dia, tu disse que estava vivendo algo melhor que nos livros.</p>
+<p class="reveal ">E eu acho que não poderia existir elogio mais especial para uma história que, de alguma maneira, também nasceu de tantas páginas.</p>
+<p class="reveal ">Pouco depois, conversei com meu pai sobre nós e sobre o futuro.</p>
+<p class="reveal ">Foi a primeira vez que falei tão abertamente com ele sobre minhas intenções contigo. Ele e minha mãe já gostavam muito de ti e enxergavam algo diferente em nossa relação.</p>
+<p class="reveal ">Ele me aconselhou a deixar claro que, quando chegasse o momento certo, minha intenção era construir contigo um relacionamento cristão.</p>
+<p class="reveal beat">Contei isso para ti.</p>
+<p class="reveal beat">E tu queria a mesma coisa.</p>
+<p class="reveal ">Foi assim que surgiu nosso famoso pré-contrato.</p>
+<p class="reveal ">E, entre brincadeiras e conversas sobre quanto ainda faltava, começamos a imaginar ainda mais o futuro.</p>
+<p class="reveal ">Naquele momento, eu não sabia exatamente como tudo aconteceria.</p>
+<p class="reveal ">Mas sabia muito bem com quem queria viver aquilo.</p>
+      <div class="orn">✦ ✦ ✦</div>
+    </article>
+  </div>
+</section>
+
+<section class="part" id="parte-3">
+  <div class="divider">
+    <div class="d-inner reveal">
+      <p class="d-kicker">parte 3</p>
+      <div class="d-numeral">III</div>
+      <p class="d-date">7 de junho de 2026</p>
+      <h2 class="d-title">Quando aprendi a deixar alguém entrar</h2>
+      <div class="d-line"></div>
+      
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <article class="paper">
+      <p class="reveal first">Talvez uma das maiores mudanças que aconteceram comigo neste ano não tenha sido algo que as outras pessoas conseguiram enxergar.</p>
+<p class="reveal beat">Foi algo que aconteceu dentro de mim.</p>
+<p class="reveal ">Eu sempre tive muita dificuldade para falar sobre meus sentimentos e sobre aquilo que me incomoda. Sou fechado. Muitas vezes prefiro guardar tudo, mesmo quando estou passando por alguma coisa difícil.</p>
+<p class="reveal ">E isso nunca foi diferente nem mesmo com as pessoas mais próximas de mim.</p>
+<p class="reveal beat">Mas naquele dia aconteceu algo especial.</p>
+<p class="reveal beat">Tu percebeu que eu não estava bem.</p>
+<p class="reveal ">Estávamos na igreja, e tu foi uma das primeiras pessoas a notar que tinha alguma coisa diferente.</p>
+<p class="reveal ">Eu poderia ter ficado quieto, como normalmente fazia.</p>
+<p class="reveal ">Queria aprender a me abrir contigo. Queria que tu conhecesse não apenas as partes bonitas da minha vida, mas também aquilo que eu tinha dificuldade de mostrar.</p>
+<p class="reveal beat">E tu me ouviu.</p>
+<figure class="polaroid reveal"><div class="ph"><img src="fotos/foto38.JPG" alt="7 de junho" loading="lazy" onerror="this.closest('figure').style.display='none'"></div><figcaption>7 de junho</figcaption></figure>
+<p class="reveal beat">Sem precisar resolver tudo.</p>
+<p class="reveal beat">Sem precisar ter uma resposta para cada coisa.</p>
+<p class="reveal beat">Tu simplesmente ficou ali, me escutando.</p>
+<p class="reveal ">Talvez tu nunca entenda completamente o tamanho disso para mim.</p>
+<p class="reveal ">Porque, naquele dia, não estava apenas contando um problema. Estava entregando a alguém uma parte de mim que quase nunca permiti que outra pessoa conhecesse.</p>
+<p class="reveal ">E, pela maneira como tu me acolheu, minha certeza sobre nós cresceu ainda mais.</p>
+<p class="reveal ">Também foi a primeira vez que dissemos "eu te amo" pessoalmente.</p>
+<figure class="polaroid reveal"><div class="ph"><img src="fotos/foto39.jpeg" alt="pessoalmente ♡" loading="lazy" onerror="this.closest('figure').style.display='none'"></div><figcaption>pessoalmente ♡</figcaption></figure>
+<p class="reveal ">E eu percebi que estava aprendendo algo muito importante: amar alguém também significa permitir que essa pessoa te conheça de verdade.</p>
+<p class="reveal ">Hoje consigo me abrir contigo quase totalmente.</p>
+<p class="reveal ">Ainda falta um pouquinho KKKKK, mas estou melhorando.</p>
+<p class="reveal beat">E quero continuar melhorando.</p>
+<p class="reveal beat">Porque tu merece conhecer o Gabriel inteiro.</p>
+      <div class="orn">✦ ✦ ✦</div>
+    </article>
+  </div>
+</section>
+
+<section class="part" id="parte-4">
+  <div class="divider">
+    <div class="d-inner reveal">
+      <p class="d-kicker">parte 4</p>
+      <div class="d-numeral">IV</div>
+      <p class="d-date">Junho de 2026</p>
+      <h2 class="d-title">O primeiro abraço e tantos outros detalhes</h2>
+      <div class="d-line"></div>
+      
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <article class="paper">
+      <p class="reveal beat">Chegou meu aniversário.</p>
+<p class="reveal ">Preparei um salchipão com o pessoal da igreja, e tu estava lá.</p>
+<p class="reveal ">Lembro de quando tu chegou, cumprimentou todo mundo e veio me abraçar.</p>
+<p class="reveal beat">Nosso primeiro abraço de verdade.</p>
+<figure class="polaroid reveal"><div class="ph"><img src="fotos/foto41.jpg" alt="o primeiro abraço" loading="lazy" onerror="this.closest('figure').style.display='none'"></div><figcaption>o primeiro abraço</figcaption></figure>
+<p class="reveal ">Pode parecer estranho escrever isso depois de tantas conversas, de tudo o que já tínhamos vivido e de tanto tempo que gostávamos um do outro.</p>
+<p class="reveal beat">Mas aquele abraço significou muito.</p>
+<p class="reveal ">Tu também me deu uma camiseta branca, parecida com uma tua, e um cartão feito à mão que eu nem sabia que existia.</p>
+<p class="reveal beat">Guardei aquele momento com muito carinho.</p>
+<p class="reveal ">Passamos boa parte do tempo juntos, sentados perto, conversando e brincando. Tu até tentou comer tudo, mas, como eu já imaginava, acabou me dando o restante KKKKK.</p>
+<p class="reveal ">Teve jogo do Brasil, comemoração dos gols, brincadeiras, algumas situações completamente inesperadas e muitas risadas.</p>
+<figure class="polaroid reveal"><div class="ph"><img src="fotos/foto40.PNG" alt="jogo do Brasil" loading="lazy" onerror="this.closest('figure').style.display='none'"></div><figcaption>jogo do Brasil</figcaption></figure>
+<p class="reveal ">Mas uma das coisas que mais me marcou foi ver como tu interagia com minha família.</p>
+<p class="reveal ">Tu conversou com minha avó e foi encontrando teu espaço naturalmente.</p>
+<figure class="polaroid reveal"><div class="ph"><img src="fotos/foto43.JPG" alt="como se já fosse da família" loading="lazy" onerror="this.closest('figure').style.display='none'"></div><figcaption>como se já fosse da família</figcaption></figure>
+<p class="reveal ">Em algum momento, tu até acabou usando meu moletom.</p>
+<p class="reveal ">E, entre uma brincadeira e outra, fomos ficando cada vez mais próximos.</p>
+<p class="reveal ">Lembro de ter encostado no teu ombro e, depois, de tu também ter encostado no meu.</p>
+<p class="reveal ">Fiz carinho na tua cabeça, tu tocou meu braço e, em alguns momentos, o sono acabou vencendo.</p>
+<p class="reveal ">E eu só conseguia pensar em como era bom ter tu ali.</p>
+<p class="reveal ">No dia seguinte, cantamos juntos <em>Digno (Worthy)</em>.</p>
+<p class="reveal ">Mais uma vez, nossas vozes se completaram. Tu ficou nervosa em alguns momentos, eu te ajudei a encontrar a entrada e manter o tempo, e tudo aconteceu muito bem.</p>
+<p class="reveal ">Quando assisti aos vídeos depois, fiquei muito feliz.</p>
+<p class="reveal beat">Porque não era apenas mais uma música.</p>
+<p class="reveal ">Era mais uma oportunidade de servir a Deus contigo.</p>
+<p class="reveal ">E, olhando para tudo aquilo, comecei a perceber que os meus sonhos estavam se tornando lembranças reais.</p>
+      <div class="orn">✦ ✦ ✦</div>
+    </article>
+  </div>
+</section>
+
+<section class="part" id="parte-5">
+  <div class="divider">
+    <div class="d-inner reveal">
+      <p class="d-kicker">parte 5</p>
+      <div class="d-numeral">V</div>
+      
+      <h2 class="d-title">Tu começou a fazer parte de todos os lugares</h2>
+      <div class="d-line"></div>
+      
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <article class="paper">
+      <p class="reveal first">Ao longo do ano, fomos criando uma rotina que hoje parece impossível imaginar sem ti.</p>
+<p class="reveal ">Os encontros depois dos cultos, os passeios, os aniversários, as conversas no carro, os jogos e as brincadeiras.</p>
+<p class="reveal ">Lembro de um aniversário em que fomos juntos e acabamos descobrindo que, aparentemente, boliche é um esporte que combina com nós dois.</p>
+<p class="reveal ">Eu ganhei de ti e dos nossos amigos, depois jogamos Street Fighter, tiramos fotos na cabine e ainda voltamos para jogar em dupla.</p>
+<p class="reveal beat">E ganhamos de todo mundo.</p>
+<p class="reveal beat">Acho que encontramos nosso esporte KKKKK.</p>
+<figure class="polaroid reveal"><div class="ph"><img src="fotos/foto46.jpg" alt="nosso esporte" loading="lazy" onerror="this.closest('figure').style.display='none'"></div><figcaption>nosso esporte</figcaption></figure>
+<p class="reveal beat">Mas o mais especial não foi ganhar.</p>
+<p class="reveal beat">Foi ter mais uma lembrança contigo.</p>
+<p class="reveal beat">Depois chegou teu aniversário.</p>
+<p class="reveal ">Eu tinha preparado uma mensagem especial e fiquei esperando a meia-noite para te enviar. Queria que tu começasse teu dia sabendo o quanto é importante para mim.</p>
+<p class="reveal beat">E tu gostou tanto que se emocionou.</p>
+<p class="reveal ">No dia seguinte, tua programação foi um pouco diferente do esperado. A feira da minha escola acabou sendo atingida por uma tempestade muito forte e precisou ser cancelada.</p>
+<p class="reveal ">Eu fiquei preocupado porque, no meio daquela confusão, não conseguia te encontrar.</p>
+<p class="reveal beat">Mas, felizmente, tu estava bem.</p>
+<p class="reveal ">Na comemoração do teu aniversário, levei os presentes que tinha preparado: o livro que tu queria, a caixinha de joias e o colar com tua inicial.</p>
+<p class="reveal beat">Eu queria acertar em cada detalhe.</p>
+<p class="reveal beat">E consegui.</p>
+<p class="reveal ">Ver tua reação quando abriu os presentes foi uma das melhores sensações daquele dia.</p>
+<p class="reveal ">Tu gostou do livro, amou a caixinha e gostou ainda mais do colar.</p>
+<p class="reveal ">Recebi vários abraços e fiquei com aquela sensação boa de quem conseguiu fazer alguém muito especial feliz.</p>
+<p class="reveal beat">Talvez para ti seja apenas um acessório.</p>
+<p class="reveal ">Para mim, é uma lembrança que continua presente.</p>
+<p class="reveal ">No dia seguinte, fomos juntos para Porto Alegre, participamos do culto, comemos no Madero e depois ainda fomos ao McDonald's.</p>
+<p class="reveal ">Pegamos um sorvete, conversamos sobre o futuro e jogamos Termo no caminho.</p>
+<p class="reveal ">E, mais uma vez, parecia que estávamos vivendo algo que já fazia parte de uma vida que ainda nem começou oficialmente.</p>
+<p class="reveal beat">Mas que eu desejo muito viver.</p>
+      <div class="orn">✦ ✦ ✦</div>
+    </article>
+  </div>
+</section>
+
+<section class="part" id="parte-6">
+  <div class="divider">
+    <div class="d-inner reveal">
+      <p class="d-kicker">parte 6</p>
+      <div class="d-numeral">VI</div>
+      <p class="d-date">Agosto e setembro de 2026</p>
+      <h2 class="d-title">Um flash do futuro</h2>
+      <div class="d-line"></div>
+      
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <article class="paper">
+      <p class="reveal first">No fim de agosto, aconteceu outro daqueles momentos que guardo com muito carinho.</p>
+<p class="reveal ">Fui tocar guitarra pela primeira vez na sede da igreja, em Porto Alegre.</p>
+<p class="reveal ">Estava nervoso. Era uma oportunidade importante para mim.</p>
+<p class="reveal beat">E então tu chegou.</p>
+<p class="reveal ">É engraçado pensar que, mesmo depois de conversarmos todos os dias e nos vermos várias vezes por semana, meu coração ainda acelera quando te vejo.</p>
+<p class="reveal beat">Eu ainda fico nervoso.</p>
+<p class="reveal beat">Ainda reparo quando tu chega.</p>
+<p class="reveal ">Ainda tenho aquela sensação boa de estar perto de alguém que amo muito.</p>
+<p class="reveal ">Depois do culto, minha mãe quis ir comer pastel. Tu inicialmente não iria, mas acabou indo também.</p>
+<p class="reveal beat">E foi uma das melhores decisões daquele dia.</p>
+<p class="reveal ">Tu e teus irmãos sentaram na mesma mesa que eu, meus pais e minha família.</p>
+<p class="reveal ">E, por alguns instantes, parecia que estávamos vivendo uma cena de algo que ainda quero muito experimentar.</p>
+<p class="reveal ">Tu conversava naturalmente com meus pais, minha avó e minha madrinha.</p>
+<p class="reveal beat">Eu observava tudo aquilo e pensava:</p>
+<p class="highlight reveal"><strong>Um flash do futuro.</strong></p>
+<p class="reveal beat">Não era apenas imaginar um relacionamento.</p>
+<p class="reveal ">Era olhar para nossas famílias, para a maneira como tu já estava presente na minha vida e pensar em como seria bonito se tudo aquilo continuasse fazendo parte dos nossos dias.</p>
+<p class="reveal ">E, no fim de semana seguinte, tivemos mais uma experiência especial.</p>
+<p class="reveal ">Foram ensaios, momentos de louvor e o Corujão dos Conectes.</p>
+<p class="reveal ">Passamos praticamente a noite inteira juntos, desde a tarde de sábado até a manhã de domingo.</p>
+<p class="reveal ">Cantamos, comemos, brincamos, conversamos e ajudamos a cuidar dos adolescentes.</p>
+<p class="reveal ">Quando a madrugada chegou, o sono começou a vencer.</p>
+<p class="reveal ">Tu chegou a tirar alguns cochilos, e teve até quem quisesse colocar batom no teu rosto. Mas eu não deixei KKKKK.</p>
+<p class="reveal ">E, mesmo depois de tantas horas juntos, por volta das seis da manhã, ainda estávamos conversando.</p>
+<p class="reveal beat">Sentados um de frente para o outro.</p>
+<p class="reveal beat">Depois de uma noite inteira.</p>
+<figure class="polaroid reveal"><div class="ph"><img src="fotos/foto51.jpg" alt="Corujão dos Conectes" loading="lazy" onerror="this.closest('figure').style.display='none'"></div><figcaption>Corujão dos Conectes</figcaption></figure>
+<p class="reveal ">Como se ainda tivéssemos assunto para mais algumas horas.</p>
+<p class="reveal beat">E tínhamos.</p>
+<p class="reveal ">Mais tarde, voltamos para casa, descansamos um pouco e retornamos à igreja para mais um culto.</p>
+<p class="reveal beat">Eu tocaria.</p>
+<p class="reveal beat">Tu cantaria no coral.</p>
+<p class="reveal beat">E lá estávamos nós novamente.</p>
+<p class="reveal beat">Servindo a Deus.</p>
+<p class="reveal beat">Compartilhando aquilo que tanto gostamos.</p>
+<p class="reveal ">Cada vez mais percebo que não é apenas o sentimento que nos aproxima. É também a fé, os valores e os propósitos que carregamos.</p>
+<p class="reveal beat">E isso significa muito para mim.</p>
+      <div class="orn">✦ ✦ ✦</div>
+    </article>
+  </div>
+</section>
+
+<section class="part" id="parte-7">
+  <div class="divider">
+    <div class="d-inner reveal">
+      <p class="d-kicker">parte 7</p>
+      <div class="d-numeral">VII</div>
+      <p class="d-date">Viagem de formatura — 2026</p>
+      <h2 class="d-title">Mesmo quando estou longe, quero dividir tudo contigo</h2>
+      <div class="d-line"></div>
+      
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <article class="paper">
+      <p class="reveal beat">Tive minha viagem de formatura.</p>
+<p class="reveal ">Foi uma experiência muito legal, mas uma coisa ficou evidente durante aqueles dias: tu já faz parte de praticamente tudo o que vivo.</p>
+<p class="reveal beat">Tudo o que acontecia, eu queria te contar.</p>
+<p class="reveal beat">Era automático.</p>
+<p class="reveal ">Acontecia alguma coisa e minha vontade era pegar o celular e falar contigo.</p>
+<p class="reveal ">Eu dividia os detalhes, comentava as situações e contava tudo o que estava acontecendo.</p>
+<p class="reveal ">Em alguns momentos, parecia até que tu estava lá comigo.</p>
+<p class="reveal beat">E senti uma saudade absurda.</p>
+<p class="reveal ">Acho que é uma das coisas que mais percebi neste ano: quanto mais tempo passo contigo, mais sinto tua falta quando estamos longe.</p>
+<p class="reveal ">E não é porque precisamos estar grudados o tempo inteiro.</p>
+<p class="reveal beat">É porque gosto de compartilhar a vida contigo.</p>
+<p class="reveal beat">Até as coisas mais simples.</p>
+<p class="reveal beat">Aliás, preciso registrar uma coisa engraçada.</p>
+<p class="reveal ">Essa semana assisti a uns 30 minutos de um vídeo da Cazé TV com os BTS.</p>
+<p class="reveal beat">Sim, os BTS.</p>
+<p class="reveal ">Tu gosta muito deles e eu resolvi conhecer um pouco mais desse universo.</p>
+<p class="reveal ">Quero conhecer as coisas de que tu gosta, entender teus assuntos e ter cada vez mais coisas em comum contigo.</p>
+<p class="reveal beat">E olha... até que gostei KKKKK.</p>
+<p class="reveal ">Talvez eu nunca chegue ao teu nível de fã, mas já é um começo.</p>
+<p class="reveal beat">E acho bonito isso.</p>
+<p class="reveal ">Porque amar alguém também é ter vontade de conhecer o mundo dessa pessoa.</p>
+      <div class="orn">✦ ✦ ✦</div>
+    </article>
+  </div>
+</section>
+
+<section class="part" id="parte-8">
+  <div class="divider">
+    <div class="d-inner reveal">
+      <p class="d-kicker">parte 8</p>
+      <div class="d-numeral">VIII</div>
+      
+      <h2 class="d-title">Vinte e quatro horas ainda parecem pouco</h2>
+      <div class="d-line"></div>
+      
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <article class="paper">
+      <p class="reveal first">Tivemos as 24 horas de adoração e louvor na igreja.</p>
+<p class="reveal ">Tudo começou com um culto jovem, seguido pelo culto e por mais algum tempo de convivência por ali.</p>
+<p class="reveal beat">Depois fomos comer.</p>
+<p class="reveal ">Levei tu e tuas amigas no carro, e fomos até o restaurante.</p>
+<p class="reveal ">Tu tinha tirado um dente e não podia comer qualquer coisa. Precisava de alimentos mais pastosos.</p>
+<p class="reveal ">Em algum momento, tu achou que existia um lugar vendendo açaí ali na esquina.</p>
+<p class="reveal beat">Fomos conferir.</p>
+<p class="reveal beat">E não tinha.</p>
+<p class="reveal ">Voltamos para o restaurante e tu resolveu pedir pelo iFood.</p>
+<p class="reveal beat">Problema resolvido KKKKK.</p>
+<p class="reveal ">E seguimos conversando, rindo e aproveitando aquele momento.</p>
+<p class="reveal beat">Depois voltamos para a igreja.</p>
+<p class="reveal ">Cantamos juntos mais de uma vez durante a programação.</p>
+<p class="reveal ">E uma das coisas que mais me marcou foi perceber como nossos propósitos se complementam.</p>
+<p class="reveal ">Eu acredito que seja mais uma confirmação de que estamos caminhando na direção certa.</p>
+<p class="reveal ">Porque não quero apenas estar contigo nos passeios, nas brincadeiras e nos momentos felizes.</p>
+<p class="reveal ">Quero também compartilhar contigo aquilo que é mais importante na minha vida: minha fé e meu relacionamento com Deus.</p>
+<p class="reveal beat">Fiquei na igreja até as cinco da manhã.</p>
+<p class="reveal beat">Depois dormi um pouco e voltei às onze.</p>
+<p class="reveal beat">E cantamos juntos novamente.</p>
+<p class="reveal beat">Ao meio-dia fomos embora.</p>
+<p class="reveal beat">Mas nosso dia ainda não tinha acabado.</p>
+<p class="reveal ">Depois retornamos à igreja, ficamos até o culto terminar e, quando tudo acabou, saímos para comer juntos.</p>
+<p class="reveal ">E aqui está uma das coisas que mais gosto em nós dois.</p>
+<p class="reveal ">Nós tínhamos passado praticamente 24 horas juntos.</p>
+<p class="reveal beat">Vinte e quatro horas.</p>
+<p class="reveal beat">E ainda queríamos mais.</p>
+<p class="reveal ">Continuávamos procurando motivos para ficar perto, conversar e fazer alguma coisa juntos.</p>
+<p class="reveal beat">Parece que nunca é suficiente.</p>
+<p class="reveal ">E talvez seja por isso que uma frase que escrevi naquele capítulo represente tão bem tudo isso:</p>
+<blockquote class="cite reveal"><span class="cite-label">dos meus capítulos</span><p>Vinte e quatro horas juntos, e ainda parece pouco.</p><p>Imagina uma vida inteira.</p></blockquote>
+      <div class="orn">✦ ✦ ✦</div>
+    </article>
+  </div>
+</section>
+
+<section class="part" id="parte-9">
+  <div class="divider">
+    <div class="d-inner reveal">
+      <p class="d-kicker">parte 9</p>
+      <div class="d-numeral">IX</div>
+      
+      <h2 class="d-title">O que mudou em mim</h2>
+      <div class="d-line"></div>
+      
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <article class="paper">
+      <p class="reveal first">Se eu tivesse que resumir o que este ano fez comigo, não falaria apenas sobre os momentos que vivi contigo.</p>
+<p class="reveal beat">Falaria sobre quem estou me tornando.</p>
+<p class="reveal beat">Tu se tornou parte da minha rotina.</p>
+<p class="reveal ">A gente se fala todos os dias. Grava trends, brinca, joga, conversa sobre tudo e compartilha coisas que talvez ninguém mais entenderia.</p>
+<p class="reveal ">Às vezes passamos um dia inteiro juntos e, quando chega a hora de ir embora, parece que foi pouco.</p>
+<p class="reveal ">Tem vezes em que só quero encostar em ti para matar um pouquinho da saudade.</p>
+<p class="reveal ">E, mesmo depois de tanto tempo, ainda parece que não caiu a ficha de tudo o que estou vivendo.</p>
+<p class="reveal ">Em um dos capítulos, contei que já tinham passado 478 dias desde que voltei a gostar de ti.</p>
+<p class="reveal ">Também contei que tínhamos 79 mensagens falando sobre nossa ansiedade pelo dia em que poderemos oficializar tudo.</p>
+<p class="reveal beat">E acho engraçado pensar nisso.</p>
+<p class="reveal ">Porque, por mais que estejamos ansiosos pelo futuro, estamos construindo tantas lembranças no presente.</p>
+<p class="reveal ">Mas a maior mudança talvez tenha acontecido dentro de mim.</p>
+<p class="reveal beat">Estou aprendendo a me abrir.</p>
+<p class="reveal beat">Estou evoluindo como pessoa.</p>
+<p class="reveal beat">Estou aprendendo a demonstrar o que sinto.</p>
+<p class="reveal ">E, principalmente, estou cada vez mais próximo de Deus.</p>
+<p class="reveal ">Não quero que tu pense que tudo isso aconteceu apenas porque estamos apaixonados.</p>
+<p class="reveal ">Quero que tu saiba que tua presença também me inspira a ser alguém melhor.</p>
+<p class="reveal beat">E sou muito grato por isso.</p>
+      <div class="orn">✦ ✦ ✦</div>
+    </article>
+  </div>
+</section>
+
+<section class="part" id="parte-10">
+  <div class="divider">
+    <div class="d-inner reveal">
+      <p class="d-kicker">parte 10</p>
+      <div class="d-numeral">X</div>
+      
+      <h2 class="d-title">Obrigado, Deus</h2>
+      <div class="d-line"></div>
+      
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <article class="paper">
+      <p class="reveal first">Se existe alguém a quem preciso agradecer por tudo isso, esse alguém é Deus.</p>
+<p class="reveal ">Quando olho para nossa história, percebo que existem coisas que eu jamais conseguiria planejar sozinho.</p>
+<p class="reveal ">Existem detalhes que só consigo entender quando olho para trás.</p>
+<p class="reveal ">E uma frase que escrevi anteriormente continua representando exatamente aquilo em que acredito:</p>
+<blockquote class="cite reveal"><span class="cite-label">dos meus capítulos</span><p>Deus nunca perdeu o controle da nossa história.</p></blockquote>
+<p class="reveal beat">Nem quando eu não entendia.</p>
+<p class="reveal beat">Nem quando precisava esperar.</p>
+<p class="reveal ">Nem quando parecia que nada estava acontecendo.</p>
+<p class="reveal ">Hoje consigo enxergar o cuidado dEle em tantos momentos.</p>
+<p class="reveal beat">Na oportunidade de recomeçar.</p>
+<p class="reveal beat">Nas conversas.</p>
+<p class="reveal beat">Nas músicas.</p>
+<p class="reveal beat">Nos abraços.</p>
+<p class="reveal beat">Nas famílias que se aproximaram.</p>
+<p class="reveal beat">Nos momentos em que pude me abrir.</p>
+<p class="reveal ">E em cada oportunidade de servir a Deus ao teu lado.</p>
+<p class="reveal beat">Também escrevi:</p>
+<blockquote class="cite reveal"><span class="cite-label">dos meus capítulos</span><p>Hoje eu entendo que esperar nunca foi perder tempo. Foi aprender a confiar.</p></blockquote>
+<p class="reveal beat">E quero continuar aprendendo isso.</p>
+<p class="reveal beat">Não quero atropelar etapas.</p>
+<p class="reveal ">Não quero que a ansiedade pelo futuro me faça esquecer o presente.</p>
+<p class="reveal ">Quero que Deus continue sendo o centro de tudo.</p>
+<p class="reveal ">Quero continuar crescendo nEle, individualmente e também naquilo que, se for da vontade dEle, construiremos juntos.</p>
+<p class="reveal beat">Sou muito grato por ti.</p>
+<p class="reveal beat">Pela tua vida.</p>
+<p class="reveal beat">Pela tua fé.</p>
+<p class="reveal beat">Pelo teu coração.</p>
+<p class="reveal ">Pelo jeito como me escuta e pelo quanto tua presença faz diferença nos meus dias.</p>
+<p class="reveal ">E, mesmo sabendo que não mereço tantas coisas boas, consigo olhar para tudo isso e reconhecer:</p>
+<p class="highlight reveal"><strong>Deus foi muito bom comigo.</strong></p>
+      <div class="orn">✦ ✦ ✦</div>
+    </article>
+  </div>
+</section>
+
+<section class="part letter" id="carta">
+  <div class="divider">
+    <div class="d-inner reveal">
+      <p class="d-kicker">carta final</p>
+      <div class="d-numeral">♡</div>
+      
+      <h2 class="d-title">Se eu pudesse te dizer tudo mais uma vez...</h2>
+      <div class="d-line"></div>
+      <p class="pov">✦ ponto de vista do Gabriel</p>
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <article class="paper">
+      <p class="salutation reveal">Ana,</p>
+<p class="reveal ">Eu não sei se existe uma maneira de escrever tudo o que sinto sem acabar repetindo algumas coisas.</p>
+<p class="reveal ">Mas, sinceramente, se existe alguém sobre quem eu poderia escrever milhares de páginas e ainda sentir que faltou alguma coisa, esse alguém é tu.</p>
+<p class="reveal ">Quero que tu saiba que meu amor por ti só cresceu durante este ano.</p>
+<p class="reveal ">E não foi apenas porque vivemos momentos especiais.</p>
+<p class="reveal ">Foi porque conheci ainda mais a pessoa incrível que tu é.</p>
+<p class="reveal ">Conheci teus detalhes, tuas manias, tuas brincadeiras, tuas vergonhas, teu jeito de conversar, e a maneira como tu trata as pessoas.</p>
+<p class="reveal beat">Admiro muito quem tu é.</p>
+<p class="reveal ">E, sim, continuo achando que tu é a mulher mais linda do planeta.</p>
+<p class="reveal ">Mas não quero que tu pense que minha admiração termina na tua aparência.</p>
+<p class="reveal beat">Eu amo tua essência.</p>
+<p class="reveal beat">Amo teu coração.</p>
+<p class="reveal beat">Amo tua maneira de ser.</p>
+<p class="reveal beat">Amo cada detalhe que faz de ti quem tu é.</p>
+<p class="reveal ">Da ponta do teu pé até o último fio do teu cabelo, tu consegue me deixar fascinado.</p>
+<p class="reveal ">E, quanto mais te conheço, mais percebo que não quero apenas viver momentos bonitos contigo.</p>
+<p class="reveal beat">Quero viver a vida.</p>
+<p class="reveal ">Quero estar contigo nos dias bons e nos difíceis.</p>
+<p class="reveal ">Quero acompanhar tuas conquistas, apoiar teus sonhos, conhecer cada vez mais teus pensamentos e continuar descobrindo coisas sobre ti mesmo depois de tantos anos.</p>
+<p class="reveal beat">Quero continuar cantando contigo.</p>
+<p class="reveal beat">Quero continuar rindo das nossas brincadeiras.</p>
+<p class="reveal ">Quero continuar disputando recordes no Block Blast.</p>
+<p class="reveal ">Quero continuar ouvindo sobre os BTS, mesmo que isso signifique assistir a mais vídeos da Cazé TV KKKKK.</p>
+<p class="reveal ">Quero continuar tendo nossas conversas intermináveis.</p>
+<p class="reveal ">Quero continuar sentindo saudade quando estivermos longe.</p>
+<p class="reveal ">Quero continuar encontrando motivos para estar perto.</p>
+<p class="reveal ">E, principalmente, quero continuar caminhando contigo em direção a Deus.</p>
+<p class="reveal ">Mal posso esperar pelo dia em que poderemos oficializar tudo isso.</p>
+<p class="reveal beat">Às vezes, fico imaginando como será.</p>
+<p class="reveal ">Quantas vezes vamos lembrar das nossas conversas sobre o pré-contrato, das mensagens em que dizíamos estar ansiosos e de todas as vezes em que precisamos lembrar um ao outro de que ainda não era o momento.</p>
+<p class="reveal ">E espero que, quando esse dia chegar, a gente consiga olhar para trás e perceber que valeu a pena esperar.</p>
+<p class="reveal beat">Mas quero que tu entenda uma coisa:</p>
+<p class="reveal ">Eu não estou esperando por esse dia para começar a te amar.</p>
+<p class="reveal beat">Eu já te amo.</p>
+<p class="reveal ">Não estou esperando para começar a escolher estar contigo.</p>
+<p class="reveal beat">Eu já escolho.</p>
+<p class="reveal ">Não estou esperando para considerar tu alguém especial.</p>
+<p class="reveal beat">Tu já é.</p>
+<p class="reveal ">E não estou esperando para imaginar meu futuro contigo.</p>
+<p class="reveal beat">Eu já imagino.</p>
+<p class="reveal beat">Eu quero viver o resto da minha vida contigo.</p>
+<p class="reveal ">Acredito que tu seja a mulher da minha vida. Na verdade, no meu coração, tu já ocupa esse lugar.</p>
+<p class="reveal ">E não quero que essa retrospectiva pareça uma despedida de um ano que acabou.</p>
+<p class="reveal ">Quero que seja um agradecimento por tudo o que vivemos e uma lembrança de que ainda temos tanto pela frente.</p>
+<p class="reveal ">Se pudesse voltar ao começo de 2026, eu não pediria para mudar nada.</p>
+<p class="reveal ">Só pediria para aproveitar ainda mais cada segundo.</p>
+<p class="reveal beat">Porque hoje sei o quanto cada detalhe vale.</p>
+<p class="reveal ">E talvez a maior certeza que este ano me deixou seja esta:</p>
+<p class="reveal ">Eu não preciso de uma vida extraordinária todos os dias.</p>
+<p class="reveal ">Preciso de uma vida em que possa compartilhar os dias contigo.</p>
+<p class="reveal beat">Obrigado por ficar.</p>
+<p class="reveal beat">Obrigado por confiar em mim.</p>
+<p class="reveal beat">Obrigado por me ouvir.</p>
+<p class="reveal beat">Obrigado por me permitir conhecer teu mundo.</p>
+<p class="reveal beat">Obrigado por fazer parte do meu.</p>
+<p class="reveal ">E obrigado por ser essa pessoa que, mesmo depois de tantas horas juntos, ainda me faz querer ficar mais um pouquinho.</p>
+<p class="reveal beat">Eu te amo.</p>
+<p class="reveal ">E, se Deus permitir, quero que 2027 seja mais um ano em que possamos olhar para trás e agradecer por tudo o que Ele fez.</p>
+<p class="reveal beat">Porque 2026 foi incrível.</p>
+<p class="reveal ">Mas ainda temos tantos capítulos para escrever.</p>
+<div class="signature reveal"><p class="sig-1">Com amor,</p><p class="sig-2">Gabriel.</p><div class="sig-heart">♡</div></div>
+      <div class="orn">✦ ✦ ✦</div>
+    </article>
+  </div>
+</section>
+
+  <footer class="end">
+    <p class="e-year">2 0 2 6</p>
+    <p class="e-script">Mas ainda temos tantos capítulos para escrever.</p>
+    <a href="index.html">voltar ao livro ✦</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  }
+  var prog = document.getElementById('prog');
+  var backBtn = document.querySelector('.back');
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+    backBtn.classList.toggle('hide', window.scrollY > 160);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
