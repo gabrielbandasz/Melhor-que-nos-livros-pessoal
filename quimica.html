@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Química Entre Nós</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Pinyon+Script&family=Marcellus&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #fdf4e7;
+  --cream-dark: #f5e8d0;
+  --parchment: #ede0c4;
+  --ink: #1a0f08;
+  --ink-soft: #3d2416;
+  --ink-faint: #7a5a42;
+  --rose: #a0403a;
+  --rose-mid: #c06860;
+  --rose-light: #d9928c;
+  --rose-blush: #f0d5d2;
+  --gold: #a07830;
+  --gold-light: #c9a660;
+  --gold-pale: #e8d5a8;
+  --teal: #5f8f8b;
+  --teal-light: #a9cbc6;
+  --teal-pale: #dcebe8;
+  --glass: rgba(255, 252, 246, .82);
+  --line: rgba(160, 120, 48, .28);
+}
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--ink-soft);
+  background: var(--cream);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* papel milimetrado de laboratório */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(240,213,210,.55), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 100% 100%, rgba(169,203,198,.35), transparent 65%),
+    linear-gradient(rgba(160,120,48,.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(160,120,48,.07) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--cream);
+}
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .75; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+/* ───────── barra superior / estágios ───────── */
+.top {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: none;
+  padding: 10px 14px 8px; background: linear-gradient(180deg, #fdf4e7 80%, rgba(253,244,231,0));
+}
+body.lab .top { display: block; }
+.top-row { display: flex; align-items: center; justify-content: space-between; max-width: 720px; margin: 0 auto 6px; }
+.lbl { font-family: 'Jost', sans-serif; font-weight: 400; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-faint); }
+.back { text-decoration: none; color: var(--gold); }
+.steps { display: flex; align-items: center; max-width: 440px; margin: 0 auto; padding: 0 6px; }
+.step { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 0 0 auto; }
+.step .atom {
+  width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--gold-light); background: var(--cream);
+  display: grid; place-items: center; font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 500; color: var(--gold);
+  transition: all .45s ease;
+}
+.step .nm { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 7.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-faint); opacity: .7; }
+.bond { flex: 1; height: 2px; margin: 0 2px 12px; background: rgba(160,120,48,.2); position: relative; overflow: hidden; border-radius: 2px; }
+.bond::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--rose-light), var(--teal)); transform: scaleX(0); transform-origin: left; transition: transform .7s ease; }
+.bond.on::after { transform: scaleX(1); }
+.step.done .atom { background: var(--rose-light); border-color: var(--rose-mid); color: #fff; }
+.step.now .atom { background: var(--rose); border-color: var(--rose); color: #fff; box-shadow: 0 0 0 4px rgba(160,64,58,.15); }
+.step.now .nm { color: var(--rose); opacity: 1; }
+
+/* ───────── estágios ───────── */
+main { position: relative; z-index: 1; }
+.stage { display: none; max-width: 720px; margin: 0 auto; padding: 108px 18px 130px; }
+.stage.on { display: block; animation: stageIn .8s ease both; }
+@keyframes stageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.kicker { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9.5px; letter-spacing: 4px; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; text-align: center; }
+h2.title { font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(26px, 7vw, 36px); line-height: 1.25; color: var(--ink); text-align: center; margin-bottom: 8px; }
+.rule { width: 54px; height: 1px; margin: 16px auto 26px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); }
+.card { background: var(--glass); backdrop-filter: blur(3px); border: 1px solid var(--line); border-radius: 14px; padding: 24px 22px; box-shadow: 0 10px 30px rgba(26,15,8,.08); position: relative; }
+.card::before, .card::after { content: ''; position: absolute; width: 14px; height: 14px; border: 1.5px solid var(--gold-light); opacity: .7; }
+.card::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; border-radius: 4px 0 0 0; }
+.card::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; border-radius: 0 0 4px 0; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; justify-content: center;
+  font-family: 'Jost', sans-serif; font-weight: 400; font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: #fff; background: linear-gradient(135deg, var(--rose), var(--rose-mid)); padding: 15px 28px; border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(160,64,58,.28); transition: transform .2s ease, box-shadow .2s ease, opacity .3s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(160,64,58,.34); }
+.btn:active { transform: scale(.97); }
+.btn.ghost { background: transparent; color: var(--ink-soft); border: 1px solid var(--line); box-shadow: none; }
+.btn.teal { background: linear-gradient(135deg, var(--teal), #78a9a4); box-shadow: 0 8px 20px rgba(95,143,139,.3); }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.center { text-align: center; }
+
+/* ───────── capa ───────── */
+.cover { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 26px; position: relative; z-index: 1; }
+body.lab .cover { display: none; }
+.cover .flask { width: 120px; height: auto; margin-bottom: 18px; }
+.cover h1 { font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(34px, 10vw, 54px); line-height: 1.12; color: var(--ink); }
+.cover h1 em { display: block; font-family: 'Pinyon Script', cursive; font-style: normal; font-size: 1.15em; color: var(--rose); margin-top: 2px; }
+.cover p.sub { font-style: italic; font-weight: 300; font-size: clamp(16px, 4.4vw, 20px); color: var(--ink-faint); max-width: 300px; line-height: 1.7; margin: 18px auto 30px; }
+.cover .back { position: absolute; top: 16px; left: 16px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 2px; }
+
+/* ───────── introdução ───────── */
+.intro p { font-size: clamp(18px, 4.7vw, 20.5px); line-height: 1.95; margin-bottom: 18px; color: var(--ink-soft); }
+.intro p:first-child::first-letter { font-family: 'Marcellus', serif; font-size: 3.3em; color: var(--rose); float: left; line-height: .78; margin: 7px 10px 0 0; }
+.intro p:last-of-type { font-style: italic; color: var(--ink); margin-bottom: 0; }
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
+.rv.in { opacity: 1; transform: none; }
+
+/* ───────── tabela periódica ───────── */
+.mini { display: grid; grid-template-columns: repeat(18, 1fr); gap: 2px; max-width: 300px; margin: 0 auto 6px; }
+.mini i { aspect-ratio: 1; border-radius: 2px; background: rgba(160,120,48,.13); transition: all .4s ease; }
+.mini i.lit { background: var(--gold-pale); box-shadow: 0 0 0 1px var(--gold-light); }
+.mini i.sel { background: var(--rose); box-shadow: 0 0 0 2px var(--rose-blush), 0 0 12px var(--rose-light); transform: scale(1.5); z-index: 2; }
+.mini-cap { text-align: center; margin-bottom: 22px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 12px; }
+.tile {
+  position: relative; aspect-ratio: 1 / 1.08; border-radius: 10px; background: linear-gradient(160deg, #fffdf8, var(--cream-dark));
+  border: 1.5px solid var(--gold-light); text-align: left; padding: 9px 10px; overflow: hidden;
+  box-shadow: 0 6px 16px rgba(26,15,8,.1); transition: transform .25s ease, box-shadow .25s ease;
+}
+.tile.c-a { background: linear-gradient(160deg, #fffdf8, var(--teal-pale)); border-color: var(--teal-light); }
+.tile.c-m { background: linear-gradient(160deg, #fffdf8, var(--gold-pale)); }
+.tile:hover { transform: translateY(-3px); box-shadow: 0 12px 22px rgba(26,15,8,.16); }
+.tile .z { font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500; color: var(--ink-faint); }
+.tile .sy { position: absolute; left: 0; right: 0; top: 34%; text-align: center; font-family: 'Marcellus', serif; font-size: clamp(36px, 11vw, 48px); color: var(--ink); line-height: 1; }
+.tile .nm { position: absolute; left: 0; right: 0; bottom: 9px; text-align: center; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 10.5px; letter-spacing: 1px; color: var(--ink-soft); }
+.tile .ck { position: absolute; top: 7px; right: 9px; font-size: 12px; color: var(--teal); opacity: 0; transition: opacity .4s; }
+.tile.seen .ck { opacity: 1; }
+.tile::before, .tile::after { content: ''; position: absolute; width: 16px; height: 16px; border: 2px solid var(--rose); opacity: 0; transition: opacity .2s; }
+.tile::before { top: 4px; left: 4px; border-right: 0; border-bottom: 0; }
+.tile::after { bottom: 4px; right: 4px; border-left: 0; border-top: 0; }
+.tile.pick { animation: pick .9s ease; }
+.tile.pick::before, .tile.pick::after { opacity: 1; }
+.tile.pick .scan { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--teal), transparent); animation: scan .9s ease; }
+@keyframes pick { 0% { transform: scale(1); } 35% { transform: scale(1.09); box-shadow: 0 0 0 6px rgba(95,143,139,.25), 0 0 30px rgba(95,143,139,.45); } 100% { transform: scale(1); } }
+@keyframes scan { from { top: 0; } to { top: 100%; } }
+.counter { margin-top: 20px; text-align: center; }
+
+/* modal elemento */
+.modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-end; justify-content: center; background: rgba(26,15,8,.45); padding: 0; }
+.modal.on { display: flex; animation: fade .3s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.sheet { width: min(480px, 100%); max-height: 88vh; overflow-y: auto; background: var(--cream); border-radius: 18px 18px 0 0; padding: 26px 24px 34px; position: relative; animation: up .45s cubic-bezier(.2,.8,.2,1); border-top: 3px solid var(--gold-light); }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 640px) { .modal { align-items: center; } .sheet { border-radius: 18px; } }
+.sheet .x { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; font-size: 22px; color: var(--ink-faint); }
+.sheet .big { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+.sheet .big .tile { width: 86px; flex: 0 0 86px; pointer-events: none; }
+.sheet .big .tile .sy { font-size: 38px; }
+.sheet h3 { font-family: 'Marcellus', serif; font-weight: 400; font-size: 26px; color: var(--ink); line-height: 1.2; }
+.sheet .meta { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--teal); margin-top: 4px; }
+.sheet p.txt { font-size: 19.5px; line-height: 1.85; color: var(--ink-soft); }
+
+/* ───────── relatório ───────── */
+.rep { padding: 0; overflow: hidden; }
+.rep-head { background: linear-gradient(135deg, var(--ink-soft), #5a3424); color: var(--gold-pale); text-align: center; padding: 14px 12px; font-family: 'Marcellus', serif; letter-spacing: 3px; font-size: clamp(13px, 3.8vw, 16px); }
+.rep-body { padding: 20px 20px 26px; }
+.field { margin-bottom: 14px; font-size: 19px; line-height: 1.7; }
+.field b { font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--teal); font-weight: 500; display: block; margin-bottom: 2px; }
+.equip { display: flex; justify-content: space-around; gap: 6px; margin: 6px 0 18px; padding: 14px 6px 10px; border: 1px dashed var(--line); border-radius: 10px; background: rgba(255,252,246,.6); }
+.equip figure { text-align: center; flex: 1; }
+.equip svg { width: 54px; height: 60px; }
+.equip figcaption { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 8.5px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-faint); margin-top: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px 7px 9px; border-radius: 999px; background: #fffdf8; border: 1px solid var(--line); font-size: 16.5px; line-height: 1.25; }
+.chip svg { width: 12px; height: 16px; flex: none; }
+.prog { margin: 6px 0 20px; }
+.prog-bar { height: 8px; border-radius: 8px; background: rgba(160,120,48,.14); overflow: hidden; border: 1px solid var(--line); }
+.prog-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--rose-light), var(--teal)); transition: width 1.2s ease; border-radius: 8px; }
+.prog-row { display: flex; justify-content: space-between; margin-top: 7px; }
+.prog-row .lbl { font-size: 8px; letter-spacing: 1.6px; opacity: .55; transition: all .5s; }
+.prog-row .lbl.on { color: var(--rose); opacity: 1; }
+.scene-wrap { display: none; margin: 4px 0 18px; text-align: center; }
+.scene-wrap.on { display: block; animation: stageIn .6s ease both; }
+.scene { width: min(320px, 100%); height: auto; }
+.status { font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--teal); margin-top: 4px; min-height: 16px; }
+.drop { opacity: 0; }
+.running .drop { animation: fall 1.1s ease-in infinite; }
+.running .drop.d2 { animation-delay: .35s; } .running .drop.d3 { animation-delay: .7s; }
+@keyframes fall { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(78px); opacity: 0; } }
+.liq { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); }
+.running .liq { animation: fill 4.2s ease-in-out forwards, tint 4.2s ease-in-out forwards; }
+.done .liq { transform: scaleY(.86); fill: #e9b98d; }
+@keyframes fill { to { transform: scaleY(.86); } }
+@keyframes tint { 0% { fill: #d9928c; } 45% { fill: #b88aa6; } 100% { fill: #e9b98d; } }
+.bub { opacity: 0; }
+.running .bub { animation: rise 1.9s ease-in infinite; }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-58px); opacity: 0; } }
+.glowring { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.done .glowring { animation: ring 1.4s ease-out; }
+@keyframes ring { 0% { opacity: .9; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.5); } }
+
+.sect { display: none; margin-top: 22px; }
+.sect.on { display: block; animation: stageIn .7s ease both; }
+.sect h4 { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+.sect p { font-size: 19px; line-height: 1.85; margin-bottom: 12px; }
+.res { list-style: none; }
+.res li { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; margin-bottom: 10px; border-radius: 10px; background: #fffdf8; border: 1px solid var(--line); font-size: 18.5px; line-height: 1.55; overflow: hidden; opacity: .5; }
+.res li .n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-family: 'Jost', sans-serif; font-size: 11px; background: var(--teal-pale); color: var(--teal); transition: all .5s; }
+.res li .t { filter: blur(6px); opacity: .35; transition: filter .8s ease, opacity .8s ease; }
+.res li::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -50%; background: linear-gradient(90deg, transparent, rgba(95,143,139,.28), transparent); }
+.res li.scanning::after { animation: sweep .9s ease; }
+@keyframes sweep { to { left: 120%; } }
+.res li.found { opacity: 1; border-color: var(--teal-light); animation: found .7s ease; }
+.res li.found .t { filter: none; opacity: 1; }
+.res li.found .n { background: var(--teal); color: #fff; }
+@keyframes found { 0% { transform: scale(.97); } 50% { transform: scale(1.025); box-shadow: 0 0 0 5px rgba(95,143,139,.18); } 100% { transform: none; } }
+.official { position: relative; border: 2px solid var(--rose-mid); border-radius: 12px; padding: 22px 18px 8px; background: linear-gradient(180deg, #fffdf8, var(--rose-blush)); margin-top: 6px; }
+.stamp { position: absolute; top: -13px; left: 50%; transform: translateX(-50%) rotate(-2deg); background: var(--rose); color: #fff; font-family: 'Jost', sans-serif; font-size: 9px; letter-spacing: 3px; padding: 5px 14px; border-radius: 3px; white-space: nowrap; }
+.final-obs { margin-top: 18px; padding: 16px 18px; border-left: 3px solid var(--gold-light); background: rgba(232,213,168,.3); border-radius: 0 10px 10px 0; font-style: italic; font-size: 19px; line-height: 1.8; }
+.final-obs b { display: block; font-family: 'Jost', sans-serif; font-style: normal; font-weight: 500; font-size: 9.5px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+
+/* ───────── molécula ───────── */
+.mol { width: min(400px, 100%); display: block; margin: 0 auto; overflow: visible; }
+.node { cursor: pointer; outline: none; }
+.node circle.body { fill: #fffdf8; stroke: var(--gold-light); stroke-width: 2; transition: all .35s ease; }
+.node.core circle.body { fill: var(--rose-blush); stroke: var(--rose-mid); }
+.node text { font-family: 'Jost', sans-serif; font-weight: 500; fill: var(--ink-soft); text-anchor: middle; pointer-events: none; letter-spacing: .4px; }
+.node:hover circle.body, .node:focus-visible circle.body { stroke: var(--teal); }
+.node.sel circle.body { fill: var(--rose); stroke: var(--rose); filter: drop-shadow(0 0 8px rgba(160,64,58,.5)); }
+.node.sel text { fill: #fff; }
+.node .halo { fill: none; stroke: var(--teal); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.node.sel .halo { animation: halo 1.6s ease-out infinite; }
+@keyframes halo { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.55); } }
+.node.seen circle.body { stroke: var(--teal); }
+.bondl { stroke: var(--gold-light); stroke-width: 2.4; stroke-linecap: round; opacity: .85; }
+.bondl.thin { stroke-width: 1.6; opacity: .6; }
+.elec { fill: var(--teal); }
+.mol-info { min-height: 150px; margin-top: 14px; text-align: center; }
+.mol-info h3 { font-family: 'Marcellus', serif; font-weight: 400; font-size: 24px; letter-spacing: 3px; color: var(--rose); margin-bottom: 8px; }
+.mol-info p { font-size: 19.5px; line-height: 1.8; }
+.mol-info .hint { font-style: italic; color: var(--ink-faint); }
+.mol-note { margin-top: 22px; }
+.mol-note p { font-size: 19.5px; line-height: 1.85; margin-bottom: 12px; }
+.mol-note p:last-child { font-family: 'Pinyon Script', cursive; font-size: clamp(26px, 7vw, 32px); color: var(--rose); text-align: center; line-height: 1.5; margin: 18px 0 0; }
+
+/* ───────── reações ───────── */
+.react { display: grid; gap: 14px; }
+.rx { text-align: left; position: relative; overflow: hidden; border-radius: 14px; background: var(--glass); border: 1px solid var(--line); padding: 18px 18px 16px 18px; box-shadow: 0 8px 22px rgba(26,15,8,.07); transition: transform .25s ease, box-shadow .25s ease; display: block; width: 100%; }
+.rx:hover { transform: translateY(-2px); }
+.rx .num { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 9.5px; letter-spacing: 2.6px; text-transform: uppercase; color: var(--teal); }
+.rx h3 { font-family: 'Marcellus', serif; font-weight: 400; font-size: 21px; color: var(--ink); line-height: 1.3; margin: 3px 0 8px; }
+.rx .rg { font-size: 18px; line-height: 1.6; }
+.rx .rg b { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--gold); margin-right: 4px; }
+.rx .tap { margin-top: 10px; font-family: 'Jost', sans-serif; font-size: 9.5px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--rose); display: flex; align-items: center; gap: 8px; }
+.rx .tap::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); animation: pulse 1.6s ease infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.8); opacity: .3; } }
+.rx .out { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 1s ease, opacity .9s ease .2s; }
+.rx.done .out { max-height: 520px; opacity: 1; }
+.rx.done .tap, .rx.reacting .tap { display: none; }
+.rx .out .res-l { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 19px; line-height: 1.55; color: var(--ink); }
+.rx .out .res-l b { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--rose); margin-right: 4px; }
+.rx .out p { margin-top: 8px; font-size: 18.5px; line-height: 1.75; color: var(--ink-soft); font-style: italic; }
+.rx .fx { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.rx.reacting .fx { animation: flash 1.4s ease; }
+@keyframes flash { 0% { opacity: 0; background: radial-gradient(circle at 50% 80%, rgba(217,146,140,.7), transparent 60%); } 30% { opacity: 1; } 100% { opacity: 0; background: radial-gradient(circle at 50% 20%, rgba(169,203,198,.8), transparent 70%); } }
+.rx .fx i { position: absolute; bottom: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--teal-light); opacity: 0; }
+.rx.reacting .fx i { animation: bubup 1.3s ease-in forwards; }
+@keyframes bubup { 0% { transform: translateY(0) scale(.6); opacity: 0; } 25% { opacity: .95; } 100% { transform: translateY(-120px) scale(1.2); opacity: 0; } }
+.rx.reacting { animation: shake .5s ease; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.rx-final { margin-top: 24px; text-align: center; min-height: 20px; }
+.rx-final .quote { font-family: 'Pinyon Script', cursive; font-size: clamp(28px, 8vw, 38px); color: var(--rose); line-height: 1.45; padding: 18px 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); animation: stageIn 1s ease both; }
+
+/* ───────── fim ───────── */
+.endc { text-align: center; padding-top: 8vh; }
+.endc .big { font-family: 'Pinyon Script', cursive; font-size: clamp(34px, 10vw, 50px); color: var(--rose); line-height: 1.35; margin: 6px auto 26px; max-width: 460px; }
+.endc .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+/* ───────── navegação inferior ───────── */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: none; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(0deg, #fdf4e7 78%, rgba(253,244,231,0)); }
+body.lab .nav { display: block; }
+.nav-in { max-width: 720px; margin: 0 auto; display: flex; justify-content: space-between; gap: 10px; }
+.nav .btn { padding: 13px 20px; font-size: 10px; }
+
+/* ───────── transição (líquido subindo) ───────── */
+.wipe { position: fixed; inset: 0; z-index: 200; pointer-events: none; transform: translateY(101%); background: linear-gradient(180deg, var(--rose-blush), var(--rose-light) 45%, var(--teal-light)); display: grid; place-items: center; text-align: center; }
+.wipe.go { animation: wipe 1.5s cubic-bezier(.65,0,.35,1) forwards; pointer-events: auto; }
+@keyframes wipe { 0% { transform: translateY(101%); } 40%, 60% { transform: translateY(0); } 100% { transform: translateY(-101%); } }
+.wipe p { font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--ink); opacity: 0; }
+.wipe.go p { animation: wtxt 1.5s ease; }
+@keyframes wtxt { 0%, 25% { opacity: 0; } 40%, 60% { opacity: .85; } 80%, 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .rv { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<header class="top" aria-label="Progresso do experimento">
+  <div class="top-row">
+    <a class="lbl back" href="index.html">← livro</a>
+    <span class="lbl" id="stepLabel">etapa 1 de 5</span>
+  </div>
+  <div class="steps" id="steps"></div>
+</header>
+
+<!-- CAPA -->
+<section class="cover" id="cover">
+  <a class="lbl back" href="index.html">← livro</a>
+  <svg class="flask" viewBox="0 0 120 140" aria-hidden="true">
+    <defs><clipPath id="cf"><path d="M46 8h28v34l30 62c5 11-2 22-14 22H30c-12 0-19-11-14-22l30-62z"/></clipPath></defs>
+    <g clip-path="url(#cf)">
+      <rect x="0" y="82" width="120" height="60" fill="#d9928c" opacity=".75"><animate attributeName="y" values="82;76;82" dur="4s" repeatCount="indefinite"/></rect>
+      <circle cx="46" cy="108" r="4" fill="#fff" opacity=".7"><animate attributeName="cy" values="118;86" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="68" cy="112" r="3" fill="#fff" opacity=".7"><animate attributeName="cy" values="120;82" dur="3s" begin=".8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="3s" begin=".8s" repeatCount="indefinite"/></circle>
+      <circle cx="80" cy="104" r="3.5" fill="#fff" opacity=".7"><animate attributeName="cy" values="116;86" dur="2.7s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.7s" begin="1.4s" repeatCount="indefinite"/></circle>
+    </g>
+    <path d="M46 8h28v34l30 62c5 11-2 22-14 22H30c-12 0-19-11-14-22l30-62z" fill="none" stroke="#a07830" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M42 8h36" stroke="#a07830" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <p class="kicker">edição especial</p>
+  <h1>A Química<em>Entre Nós</em></h1>
+  <p class="sub">Uma história observada em laboratório.</p>
+  <button class="btn" id="enter">Entrar no laboratório</button>
+</section>
+
+<main>
+  <!-- 1 · INTRODUÇÃO -->
+  <section class="stage" data-step="1" id="s1">
+    <p class="kicker">etapa 1 · introdução</p>
+    <h2 class="title">A química entre nós</h2>
+    <div class="rule"></div>
+    <div class="card intro">
+      <p class="rv">A química é a ciência que estuda a matéria, suas propriedades, transformações e as interações entre diferentes elementos.</p>
+      <p class="rv">Quando penso nisso, gosto de imaginar que nossa história também tem um pouco de química.</p>
+      <p class="rv">Somos duas pessoas diferentes, com nossas próprias características, interesses e maneiras de enxergar o mundo. Tu, estudando as ligações e transformações da química; eu, tentando entender a lógica das coisas. Mas, de alguma forma, nossas histórias encontraram uma maneira muito bonita de se conectar.</p>
+      <p class="rv">Nossa conexão não aconteceu de uma vez. Foi sendo construída aos poucos, através das conversas diárias, das brincadeiras, dos momentos na igreja, das músicas que cantamos juntos, da confiança e de tantos pequenos detalhes.</p>
+      <p class="rv">Na química, existem ligações que dependem de determinadas condições para acontecer. E talvez exista uma comparação bonita nisso: nós também precisamos de tempo, amadurecimento e paciência.</p>
+      <p class="rv">Não queremos apressar aquilo que estamos construindo. Queremos respeitar nosso tempo e, acima de tudo, confiar em Deus.</p>
+      <p class="rv">Talvez a química consiga explicar muitas ligações e transformações, mas ainda não encontrei uma fórmula capaz de explicar completamente o que acontece comigo quando estou contigo.</p>
+    </div>
+    <div class="center" style="margin-top:28px"><button class="btn teal" id="begin">Começar o experimento ⚗</button></div>
+  </section>
+
+  <!-- 2 · ELEMENTOS -->
+  <section class="stage" data-step="2" id="s2">
+    <p class="kicker">etapa 2 · tabela periódica</p>
+    <h2 class="title">Os elementos que formam nós dois</h2>
+    <div class="rule"></div>
+    <div class="mini" id="mini" aria-hidden="true"></div>
+    <p class="lbl mini-cap">posição na tabela periódica</p>
+    <div class="tiles" id="tiles"></div>
+    <p class="lbl counter" id="elCount">toque em um elemento · 0 de 5 analisados</p>
+  </section>
+
+  <!-- 3 · RELATÓRIO -->
+  <section class="stage" data-step="3" id="s3">
+    <p class="kicker">etapa 3 · laboratório</p>
+    <h2 class="title">Relatório de laboratório: uma história em observação</h2>
+    <div class="rule"></div>
+    <div class="card rep">
+      <div class="rep-head">RELATÓRIO EXPERIMENTAL Nº 001</div>
+      <div class="rep-body">
+        <div class="field"><b>Nome do experimento</b>A química entre duas histórias.</div>
+        <div class="field"><b>Pesquisadores</b>Duas pessoas que ainda estão descobrindo tudo o que podem construir juntas.</div>
+        <div class="field"><b>Objetivo</b>Observar como uma conexão pode crescer através do tempo, da convivência, da confiança e de um propósito em comum.</div>
+
+        <div class="equip" aria-label="Equipamentos do experimento">
+          <figure>
+            <svg viewBox="0 0 54 60"><path d="M12 8v40c0 3 2 5 5 5h20c3 0 5-2 5-5V8" fill="none" stroke="#a07830" stroke-width="2" stroke-linecap="round"/><path d="M10 8h34" stroke="#a07830" stroke-width="2.4" stroke-linecap="round"/><path d="M13 30h28v18c0 3-2 5-5 5H18c-3 0-5-2-5-5z" fill="#d9928c" opacity=".7"/></svg>
+            <figcaption>Béquer</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 54 60"><path d="M22 6h10v16l14 26c2 4-1 8-5 8H13c-4 0-7-4-5-8l14-26z" fill="none" stroke="#a07830" stroke-width="2" stroke-linejoin="round"/><path d="M12 42h30l4 6c2 4-1 8-5 8H13c-4 0-7-4-5-8z" fill="#a9cbc6" opacity=".85"/><path d="M20 6h14" stroke="#a07830" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <figcaption>Erlenmeyer</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 54 60"><g fill="none" stroke="#a07830" stroke-width="2" stroke-linecap="round"><path d="M12 6v38a5 5 0 0 0 10 0V6M10 6h14"/><path d="M32 6v38a5 5 0 0 0 10 0V6M30 6h14"/></g><path d="M13 30v14a4 4 0 0 0 8 0V30z" fill="#e9b98d" opacity=".85"/><path d="M33 22v22a4 4 0 0 0 8 0V22z" fill="#d9928c" opacity=".75"/></svg>
+            <figcaption>Tubos de ensaio</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 54 60"><g fill="none" stroke="#a07830" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M27 4v34"/><path d="M23 38h8l-4 14z"/><path d="M19 4h16"/></g><path d="M23 38h8l-4 14z" fill="#a9cbc6" opacity=".9"/><circle cx="27" cy="56" r="2" fill="#5f8f8b"/></svg>
+            <figcaption>Pipeta</figcaption>
+          </figure>
+        </div>
+
+        <div class="sect on" style="margin-top:0"><h4>Materiais observados</h4>
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <div class="prog" aria-label="Progresso do experimento">
+          <div class="prog-bar"><span id="progFill"></span></div>
+          <div class="prog-row"><span class="lbl on" data-p="0">materiais</span><span class="lbl" data-p="1">mistura</span><span class="lbl" data-p="2">análise</span><span class="lbl" data-p="3">conclusão</span></div>
+        </div>
+
+        <div class="center"><button class="btn" id="startExp">Iniciar experimento</button></div>
+
+        <div class="scene-wrap" id="sceneWrap">
+          <svg class="scene" id="scene" viewBox="0 0 320 250" aria-hidden="true">
+            <defs><clipPath id="bk"><path d="M112 118v104q0 12 12 12h72q12 0 12-12V118z"/></clipPath></defs>
+            <!-- pipetas -->
+            <g stroke="#a07830" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M82 12v50l-6 22h12l-6-22"/><path d="M238 12v50l-6 22h12l-6-22"/>
+              <circle cx="82" cy="10" r="9" fill="#f0d5d2"/><circle cx="238" cy="10" r="9" fill="#dcebe8"/>
+            </g>
+            <circle class="drop" cx="82" cy="92" r="4.5" fill="#d9928c"/><circle class="drop d2" cx="82" cy="92" r="4" fill="#d9928c"/><circle class="drop d3" cx="82" cy="92" r="3.5" fill="#d9928c"/>
+            <circle class="drop" cx="238" cy="92" r="4.5" fill="#5f8f8b" style="animation-delay:.2s"/><circle class="drop d2" cx="238" cy="92" r="4" fill="#5f8f8b" style="animation-delay:.55s"/><circle class="drop d3" cx="238" cy="92" r="3.5" fill="#5f8f8b" style="animation-delay:.9s"/>
+            <!-- ligações animadas -->
+            <path d="M82 92 Q120 150 160 168" stroke="#d9928c" stroke-width="1.4" fill="none" stroke-dasharray="3 5" opacity=".55"/>
+            <path d="M238 92 Q200 150 160 168" stroke="#5f8f8b" stroke-width="1.4" fill="none" stroke-dasharray="3 5" opacity=".55"/>
+            <!-- béquer -->
+            <g clip-path="url(#bk)"><rect class="liq" x="112" y="118" width="96" height="116" fill="#d9928c" opacity=".85"/>
+              <circle class="bub" cx="136" cy="214" r="4" fill="#fff"/><circle class="bub" cx="162" cy="222" r="3" fill="#fff" style="animation-delay:.6s"/><circle class="bub" cx="184" cy="212" r="4.5" fill="#fff" style="animation-delay:1.1s"/><circle class="bub" cx="150" cy="226" r="2.5" fill="#fff" style="animation-delay:1.5s"/><circle class="bub" cx="174" cy="228" r="3" fill="#fff" style="animation-delay:.3s"/>
+            </g>
+            <path d="M112 118v104q0 12 12 12h72q12 0 12-12V118" fill="none" stroke="#a07830" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M104 118h112" stroke="#a07830" stroke-width="2.6" stroke-linecap="round"/>
+            <circle class="glowring" cx="160" cy="176" r="70" fill="none" stroke="#e9b98d" stroke-width="3"/>
+          </svg>
+          <p class="status" id="status" aria-live="polite"></p>
+        </div>
+
+        <div class="sect" id="proc">
+          <h4>Procedimento experimental</h4>
+          <p>Inicialmente, foram observadas duas histórias diferentes, que já possuíam seus próprios caminhos.</p>
+          <p>Com o passar do tempo, novas interações começaram a acontecer. Conversas foram retomadas, sentimentos foram amadurecendo e momentos passaram a ser compartilhados com cada vez mais frequência.</p>
+          <p>Foram observadas algumas situações importantes durante o experimento:</p>
+          <p>Em uma das experiências, duas vozes se encontraram durante uma música na igreja. O resultado foi uma combinação que representou muito mais do que cantar: foi a realização de um desejo que já existia.</p>
+          <p>Em outra observação, uma história inteira foi transformada em um livro digital. O experimento apresentou uma reação inesperada: lágrimas, emoção e duas pessoas descobrindo que poderiam dizer algo que até então ainda não tinham dito daquela maneira.</p>
+          <p>Também foram observados momentos de maior proximidade, conversas sobre sentimentos, demonstrações de carinho e a construção de uma confiança que permitiu compartilhar coisas que antes eram difíceis de dizer.</p>
+          <p>Com o tempo, até as famílias começaram a fazer parte dessa convivência.</p>
+          <div class="center" style="margin-top:20px"><button class="btn teal" id="analyze">Analisar resultados</button></div>
+        </div>
+
+        <div class="sect" id="resSect">
+          <h4>Resultados observados</h4>
+          <ul class="res" id="resList"></ul>
+        </div>
+
+        <div class="sect" id="concl">
+          <div class="official">
+            <span class="stamp">RESULTADO OFICIAL</span>
+            <h4>Conclusão</h4>
+            <p>O experimento apresentou resultados extraordinários, mas ainda não pode ser considerado concluído.</p>
+            <p>Foram identificadas diversas reações, algumas previsíveis e outras completamente inesperadas. Entretanto, existe uma característica curiosa: quanto mais tempo de observação, mais coisas ainda parecem existir para descobrir.</p>
+            <p>Recomenda-se a continuidade do experimento, sem acelerar etapas, respeitando as condições necessárias e confiando naquele que conduz toda a experiência.</p>
+          </div>
+          <div class="final-obs"><b>Observação final do pesquisador</b>Até o momento, não foi encontrada nenhuma evidência de que algumas horas sejam suficientes para matar a saudade. Pelo contrário: quanto mais tempo juntos, maior parece ser a vontade de continuar.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · MOLÉCULA -->
+  <section class="stage" data-step="4" id="s4">
+    <p class="kicker">etapa 4 · estrutura</p>
+    <h2 class="title">A molécula do nosso futuro</h2>
+    <div class="rule"></div>
+    <svg class="mol" id="mol" viewBox="0 0 360 360" role="group" aria-label="Molécula do nosso futuro: toque nos componentes"></svg>
+    <p class="lbl center" id="molCount" style="margin-top:6px">toque em um componente · 0 de 7</p>
+    <div class="card mol-info" id="molInfo"><p class="hint">Cada componente desta molécula representa algo que desejo construir contigo.</p></div>
+    <div class="mol-note">
+      <p>Essa molécula seria a representação de algo que ainda está sendo construído.</p>
+      <p>Não sei exatamente como será o futuro, nem conheço todos os detalhes do que Deus preparou. Mas sei quais são os componentes que desejo encontrar nele.</p>
+      <p>Fé, amor, confiança, paciência, música, família e propósito.</p>
+    </div>
+  </section>
+
+  <!-- 5 · REAÇÕES -->
+  <section class="stage" data-step="5" id="s5">
+    <p class="kicker">etapa 5 · painel de reações</p>
+    <h2 class="title">As reações que tu provoca em mim</h2>
+    <div class="rule"></div>
+    <div class="react" id="react"></div>
+    <p class="lbl center" id="rxCount" style="margin-top:20px">toque em cada amostra para reagir · 0 de 5</p>
+    <div class="rx-final" id="rxFinal"></div>
+  </section>
+
+  <!-- FIM -->
+  <section class="stage" data-step="6" id="s6">
+    <div class="endc">
+      <p class="kicker">experimento em andamento</p>
+      <div class="rule"></div>
+      <p class="big">Ela entende de química, e eu estou aprendendo a enxergar nossa história através dela.</p>
+      <div class="row">
+        <a class="btn" href="index.html">Voltar ao livro</a>
+        <button class="btn ghost" id="again">Refazer o experimento</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" id="nav" aria-label="Navegação do experimento">
+  <div class="nav-in">
+    <button class="btn ghost" id="prev">← Anterior</button>
+    <button class="btn" id="next">Próxima etapa →</button>
+  </div>
+</nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet" id="sheet">
+    <button class="x" id="mClose" aria-label="Fechar">×</button>
+    <div class="big"><div class="tile" id="mTile"></div><div><h3 id="mTitle"></h3><p class="meta" id="mMeta"></p></div></div>
+    <p class="txt" id="mTxt"></p>
+    <div class="mini" id="mMini" style="margin:18px 0 0;max-width:240px" aria-hidden="true"></div>
+  </div>
+</div>
+
+<div class="wipe" id="wipe" aria-hidden="true"><p id="wipeTxt"></p></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ═════════ DADOS (textos da edição) ═════════ */
+  var ELEMENTS = [
+    { sym: 'O',  name: 'Oxigênio',   z: 8,  pos: [2, 16], cls: 'c-a', txt: 'Representa aquilo que é essencial. Nossas conversas, nossa convivência e os pequenos momentos que se tornaram parte da rotina.' },
+    { sym: 'Fe', name: 'Ferro',      z: 26, pos: [4, 8],  cls: 'c-m', txt: 'Representa força e firmeza. A maturidade, a paciência e a confiança necessárias para continuar construindo nossa história.' },
+    { sym: 'Au', name: 'Ouro',       z: 79, pos: [6, 11], cls: 'c-m', txt: 'Representa algo precioso e raro. A importância que tu conquistou na minha vida e o quanto considero especial ter encontrado alguém como tu.' },
+    { sym: 'C',  name: 'Carbono',    z: 6,  pos: [2, 14], cls: 'c-a', txt: 'Representa possibilidades. Assim como o carbono participa de inúmeras estruturas, nossa história ainda possui tantas possibilidades e caminhos pela frente.' },
+    { sym: 'H',  name: 'Hidrogênio', z: 1,  pos: [1, 1],  cls: 'c-a', txt: 'Representa a simplicidade. Porque nem sempre são os grandes acontecimentos que tornam uma história especial. Às vezes, é uma conversa simples, uma risada ou alguns minutos juntos.' }
+  ];
+  var MATERIALS = ['Conversas diárias.', 'Risadas e brincadeiras.', 'Músicas cantadas juntos.', 'Momentos compartilhados na igreja.', 'Abraços e pequenos gestos de carinho.', 'Confiança e sinceridade.', 'Saudade nos momentos de distância.', 'Fé e paciência.'];
+  var RESULTS = [
+    'A conexão demonstrou crescimento contínuo.',
+    'A confiança apresentou resultados positivos.',
+    'A saudade mostrou-se presente mesmo após períodos curtos de distância.',
+    'A música revelou uma combinação especial.',
+    'A convivência demonstrou que, mesmo depois de muitas horas juntos, ainda existe vontade de permanecer mais um pouco.',
+    'A fé permaneceu como parte fundamental do processo.'
+  ];
+  var MOL = [
+    { n: 'FÉ',        t: 'Deus no centro de tudo. Antes de qualquer plano, sonho ou sentimento, quero que Ele continue sendo a base da nossa história.' },
+    { n: 'AMOR',      t: 'Um sentimento que cresceu e que aparece na vontade de cuidar, ouvir, compreender e permanecer.' },
+    { n: 'CONFIANÇA', t: 'A possibilidade de mostrar partes de mim que durante muito tempo preferi guardar. Saber que posso conversar contigo sobre coisas que nem sempre são fáceis de explicar.' },
+    { n: 'PACIÊNCIA', t: 'Entender que nem tudo precisa acontecer imediatamente. Existe um tempo certo, e respeitá-lo também é uma maneira de demonstrar amor.' },
+    { n: 'MÚSICA',    t: 'Algo que compartilhamos e que já nos proporcionou momentos muito especiais, principalmente quando cantamos juntos para Deus.' },
+    { n: 'FAMÍLIA',   t: 'O carinho que existe entre nossas famílias e a vontade de compartilhar muitos outros momentos juntos.' },
+    { n: 'PROPÓSITO', t: 'O desejo de construir algo que honre a Deus e que tenha Ele como fundamento.' }
+  ];
+  var REACTIONS = [
+    { n: '01', t: 'Quando te vejo', r: 'Tua presença + minha expectativa.', o: 'Coração acelerado, nervosismo e uma felicidade difícil de disfarçar.', p: 'É curioso pensar que conversamos todos os dias, compartilhamos tantas coisas e mesmo assim basta te encontrar para eu ficar nervoso novamente.' },
+    { n: '02', t: 'Quando estamos longe', r: 'Distância + lembranças.', o: 'Saudade em concentração elevada.', p: 'Às vezes, basta passar um tempo sem te ver para eu perceber o quanto gosto de ter tua presença por perto.' },
+    { n: '03', t: 'Quando cantamos juntos', r: 'Duas vozes + música + propósito.', o: 'Uma combinação que vai além das notas musicais.', p: 'Existe algo muito especial em cantar contigo. É como se nossas vozes encontrassem um jeito de caminhar juntas. E o que torna esses momentos ainda mais importantes é saber que estamos fazendo isso para Deus.' },
+    { n: '04', t: 'Quando começamos a conversar', r: 'Um assunto qualquer + curiosidade.', o: 'Uma conversa que parece não ter fim.', p: 'Podemos começar falando de algo completamente simples e, quando percebemos, já estamos falando de outra coisa, rindo ou contando detalhes do nosso dia.' },
+    { n: '05', t: 'Depois de muitas horas juntos', r: 'Convivência prolongada + vontade de permanecer.', o: 'Necessidade de mais alguns minutos.', p: 'Mesmo depois de passarmos horas juntos, ainda parece que falta tempo. Não importa quantas conversas tivemos ou quantos momentos compartilhamos: sempre existe alguma coisa que gostaríamos de fazer por mais um pouco.' }
+  ];
+
+  /* ═════════ FUNDO: partículas que se ligam ═════════ */
+  var cv = $('#bg'), cx = cv.getContext('2d'), W = 0, H = 0, DPR = 1, parts = [], mode = 'ambient', raf = 0;
+  var COLORS = ['160,64,58', '160,120,48', '95,143,139'];
+  function sizeCanvas() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function initParts() {
+    var N = W < 600 ? 34 : 56; parts = [];
+    for (var i = 0; i < N; i++) {
+      parts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .6, vy: (Math.random() - .5) * .6, r: 2 + Math.random() * 3.2, c: COLORS[i % 3] });
+    }
+  }
+  function tick() {
+    cx.clearRect(0, 0, W, H);
+    var strong = mode === 'bond', k = strong ? 0.00042 : 0.00009, reach = strong ? 230 : 150;
+    for (var i = 0; i < parts.length; i++) {
+      var a = parts[i];
+      for (var j = i + 1; j < parts.length; j++) {
+        var b = parts[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        if (d < reach) {
+          var f = d < 48 ? -k * 6 : k * (1 - d / reach) * 14;
+          var fx = dx / d * f, fy = dy / d * f;
+          a.vx += fx; a.vy += fy; b.vx -= fx; b.vy -= fy;
+        }
+        if (d < 96) {
+          cx.strokeStyle = 'rgba(' + a.c + ',' + ((1 - d / 96) * (strong ? .55 : .32)).toFixed(3) + ')';
+          cx.lineWidth = strong ? 1.6 : 1.1;
+          cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+        }
+      }
+    }
+    for (var m = 0; m < parts.length; m++) {
+      var p = parts[m];
+      p.vx *= .992; p.vy *= .992;
+      var sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy), max = strong ? 1.1 : .7;
+      if (sp > max) { p.vx = p.vx / sp * max; p.vy = p.vy / sp * max; }
+      if (sp < .12) { p.vx += (Math.random() - .5) * .05; p.vy += (Math.random() - .5) * .05; }
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) { p.vx *= -1; p.x = Math.max(0, Math.min(W, p.x)); }
+      if (p.y < 0 || p.y > H) { p.vy *= -1; p.y = Math.max(0, Math.min(H, p.y)); }
+      cx.fillStyle = 'rgba(' + p.c + ',.55)';
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  sizeCanvas(); initParts();
+  if (reduce) { tick(); cancelAnimationFrame(raf); } else { tick(); }
+  addEventListener('resize', function () { sizeCanvas(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) cancelAnimationFrame(raf); else if (!reduce) { cancelAnimationFrame(raf); tick(); }
+  });
+
+  /* ═════════ NAVEGAÇÃO ENTRE ETAPAS ═════════ */
+  var STEPS = ['Intro', 'Elementos', 'Relatório', 'Molécula', 'Reações'];
+  var cur = 0, busy = false;
+  var stepsEl = $('#steps');
+  STEPS.forEach(function (nm, i) {
+    var s = document.createElement('div'); s.className = 'step'; s.dataset.i = i + 1;
+    s.innerHTML = '<div class="atom">' + (i + 1) + '</div><span class="nm">' + nm + '</span>';
+    stepsEl.appendChild(s);
+    if (i < STEPS.length - 1) { var b = document.createElement('div'); b.className = 'bond'; stepsEl.appendChild(b); }
+  });
+  function paintSteps() {
+    $$('.step', stepsEl).forEach(function (s) {
+      var i = +s.dataset.i;
+      s.classList.toggle('now', i === cur);
+      s.classList.toggle('done', i < cur || cur === 6);
+    });
+    $$('.bond', stepsEl).forEach(function (b, idx) { b.classList.toggle('on', idx + 1 < cur || cur === 6); });
+    $('#stepLabel').textContent = cur >= 1 && cur <= 5 ? 'etapa ' + cur + ' de 5' : 'experimento';
+    $('#prev').style.visibility = cur <= 1 ? 'hidden' : 'visible';
+    $('#next').textContent = cur === 5 ? 'Finalizar ✦' : 'Próxima etapa →';
+    $('#next').style.visibility = cur >= 6 ? 'hidden' : 'visible';
+  }
+  function swap(n) {
+    cur = n;
+    $$('.stage').forEach(function (s) { s.classList.toggle('on', +s.dataset.step === n); });
+    document.body.classList.toggle('lab', n >= 1);
+    mode = n === 1 ? 'bond' : 'ambient';
+    paintSteps();
+    window.scrollTo(0, 0);
+    if (n === 1) observeIntro();
+  }
+  function go(n, label) {
+    if (busy || n === cur) return;
+    busy = true;
+    var w = $('#wipe');
+    $('#wipeTxt').textContent = label || (n > cur ? 'avançando no experimento' : 'voltando à bancada');
+    w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
+    setTimeout(function () { swap(n); }, reduce ? 0 : 620);
+    setTimeout(function () { w.classList.remove('go'); busy = false; }, reduce ? 30 : 1500);
+  }
+  $('#enter').onclick = function () { go(1, 'preparando o laboratório'); };
+  $('#begin').onclick = function () { go(2, 'calibrando instrumentos'); };
+  $('#next').onclick = function () { go(cur === 5 ? 6 : cur + 1); };
+  $('#prev').onclick = function () { go(cur - 1); };
+  $('#again').onclick = function () { resetAll(); go(0, 'reiniciando'); setTimeout(function () { document.body.classList.remove('lab'); $('#cover').style.display = ''; }, 700); };
+
+  /* revelar parágrafos da introdução ao rolar */
+  var io = null;
+  function observeIntro() {
+    var els = $$('#s1 .rv');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    if (io) io.disconnect();
+    io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, { threshold: .15 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ═════════ ETAPA 2 · TABELA PERIÓDICA ═════════ */
+  function buildMini(el, selPos) {
+    el.innerHTML = '';
+    for (var r = 1; r <= 7; r++) for (var c = 1; c <= 18; c++) {
+      var i = document.createElement('i'); i.dataset.r = r; i.dataset.c = c;
+      ELEMENTS.forEach(function (e) {
+        if (e.pos[0] === r && e.pos[1] === c) { i.classList.add('lit'); if (selPos && selPos[0] === r && selPos[1] === c) i.classList.add('sel'); }
+      });
+      el.appendChild(i);
+    }
+  }
+  buildMini($('#mini'));
+  var seenEl = {};
+  function tileHTML(e) { return '<span class="z">' + e.z + '</span><span class="ck">✓</span><span class="sy">' + e.sym + '</span><span class="nm">' + e.name + '</span><span class="scan"></span>'; }
+  ELEMENTS.forEach(function (e) {
+    var b = document.createElement('button'); b.className = 'tile ' + e.cls; b.type = 'button';
+    b.setAttribute('aria-label', e.name + ', número atômico ' + e.z); b.innerHTML = tileHTML(e);
+    b.onclick = function () {
+      buildMini($('#mini'), e.pos);
+      b.classList.remove('pick'); void b.offsetWidth; b.classList.add('pick');
+      setTimeout(function () { openModal(e, b); }, reduce ? 0 : 520);
+      seenEl[e.sym] = 1; b.classList.add('seen');
+      var n = Object.keys(seenEl).length;
+      $('#elCount').textContent = n === 5 ? 'todos os elementos analisados ✓' : 'toque em um elemento · ' + n + ' de 5 analisados';
+    };
+    $('#tiles').appendChild(b);
+  });
+  var lastFocus = null;
+  function openModal(e, from) {
+    lastFocus = from;
+    var t = $('#mTile'); t.className = 'tile ' + e.cls; t.innerHTML = tileHTML(e);
+    $('#mTitle').textContent = e.name; $('#mMeta').textContent = e.sym + ' · número atômico ' + e.z;
+    $('#mTxt').textContent = e.txt; buildMini($('#mMini'), e.pos);
+    $('#modal').classList.add('on'); $('#mClose').focus();
+  }
+  function closeModal() { $('#modal').classList.remove('on'); if (lastFocus) lastFocus.focus(); }
+  $('#mClose').onclick = closeModal;
+  $('#modal').addEventListener('click', function (ev) { if (ev.target === this) closeModal(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeModal(); });
+
+  /* ═════════ ETAPA 3 · RELATÓRIO ═════════ */
+  MATERIALS.forEach(function (m) {
+    var c = document.createElement('span'); c.className = 'chip';
+    c.innerHTML = '<svg viewBox="0 0 12 16"><path d="M3 1h6M4 1v5L1 13c-.5 1 .2 2 1.2 2h7.6c1 0 1.7-1 1.2-2L8 6V1" fill="none" stroke="#a07830" stroke-width="1.2" stroke-linejoin="round"/><path d="M2.4 11h7.2l1 2c.3.7-.1 1.5-1 1.5H2.4c-.9 0-1.3-.8-1-1.5z" fill="#d9928c" opacity=".8"/></svg>' + m;
+    $('#chips').appendChild(c);
+  });
+  var rState = 0; // 0 materiais, 1 mixing, 2 mixed, 3 analysing, 4 done
+  function setProg(i, pct) {
+    $('#progFill').style.width = pct + '%';
+    $$('.prog-row .lbl').forEach(function (l) { l.classList.toggle('on', +l.dataset.p <= i); });
+  }
+  setProg(0, 6);
+  $('#startExp').onclick = function () {
+    if (rState) return; rState = 1;
+    var b = this; b.disabled = true; b.textContent = 'Experimento em andamento…';
+    $('#sceneWrap').classList.add('on');
+    var sc = $('#scene'); sc.classList.add('running'); setProg(1, 40);
+    var msgs = ['misturando substâncias', 'partículas interagindo', 'observando a reação'], i = 0, st = $('#status');
+    st.textContent = msgs[0];
+    var tm = setInterval(function () { i++; if (i < msgs.length) st.textContent = msgs[i]; }, 1400);
+    setTimeout(function () {
+      clearInterval(tm); sc.classList.remove('running'); sc.classList.add('done');
+      st.textContent = 'reação concluída ✓'; setProg(1, 55); rState = 2;
+      b.style.display = 'none';
+      $('#proc').classList.add('on');
+      setTimeout(function () { $('#proc').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, 250);
+    }, reduce ? 300 : 4300);
+  };
+  RESULTS.forEach(function (r, i) {
+    var li = document.createElement('li'); li.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t">' + r + '</span>';
+    $('#resList').appendChild(li);
+  });
+  $('#analyze').onclick = function () {
+    if (rState !== 2) return; rState = 3; this.disabled = true; this.textContent = 'Analisando…';
+    setProg(2, 70);
+    $('#resSect').classList.add('on');
+    setTimeout(function () { $('#resSect').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, 200);
+    var lis = $$('#resList li');
+    lis.forEach(function (li, i) {
+      setTimeout(function () { li.classList.add('scanning'); }, 500 + i * 1100);
+      setTimeout(function () { li.classList.remove('scanning'); li.classList.add('found'); setProg(2, 70 + (i + 1) * 3); }, 1000 + i * 1100);
+    });
+    setTimeout(function () {
+      $('#concl').classList.add('on'); setProg(3, 100); rState = 4;
+      $('#analyze').textContent = 'Análise concluída ✓';
+      setTimeout(function () { $('#concl').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, 300);
+    }, 1400 + lis.length * 1100);
+  };
+
+  /* ═════════ ETAPA 4 · MOLÉCULA ═════════ */
+  var svgNS = 'http://www.w3.org/2000/svg';
+  function sv(tag, attrs, parent) { var e = document.createElementNS(svgNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  var CXY = 180, RR = 118, pts = [{ x: CXY, y: CXY, r: 42, core: true, d: MOL[0] }];
+  for (var k = 1; k <= 6; k++) {
+    var ang = (-90 + (k - 1) * 60) * Math.PI / 180;
+    pts.push({ x: CXY + RR * Math.cos(ang), y: CXY + RR * Math.sin(ang), r: 36, d: MOL[k] });
+  }
+  var molEl = $('#mol'), gb = sv('g', {}, molEl), gn = sv('g', {}, molEl);
+  function bondLine(a, b, off, cls) {
+    var dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy), nx = -dy / d * off, ny = dx / d * off;
+    sv('line', { x1: a.x + nx, y1: a.y + ny, x2: b.x + nx, y2: b.y + ny, 'class': 'bondl ' + (cls || '') }, gb);
+  }
+  for (var q = 1; q <= 6; q++) bondLine(pts[0], pts[q], 0);                        // centro–anel
+  for (var q2 = 1; q2 <= 6; q2++) {                                                  // anel (ligações alternadas simples/duplas)
+    var a1 = pts[q2], b1 = pts[q2 % 6 + 1];
+    if (q2 % 2) { bondLine(a1, b1, -2.6); bondLine(a1, b1, 2.6); } else bondLine(a1, b1, 0, 'thin');
+  }
+  for (var q3 = 1; q3 <= 6; q3++) {                                                  // elétrons viajando pelas ligações
+    var el = sv('circle', { r: 3, 'class': 'elec' }, gb);
+    var am = sv('animateMotion', { dur: (3 + q3 * .45) + 's', repeatCount: 'indefinite', path: 'M' + pts[0].x + ',' + pts[0].y + ' L' + pts[q3].x + ',' + pts[q3].y, begin: (q3 * .3) + 's' }, el);
+    sv('animate', { attributeName: 'opacity', values: '0;1;1;0', dur: (3 + q3 * .45) + 's', repeatCount: 'indefinite', begin: (q3 * .3) + 's' }, el);
+  }
+  var seenMol = {}, nodes = [];
+  pts.forEach(function (p, i) {
+    var g = sv('g', { 'class': 'node' + (p.core ? ' core' : ''), tabindex: 0, role: 'button', 'aria-label': p.d.n }, gn);
+    sv('circle', { cx: p.x, cy: p.y, r: p.r + 2, 'class': 'halo' }, g);
+    sv('circle', { cx: p.x, cy: p.y, r: p.r, 'class': 'body' }, g);
+    var t = sv('text', { x: p.x, y: p.y + 3.4, 'font-size': p.d.n.length > 7 ? 8.6 : (p.core ? 13 : 10.5) }, g); t.textContent = p.d.n;
+    function pick() {
+      nodes.forEach(function (n) { n.classList.remove('sel'); });
+      g.classList.add('sel', 'seen'); seenMol[p.d.n] = 1;
+      $('#molInfo').innerHTML = '<h3></h3><p></p>'; $('#molInfo h3').textContent = p.d.n; $('#molInfo p').textContent = p.d.t;
+      var c = Object.keys(seenMol).length; $('#molCount').textContent = c === 7 ? 'molécula completa ✓' : 'toque em um componente · ' + c + ' de 7';
+    }
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+    nodes.push(g);
+  });
+
+  /* ═════════ ETAPA 5 · REAÇÕES ═════════ */
+  var doneRx = 0;
+  REACTIONS.forEach(function (r) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'rx';
+    var bubbles = ''; for (var i = 0; i < 9; i++) bubbles += '<i style="left:' + (8 + i * 10.5) + '%;animation-delay:' + (i * .09) + 's"></i>';
+    b.innerHTML = '<div class="fx">' + bubbles + '</div><div class="num">REAÇÃO Nº ' + r.n + '</div><h3>' + r.t + '</h3>' +
+      '<div class="rg"><b>Reagentes</b>' + r.r + '</div><div class="tap">toque para reagir</div>' +
+      '<div class="out"><div class="res-l"><b>Resultado</b>' + r.o + '</div><p>' + r.p + '</p></div>';
+    b.onclick = function () {
+      if (b.classList.contains('done') || b.classList.contains('reacting')) return;
+      b.classList.add('reacting');
+      setTimeout(function () {
+        b.classList.remove('reacting'); b.classList.add('done'); doneRx++;
+        $('#rxCount').textContent = doneRx === 5 ? 'todas as amostras reagiram ✓' : 'toque em cada amostra para reagir · ' + doneRx + ' de 5';
+        if (doneRx === 5) {
+          var f = $('#rxFinal'); f.innerHTML = '<div class="quote">“Aparentemente, essa reação não possui um ponto de saturação conhecido.”</div>';
+          setTimeout(function () { f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }, 600);
+        }
+      }, reduce ? 50 : 1300);
+    };
+    $('#react').appendChild(b);
+  });
+
+  /* ═════════ REINICIAR ═════════ */
+  function resetAll() {
+    seenEl = {}; seenMol = {}; doneRx = 0; rState = 0;
+    $$('.tile.seen').forEach(function (t) { t.classList.remove('seen', 'pick'); });
+    buildMini($('#mini')); $('#elCount').textContent = 'toque em um elemento · 0 de 5 analisados';
+    $('#startExp').style.display = ''; $('#startExp').disabled = false; $('#startExp').textContent = 'Iniciar experimento';
+    $('#sceneWrap').classList.remove('on'); $('#scene').classList.remove('running', 'done'); $('#status').textContent = '';
+    ['proc', 'resSect', 'concl'].forEach(function (id) { $('#' + id).classList.remove('on'); });
+    $$('#resList li').forEach(function (l) { l.classList.remove('found', 'scanning'); });
+    $('#analyze').disabled = false; $('#analyze').textContent = 'Analisar resultados'; setProg(0, 6);
+    nodes.forEach(function (n) { n.classList.remove('sel', 'seen'); });
+    $('#molInfo').innerHTML = '<p class="hint">Cada componente desta molécula representa algo que desejo construir contigo.</p>';
+    $('#molCount').textContent = 'toque em um componente · 0 de 7';
+    $$('.rx').forEach(function (r) { r.classList.remove('done', 'reacting'); });
+    $('#rxFinal').innerHTML = ''; $('#rxCount').textContent = 'toque em cada amostra para reagir · 0 de 5';
+    $$('#s1 .rv').forEach(function (e) { e.classList.remove('in'); });
+  }
+  paintSteps();
+})();
+</script>
+</body>
+</html>
