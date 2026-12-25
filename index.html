@@ -1518,6 +1518,243 @@
       padding-top: 20px;
     }
   </style>
+<style id="natal-css">
+/* ═══════════ ESPECIAL DE NATAL — OPERAÇÃO: FELIZ NATAL ═══════════ */
+body.natal-open { overflow: hidden; }
+#natal {
+  --n-green: #0f2a22; --n-green2: #17382d; --n-wine: #5e1a27; --n-wine2: #7d2535;
+  --n-gold: #d4ae6a; --n-gold2: #f0d9a0; --n-cream: #fdf4e7; --n-night: #0c1330; --n-night2: #1b2550;
+  position: fixed; inset: 0; z-index: 1000; display: none; color: var(--n-cream);
+  font-family: 'Cormorant Garamond', Georgia, serif; -webkit-font-smoothing: antialiased;
+  background: var(--n-green);
+}
+#natal.on { display: block; animation: nIn .7s ease both; }
+@keyframes nIn { from { opacity: 0; } to { opacity: 1; } }
+#natal * { box-sizing: border-box; }
+#natal button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+#natal button:focus-visible { outline: 2px solid var(--n-gold); outline-offset: 3px; }
+.n-bg { position: absolute; inset: 0; transition: background 1.6s ease; background:
+  radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212,174,106,.16), transparent 70%),
+  radial-gradient(ellipse 70% 60% at 50% 110%, rgba(94,26,39,.55), transparent 70%),
+  linear-gradient(180deg, #123227, #0b1f19); }
+#natal[data-theme="night"] .n-bg { background:
+  radial-gradient(ellipse 60% 40% at 50% 18%, rgba(240,217,160,.22), transparent 70%),
+  linear-gradient(180deg, #0a1030, #141c46 60%, #1b2550); }
+#natal[data-theme="warm"] .n-bg { background:
+  radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212,174,106,.2), transparent 70%),
+  linear-gradient(180deg, #3b1019, #260a11); }
+#nSnow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.n-lights { position: absolute; top: 0; left: 0; right: 0; height: 44px; z-index: 4; pointer-events: none; display: flex; justify-content: space-between; padding: 0 2%; }
+.n-lights::before { content: ''; position: absolute; left: -2%; right: -2%; top: -14px; height: 34px; border-bottom: 2px solid rgba(212,174,106,.45); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.n-lights i { position: relative; width: 9px; height: 13px; border-radius: 50% 50% 55% 55%; margin-top: 8px; animation: nTw 2.8s ease-in-out infinite; }
+.n-lights i:nth-child(odd) { margin-top: 16px; }
+.n-lights i:nth-child(4n+1) { background: #f0d9a0; box-shadow: 0 0 10px 2px rgba(240,217,160,.7); }
+.n-lights i:nth-child(4n+2) { background: #d9566a; box-shadow: 0 0 10px 2px rgba(217,86,106,.6); animation-delay: .5s; }
+.n-lights i:nth-child(4n+3) { background: #6fbf95; box-shadow: 0 0 10px 2px rgba(111,191,149,.55); animation-delay: 1.1s; }
+.n-lights i:nth-child(4n+4) { background: #fdf4e7; box-shadow: 0 0 10px 2px rgba(253,244,231,.55); animation-delay: 1.7s; }
+@keyframes nTw { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.n-top { position: absolute; top: 40px; left: 0; right: 0; z-index: 10; display: none; padding: 8px 14px 14px; background: linear-gradient(180deg, var(--hdr) 78%, transparent); }
+#natal { --hdr: rgba(13,35,28,.97); }
+#natal[data-theme="night"] { --hdr: rgba(11,18,50,.97); }
+#natal[data-theme="warm"] { --hdr: rgba(46,12,21,.97); }
+#natal.lab .n-top { display: block; }
+.n-top-row { display: flex; align-items: center; justify-content: space-between; max-width: 760px; margin: 0 auto 8px; }
+.n-lbl { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--n-gold); opacity: .9; }
+.n-close { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--n-gold2); border: 1px solid rgba(212,174,106,.4) !important; padding: 8px 12px; border-radius: 2px; background: rgba(0,0,0,.25) !important; }
+.n-close.abs { position: absolute; top: 52px; left: 14px; z-index: 11; }
+#natal.lab .n-close.abs { display: none; }
+.n-dots { display: flex; gap: 6px; justify-content: center; max-width: 760px; margin: 0 auto; }
+.n-dots b { flex: 1; max-width: 46px; height: 3px; border-radius: 3px; background: rgba(240,217,160,.2); transition: background .5s; cursor: pointer; }
+.n-dots b.done { background: rgba(240,217,160,.55); }
+.n-dots b.now { background: var(--n-gold2); box-shadow: 0 0 8px rgba(240,217,160,.8); }
+.n-main { position: absolute; inset: 0; z-index: 5; }
+.n-stage { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 118px 18px 120px; display: none; -webkit-overflow-scrolling: touch; }
+.n-stage.on { display: block; animation: nStage .9s ease both; }
+.n-stage.poster { padding-top: 70px; }
+@keyframes nStage { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.n-wrap { max-width: 620px; margin: 0 auto; }
+.n-kicker { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9.5px; letter-spacing: 4px; text-transform: uppercase; color: var(--n-gold); text-align: center; margin-bottom: 10px; }
+.n-h { font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(25px, 6.6vw, 34px); line-height: 1.25; text-align: center; color: var(--n-cream); margin-bottom: 6px; }
+.n-rule { width: 54px; height: 1px; margin: 14px auto 22px; background: linear-gradient(90deg, transparent, var(--n-gold), transparent); }
+.n-p { font-size: clamp(18px, 4.6vw, 20.5px); line-height: 1.85; color: rgba(253,244,231,.9); margin-bottom: 14px; }
+.n-narr { font-style: italic; color: var(--n-gold2); font-size: clamp(18px, 4.6vw, 20px); line-height: 1.75; margin: 16px 0; padding-left: 14px; border-left: 2px solid rgba(212,174,106,.5); }
+.n-narr small { display: block; font-family: 'Jost', sans-serif; font-style: normal; font-size: 8px; letter-spacing: 2.4px; text-transform: uppercase; opacity: .65; margin-bottom: 3px; }
+.n-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Jost', sans-serif; font-weight: 400; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #1a0f08 !important; background: linear-gradient(135deg, #f0d9a0, #c9a660) !important; padding: 15px 26px; border-radius: 999px; box-shadow: 0 8px 22px rgba(0,0,0,.35); transition: transform .2s, opacity .3s; }
+.n-btn:hover { transform: translateY(-1px); }
+.n-btn:active { transform: scale(.97); }
+.n-btn.ghost { color: var(--n-gold2) !important; background: transparent !important; border: 1px solid rgba(212,174,106,.5) !important; box-shadow: none; }
+.n-btn.sm { padding: 11px 18px; font-size: 9.5px; letter-spacing: 2.4px; }
+.n-btn[disabled] { opacity: .4; pointer-events: none; }
+.n-c { text-align: center; }
+.n-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0; }
+.n-nav { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; display: none; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(8,20,16,.96) 70%, transparent); }
+#natal.lab .n-nav { display: block; }
+#natal[data-theme="night"] .n-nav { background: linear-gradient(0deg, rgba(10,16,48,.96) 70%, transparent); }
+#natal[data-theme="warm"] .n-nav { background: linear-gradient(0deg, rgba(38,10,17,.96) 70%, transparent); }
+.n-nav-in { max-width: 620px; margin: 0 auto; display: flex; justify-content: space-between; gap: 10px; }
+.n-nav .n-btn { padding: 12px 20px; font-size: 10px; }
+
+/* pôster */
+.p-poster { text-align: center; padding-top: 4vh; }
+.p-tree { width: min(210px, 52vw); height: auto; margin: 0 auto 6px; display: block; filter: drop-shadow(0 0 18px rgba(240,217,160,.28)); }
+.p-tag { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--n-gold2); opacity: .85; margin: 8px 0 12px; }
+.p-t1 { font-family: 'Marcellus', serif; font-size: clamp(18px, 5vw, 24px); letter-spacing: 8px; color: var(--n-gold2); }
+.p-t2 { font-family: 'Marcellus', serif; font-size: clamp(40px, 13.5vw, 70px); line-height: 1; letter-spacing: 3px; margin: 4px 0 12px; background: linear-gradient(180deg, #fff4d2, #d4ae6a 60%, #a07830); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.p-sub { font-style: italic; font-size: clamp(16px, 4.4vw, 20px); color: rgba(253,244,231,.8); max-width: 330px; margin: 0 auto 18px; line-height: 1.6; }
+.p-meta { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 8.5px; letter-spacing: 3px; text-transform: uppercase; color: var(--n-gold); margin-bottom: 24px; line-height: 2; }
+.p-star { animation: nTw 3s ease-in-out infinite; }
+
+/* prólogo */
+.n-line { opacity: 0; transform: translateY(10px); transition: opacity 1s ease, transform 1s ease; }
+.n-line.in { opacity: 1; transform: none; }
+
+/* chat */
+.n-chat { background: rgba(6,16,12,.5); border: 1px solid rgba(212,174,106,.25); border-radius: 16px; padding: 14px 12px; min-height: 120px; max-height: 58vh; overflow-y: auto; scroll-behavior: smooth; }
+.n-chat .sep { text-align: center; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 8.5px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--n-gold); opacity: .8; margin: 12px 0 8px; }
+.msg { display: flex; margin: 3px 0; animation: nMsg .45s ease both; }
+.msg.g { justify-content: flex-end; }
+@keyframes nMsg { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+.msg .b { max-width: 82%; padding: 8px 11px 6px; border-radius: 14px; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 14.5px; line-height: 1.45; position: relative; word-wrap: break-word; }
+.msg.g .b { background: linear-gradient(135deg, var(--n-wine2), var(--n-wine)); color: var(--n-cream); border-bottom-right-radius: 4px; }
+.msg.a .b { background: #f6ead6; color: #1a0f08; border-bottom-left-radius: 4px; }
+.msg .t { display: block; text-align: right; font-size: 9.5px; opacity: .6; margin-top: 2px; letter-spacing: .5px; }
+.msg .q { display: block; border-left: 3px solid var(--n-gold); background: rgba(0,0,0,.14); border-radius: 6px; padding: 4px 8px; margin: 0 0 5px; font-size: 12.5px; opacity: .92; }
+.msg.a .q { background: rgba(94,26,39,.1); }
+.msg .q b { display: block; font-weight: 400; font-size: 11px; color: var(--n-gold); }
+.msg.a .q b { color: var(--n-wine); }
+.msg .rx { position: absolute; bottom: -11px; right: 8px; background: #11271f; border-radius: 10px; padding: 0 4px; font-size: 12px; line-height: 1.4; border: 1px solid rgba(212,174,106,.3); }
+.msg.has-rx { margin-bottom: 13px; }
+.msg .reel { display: block; border: 1px dashed rgba(240,217,160,.55); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; margin-bottom: 2px; }
+.msg .reel b { display: block; font-weight: 400; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--n-gold2); margin-bottom: 3px; }
+.msg .stk { font-size: 12.5px; font-style: italic; opacity: .85; }
+.typing { display: inline-flex; gap: 4px; padding: 10px 14px; background: #f6ead6; border-radius: 14px; margin: 3px 0; }
+.typing.g { background: var(--n-wine); float: right; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: #7a5a42; animation: nDot 1s infinite; }
+.typing.g i { background: var(--n-gold2); }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes nDot { 0%,100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(-4px); opacity: 1; } }
+.n-ctrl { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 4px; }
+.n-who { display: flex; justify-content: space-between; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 8.5px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--n-gold); opacity: .8; margin-bottom: 6px; padding: 0 4px; }
+
+/* relógio / missão */
+.n-clock { text-align: center; margin: 6px 0 14px; padding: 18px 10px 16px; border: 1px solid rgba(212,174,106,.35); border-radius: 16px; background: rgba(0,0,0,.35); position: relative; overflow: hidden; }
+.n-clock::before { content: ''; position: absolute; left: 0; right: 0; top: -40%; height: 40%; background: linear-gradient(180deg, transparent, rgba(111,191,149,.12), transparent); animation: nScan 3.4s linear infinite; }
+@keyframes nScan { to { top: 140%; } }
+.n-digits { font-family: 'Jost', sans-serif; font-weight: 200; font-size: clamp(50px, 16vw, 84px); letter-spacing: 3px; color: #ffe9b0; text-shadow: 0 0 18px rgba(240,217,160,.5); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.n-clock .sm { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--n-gold); margin-top: 4px; min-height: 14px; }
+.n-clock.flash { animation: nFlash 1s ease; }
+@keyframes nFlash { 0% { box-shadow: 0 0 0 0 rgba(240,217,160,.9); } 100% { box-shadow: 0 0 0 40px rgba(240,217,160,0); } }
+.n-log { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 12px; line-height: 1.8; color: #9fd8b8; background: rgba(0,0,0,.35); border-radius: 10px; padding: 10px 12px; min-height: 92px; margin-bottom: 14px; }
+.n-log div { animation: nMsg .4s ease both; }
+.n-stamp { display: inline-block; font-family: 'Marcellus', serif; font-size: clamp(22px, 7vw, 32px); letter-spacing: 5px; color: #9fd8b8; border: 3px solid #9fd8b8; padding: 6px 16px; border-radius: 6px; transform: rotate(-4deg) scale(1); animation: nStamp .6s cubic-bezier(.2,1.6,.4,1) both; margin: 10px 0; }
+@keyframes nStamp { from { transform: rotate(-4deg) scale(2.4); opacity: 0; } to { transform: rotate(-4deg) scale(1); opacity: 1; } }
+.n-hide { display: none; }
+.n-bar { height: 6px; background: rgba(240,217,160,.15); border-radius: 6px; overflow: hidden; margin: 8px 0 2px; }
+.n-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #d9566a, #f0d9a0); }
+.n-big { font-family: 'Marcellus', serif; text-align: center; font-size: clamp(22px, 6.6vw, 30px); color: var(--n-gold2); letter-spacing: 1.5px; line-height: 1.3; margin: 12px 0; animation: nStage .8s ease both; }
+.n-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.n-pair div { border: 1px solid rgba(212,174,106,.35); border-radius: 12px; padding: 12px 10px; text-align: center; background: rgba(0,0,0,.25); font-size: 17px; line-height: 1.4; }
+.n-pair b { display: block; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 24px; color: #ffe9b0; letter-spacing: 1px; }
+
+/* arquivo confidencial */
+.n-case { border: 1px solid rgba(212,174,106,.4); background: rgba(240,230,205,.07); border-radius: 12px; padding: 18px 14px 12px; position: relative; margin-top: 22px; }
+.n-case h4 { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #ff9aa6; text-align: center; margin-bottom: 4px; }
+.n-case h3 { font-family: 'Marcellus', serif; font-weight: 400; text-align: center; font-size: 20px; margin-bottom: 14px; color: var(--n-cream); }
+.n-ev { display: block; width: 100%; text-align: left; border: 1px solid rgba(212,174,106,.3) !important; border-radius: 10px; margin-bottom: 8px; padding: 12px 14px; background: rgba(0,0,0,.25) !important; transition: background .3s; }
+.n-ev .h { display: block; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--n-gold); }
+.n-ev .bd { display: block; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .8s ease, opacity .6s ease; font-size: 18px; line-height: 1.55; }
+.n-ev.open .bd { max-height: 260px; opacity: 1; margin-top: 6px; }
+.n-ev.open { background: rgba(240,217,160,.1) !important; }
+.n-closed { text-align: center; margin-top: 8px; }
+
+/* arquivos: abas, linha do tempo e galeria */
+.n-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 18px; }
+.n-tabs button { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 2.6px; text-transform: uppercase; color: var(--n-gold2); border: 1px solid rgba(212,174,106,.4) !important; padding: 10px 16px; border-radius: 999px; }
+.n-tabs button.on { background: var(--n-gold) !important; color: #1a0f08 !important; }
+.n-tl { position: relative; padding-left: 26px; }
+.n-tl::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--n-gold), rgba(212,174,106,.15)); }
+.n-day { font-family: 'Marcellus', serif; font-size: 18px; color: var(--n-gold2); margin: 18px 0 8px; letter-spacing: 1.5px; position: relative; }
+.n-day::before { content: ''; position: absolute; left: -26px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--n-gold); box-shadow: 0 0 12px rgba(240,217,160,.7); }
+.n-ev-t { position: relative; margin: 0 0 8px; padding: 10px 12px; border: 1px solid rgba(212,174,106,.25); border-radius: 10px; background: rgba(0,0,0,.25); font-size: 17.5px; line-height: 1.45; }
+.n-ev-t::before { content: ''; position: absolute; left: -23px; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: #d9566a; }
+.n-ev-t b { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 2px; color: #ffe9b0; margin-right: 6px; }
+.n-gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.n-gal button { border: 1px solid rgba(212,174,106,.35) !important; border-radius: 10px; overflow: hidden; background: #fffdf8 !important; padding: 6px 6px 26px; position: relative; box-shadow: 0 8px 18px rgba(0,0,0,.4); }
+.n-gal button:nth-child(odd) { transform: rotate(-1.4deg); } .n-gal button:nth-child(even) { transform: rotate(1.3deg); }
+.n-gal img { width: 100%; height: 150px; object-fit: cover; object-position: top; display: block; border-radius: 4px; }
+.n-gal span { position: absolute; left: 4px; right: 4px; bottom: 5px; text-align: center; font-family: 'Pinyon Script', cursive; font-size: 14px; color: #5d4030; line-height: 1.1; }
+#nLight { position: absolute; inset: 0; z-index: 30; display: none; background: rgba(0,0,0,.92); align-items: center; justify-content: center; flex-direction: column; padding: 16px; }
+#nLight.on { display: flex; animation: nIn .3s ease; }
+#nLight img { max-width: 100%; max-height: 76vh; border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+#nLight p { margin-top: 12px; font-style: italic; text-align: center; color: var(--n-gold2); max-width: 420px; font-size: 17px; line-height: 1.5; }
+#nLight .lx { position: absolute; top: 14px; right: 14px; font-size: 28px; width: 44px; height: 44px; color: var(--n-cream); }
+#nLight .lp, #nLight .ln { position: absolute; top: 50%; font-size: 32px; width: 44px; height: 64px; margin-top: -32px; color: var(--n-gold2); }
+#nLight .lp { left: 2px; } #nLight .ln { right: 2px; }
+
+/* um ano depois */
+.n-year { text-align: center; padding: 16px 0 8px; }
+.n-year .yr { font-family: 'Marcellus', serif; font-size: clamp(54px, 18vw, 92px); letter-spacing: 4px; color: var(--n-gold2); line-height: 1; text-shadow: 0 0 22px rgba(240,217,160,.4); display: inline-block; }
+.n-year .yr.flip { animation: nYr 1.5s ease both; }
+@keyframes nYr { 0% { transform: rotateX(0); opacity: 1; filter: blur(0); } 45% { transform: rotateX(90deg); opacity: 0; filter: blur(6px); } 55% { transform: rotateX(-90deg); opacity: 0; filter: blur(6px); } 100% { transform: rotateX(0); opacity: 1; filter: blur(0); } }
+.n-year .dt { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 3.5px; text-transform: uppercase; color: var(--n-gold); margin-bottom: 6px; }
+.n-after { font-family: 'Marcellus', serif; font-size: clamp(24px, 7vw, 34px); letter-spacing: 3px; text-align: center; color: #ffe9b0; margin: 14px 0 6px; animation: nStage 1s ease both; }
+.fc { perspective: 900px; display: block; width: 100%; margin: 0 0 12px; text-align: left; }
+.fc-in { display: grid; transition: transform .9s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
+.fc.flipped .fc-in { transform: rotateY(180deg); }
+.fc .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; padding: 16px 16px 14px; border: 1px solid rgba(212,174,106,.4); }
+.fc .front { background: rgba(0,0,0,.35); }
+.fc .back { transform: rotateY(180deg); background: linear-gradient(135deg, rgba(125,37,53,.75), rgba(94,26,39,.85)); border-color: rgba(240,217,160,.55); }
+.fc .y { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 3px; color: var(--n-gold); text-transform: uppercase; }
+.fc h3 { font-family: 'Marcellus', serif; font-weight: 400; font-size: 20px; margin: 3px 0 8px; color: var(--n-cream); }
+.fc p { font-size: 18px; line-height: 1.6; color: rgba(253,244,231,.92); }
+.fc .tip { margin-top: 8px; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 8.5px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--n-gold2); opacity: .8; }
+
+/* verdadeiro natal */
+.n-sky { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.n-sky i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; animation: nTw 4s ease-in-out infinite; }
+.n-star { display: block; margin: 4px auto 6px; width: 130px; height: 130px; cursor: pointer; filter: drop-shadow(0 0 6px rgba(240,217,160,.25)); transition: filter 1.6s ease, transform 1.6s ease; }
+.n-star.lit { filter: drop-shadow(0 0 22px rgba(255,236,170,.95)) drop-shadow(0 0 60px rgba(240,217,160,.6)); transform: scale(1.12); }
+.n-star .core { fill: #5f5a47; transition: fill 1.6s ease; }
+.n-star.lit .core { fill: #fff0bd; }
+.n-star .ray { stroke: #f0d9a0; stroke-width: 2; opacity: 0; transition: opacity 1.8s ease .4s; }
+.n-star.lit .ray { opacity: .7; }
+.n-real-h { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(27px, 7.6vw, 40px); line-height: 1.22; text-align: center; color: #fff3cc; margin-bottom: 6px; text-shadow: 0 0 22px rgba(240,217,160,.35); }
+.n-rv { opacity: 0; transform: translateY(14px); transition: opacity 1.6s ease, transform 1.6s ease; display: none; }
+.n-rv.show { display: block; }
+.n-rv.in { opacity: 1; transform: none; }
+.n-verse { border-top: 1px solid rgba(240,217,160,.4); border-bottom: 1px solid rgba(240,217,160,.4); padding: 16px 6px; margin: 16px 0; text-align: center; }
+.n-verse q { display: block; font-style: italic; font-size: clamp(19px, 5vw, 23px); line-height: 1.7; color: #fff3cc; quotes: none; }
+.n-verse cite { display: block; margin-top: 8px; font-style: normal; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--n-gold); }
+.n-key { font-size: clamp(19px, 5vw, 22px); line-height: 1.85; color: #fff8e4; text-align: center; margin: 18px 0; font-weight: 500; }
+
+/* carta */
+.n-letter p { font-size: clamp(18.5px, 4.8vw, 21px); line-height: 1.9; margin-bottom: 15px; color: rgba(253,244,231,.94); }
+.n-letter .sal { font-family: 'Pinyon Script', cursive; font-size: 34px; color: var(--n-gold2); margin-bottom: 6px; }
+.n-letter .sig { font-family: 'Pinyon Script', cursive; font-size: 28px; color: var(--n-gold2); line-height: 1.4; text-align: center; margin: 20px 0 4px; }
+.n-letter .end { font-family: 'Marcellus', serif; font-size: clamp(22px, 6.4vw, 30px); letter-spacing: 2px; text-align: center; color: #ffe9b0; margin: 28px 0 14px; }
+.n-polas { display: flex; gap: 10px; justify-content: center; margin: 22px 0 6px; flex-wrap: wrap; }
+.n-polas div { background: #fffdf8; padding: 5px 5px 16px; box-shadow: 0 6px 16px rgba(0,0,0,.45); width: 92px; }
+.n-polas div:nth-child(odd) { transform: rotate(-3deg); } .n-polas div:nth-child(even) { transform: rotate(2.5deg) translateY(6px); }
+.n-polas img { width: 82px; height: 96px; object-fit: cover; object-position: center top; display: block; }
+
+/* créditos */
+.n-credits { text-align: center; }
+.n-credits .cr { margin: 0 0 20px; }
+.n-credits .cr small { display: block; font-family: 'Jost', sans-serif; font-weight: 300; font-size: 9px; letter-spacing: 3.5px; text-transform: uppercase; color: var(--n-gold); margin-bottom: 4px; }
+.n-credits .cr span { font-family: 'Marcellus', serif; font-size: clamp(20px, 5.6vw, 26px); color: var(--n-cream); line-height: 1.35; display: block; }
+.n-credits .cr.hl span { color: #ffe9b0; font-family: 'Pinyon Script', cursive; font-size: clamp(28px, 8vw, 38px); }
+.n-credits .cr { opacity: 0; transform: translateY(14px); }
+.n-credits.go .cr { animation: nStage 1s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  #natal *, #natal *::before, #natal *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .n-credits .cr { opacity: 1; transform: none; }
+}
+@media (min-width: 700px) { .n-gal { grid-template-columns: repeat(3, 1fr); } }
+
+.n-letter p.n-kicker { font-size: 9.5px; line-height: 1.4; margin-bottom: 10px; color: var(--n-gold); }
+
+</style>
 </head>
 
 <body>
@@ -6087,6 +6324,60 @@
 
     </div><!-- /spread-quimica -->
 
+    <!-- ══════════════════════════════
+     SPREAD NATAL — Operação: Feliz Natal (edição especial)
+══════════════════════════════ -->
+    <div class="spread-wrapper" id="spread-natal">
+
+      <div class="chapter-section">
+        <div class="book-page dark" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:40px 28px;position:relative;overflow:hidden;">
+
+          <div style="position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;background:radial-gradient(ellipse,rgba(111,191,149,.16) 0%,transparent 70%);pointer-events:none;"></div>
+
+          <p style="font-family:'Jost',sans-serif;font-weight:300;font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold-light);opacity:.8;margin-bottom:14px;position:relative;z-index:2;">edição especial de Natal</p>
+
+          <p style="font-family:'Marcellus',serif;font-size:clamp(15px,4.4vw,19px);letter-spacing:7px;color:var(--gold-light);text-align:center;position:relative;z-index:2;">OPERAÇÃO:</p>
+
+          <p style="font-family:'Marcellus',serif;font-size:clamp(34px,10vw,46px);color:var(--cream);line-height:1;letter-spacing:3px;text-align:center;margin:4px 0 8px;position:relative;z-index:2;">FELIZ NATAL</p>
+
+          <div style="width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent);margin:10px 0 18px;position:relative;z-index:2;"></div>
+
+          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(14px,3.6vw,16px);color:rgba(253,244,231,.65);text-align:center;line-height:1.9;max-width:240px;margin-bottom:10px;position:relative;z-index:2;">
+            Uma mensagem, algumas horas de ansiedade e um ano inteiro de história.
+          </p>
+
+          <p style="font-family:'Jost',sans-serif;font-weight:300;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);opacity:.7;margin-bottom:28px;position:relative;z-index:2;">✦ comédia romântica baseada em fatos reais</p>
+
+          <button type="button" onclick="openNatal()" style="position:relative;z-index:2;cursor:pointer;font-family:'Jost',sans-serif;font-weight:300;font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold-light);background:transparent;border:1px solid rgba(212,174,106,.4);padding:13px 30px;">assistir ao especial ✦</button>
+
+        </div>
+      </div>
+
+      <div class="page-gap"></div>
+
+      <div class="chapter-section">
+        <div class="book-page pg-right" style="display:flex;flex-direction:column;justify-content:center;padding:48px 28px;">
+          <p class="running-head">Melhor que nos Livros</p>
+          <span class="chapter-num" style="opacity:.18;">✦</span>
+          <h2 class="chapter-title" style="margin-top:8px;">Operação: Feliz Natal</h2>
+
+          <div class="body-text" style="margin-top:20px;">
+            <p>Do reels da véspera ao Feliz Natal enviado às 00h04, de 18 horas e 38 minutos de espera a uma conversa que atravessou a madrugada: o Natal de 2025 contado como uma comédia romântica, com um relógio, um arquivo confidencial e um ano inteiro de diferença.</p>
+            <p style="font-style:italic;opacity:.7">Mas, antes de qualquer história, existe a maior de todas.</p>
+          </div>
+
+          <div class="pull-quote" style="margin-top:18px;">Um ano depois, a história continua.</div>
+
+          <div class="ornament" style="margin-top:auto;">✦ ✦ ✦</div>
+        </div>
+      </div>
+
+    </div><!-- /spread-natal -->
+
+
+
+
+
 
  <!-- ══════════════════════════════
      SPREAD VIDEO — Nossas vozes
@@ -6615,6 +6906,7 @@
 
     /* keyboard */
     document.addEventListener('keydown', e => {
+      if (document.body.classList.contains('natal-open')) return;
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(current - 1, true);
     });
@@ -6626,6 +6918,7 @@
       ty = e.touches[0].clientY;
     }, { passive: true });
     document.addEventListener('touchend', e => {
+      if (document.body.classList.contains('natal-open')) return;
       const dx = e.changedTouches[0].clientX - tx;
       const dy = e.changedTouches[0].clientY - ty;
       if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 44) {
@@ -6656,6 +6949,747 @@
 
   
 
+<!-- ═══════════ ESPECIAL DE NATAL (overlay dentro do livro) ═══════════ -->
+<div id="natal" data-theme="green" role="dialog" aria-modal="true" aria-label="Operação: Feliz Natal" aria-hidden="true">
+  <div class="n-bg"></div>
+  <canvas id="nSnow"></canvas>
+  <div class="n-lights" id="nLights" aria-hidden="true"></div>
+  <button class="n-close abs" type="button" onclick="closeNatal()">← voltar ao livro</button>
+  <header class="n-top">
+    <div class="n-top-row">
+      <button class="n-close" type="button" onclick="closeNatal()">← livro</button>
+      <span class="n-lbl" id="nLbl"></span>
+    </div>
+    <div class="n-dots" id="nDots"></div>
+  </header>
+
+  <main class="n-main">
+
+    <!-- 0 · PÔSTER -->
+    <section class="n-stage poster" data-i="0">
+      <div class="n-wrap p-poster">
+        <svg class="p-tree" viewBox="0 0 200 240" aria-hidden="true">
+          <defs><linearGradient id="nTreeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a55"/><stop offset="1" stop-color="#14402f"/></linearGradient></defs>
+          <polygon class="p-star" points="100,6 106,24 125,24 110,35 116,53 100,42 84,53 90,35 75,24 94,24" fill="#f0d9a0"/>
+          <path d="M100 40 L142 98 H118 L156 148 H128 L170 206 H30 L72 148 H44 L82 98 H58 Z" fill="url(#nTreeG)" stroke="#d4ae6a" stroke-width="1.5" stroke-linejoin="round"/>
+          <rect x="92" y="206" width="16" height="22" fill="#6b3f26"/>
+          <g>
+            <circle cx="92" cy="88" r="4" fill="#d9566a"><animate attributeName="opacity" values="1;.35;1" dur="2.6s" repeatCount="indefinite"/></circle>
+            <circle cx="112" cy="124" r="4" fill="#f0d9a0"><animate attributeName="opacity" values=".4;1;.4" dur="2.2s" repeatCount="indefinite"/></circle>
+            <circle cx="84" cy="150" r="4" fill="#fdf4e7"><animate attributeName="opacity" values="1;.4;1" dur="3s" repeatCount="indefinite"/></circle>
+            <circle cx="126" cy="176" r="4" fill="#d9566a"><animate attributeName="opacity" values=".4;1;.4" dur="2.4s" repeatCount="indefinite"/></circle>
+            <circle cx="70" cy="188" r="4" fill="#f0d9a0"><animate attributeName="opacity" values="1;.4;1" dur="2.8s" repeatCount="indefinite"/></circle>
+            <circle cx="100" cy="112" r="3.5" fill="#6fbf95"><animate attributeName="opacity" values=".4;1;.4" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="142" cy="196" r="3.5" fill="#fdf4e7"><animate attributeName="opacity" values="1;.4;1" dur="2.7s" repeatCount="indefinite"/></circle>
+          </g>
+        </svg>
+        <p class="p-tag">uma história baseada em fatos reais</p>
+        <p class="p-t1">OPERAÇÃO:</p>
+        <h1 class="p-t2">FELIZ NATAL</h1>
+        <p class="p-sub">Uma mensagem, algumas horas de ansiedade e um ano inteiro de história.</p>
+        <p class="p-meta">comédia romântica baseada em fatos reais<br>24 a 26 de dezembro de 2025</p>
+        <button class="n-btn" type="button" id="nStart">Começar a história ✦</button>
+      </div>
+    </section>
+
+    <!-- 1 · PRÓLOGO -->
+    <section class="n-stage" data-i="1">
+      <div class="n-wrap">
+        <p class="n-kicker">prólogo</p>
+        <h2 class="n-h">O filme começa</h2>
+        <div class="n-rule"></div>
+        <p class="n-p n-line">Existe uma história que começou com um reels, passou por uma mensagem enviada quase à meia-noite e envolveu uma espera que parecia interminável.</p>
+        <p class="n-p n-line">Na época, o protagonista não fazia ideia de que aquela simples conversa seria lembrada um ano depois.</p>
+        <p class="n-p n-line">Esta é a história de uma operação muito importante: desejar Feliz Natal para uma pessoa especial.</p>
+        <p class="n-narr n-line"><small>narração · Gabriel, dezembro de 2026</small>Para quem está lendo: sim, tudo isso aconteceu mesmo. Os prints estão aqui como prova.</p>
+        <div class="n-c n-line" style="margin-top:22px"><button class="n-btn" type="button" data-go="2">Cena 1 ▸</button></div>
+      </div>
+    </section>
+
+    <!-- 2 · CENA 1 -->
+    <section class="n-stage" data-i="2">
+      <div class="n-wrap">
+        <p class="n-kicker">cena 1 · 24 de dezembro</p>
+        <h2 class="n-h">Tudo começou com um reels</h2>
+        <div class="n-rule"></div>
+        <p class="n-narr"><small>narração</small>A conversa começa do jeito mais comum possível: um reels, uma risada e uma provocação sobre roupa de igreja. Nada ali avisava que havia uma missão em andamento.</p>
+        <div class="n-who"><span>Gabriel →</span><span>← Ana ♥</span></div>
+        <div class="n-chat" id="chat1"></div>
+        <div class="n-ctrl" id="ctrl1">
+          <button class="n-btn sm" type="button" data-a="next">Próxima mensagem ▸</button>
+          <button class="n-btn sm ghost" type="button" data-a="play">▶ Reproduzir</button>
+          <button class="n-btn sm ghost" type="button" data-a="all">Mostrar tudo</button>
+        </div>
+        <div class="n-hide" id="c1end">
+          <p class="n-narr"><small>narração</small>Uma conversa completamente comum. Quase.</p>
+          <p class="n-p n-c" style="font-style:italic;color:#f0d9a0">Mas aquela conversa era só o começo. Porque, enquanto a véspera de Natal continuava, havia uma mensagem que Gabriel estava planejando enviar.</p>
+          <div class="n-row"><button class="n-btn ghost sm" type="button" data-print="0">ver o print original</button><button class="n-btn" type="button" data-go="3">Cena 2 ▸</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · CENA 2 -->
+    <section class="n-stage" data-i="3">
+      <div class="n-wrap">
+        <p class="n-kicker">cena 2 · virada do dia 24 para o dia 25</p>
+        <h2 class="n-h">A missão da meia-noite</h2>
+        <div class="n-rule"></div>
+        <p class="n-narr"><small>narração</small>Gabriel tinha passado um tempo planejando mandar Feliz Natal para a Ana, e queria mandar praticamente na virada do dia 24 para o dia 25. Em outras palavras: uma operação.</p>
+        <div class="n-clock" id="clk2">
+          <div class="n-digits" id="dg2">23:56</div>
+          <div class="sm" id="sm2">24 DEZ 2025 · janela de envio: 00h04</div>
+        </div>
+        <div class="n-log" id="log2" aria-live="polite"><div>› Aguardando início da contagem.</div></div>
+        <div class="n-c"><button class="n-btn" type="button" id="go2">Iniciar contagem ▸</button></div>
+        <div class="n-hide" id="m2end" style="margin-top:14px">
+          <div class="n-chat" id="chat2" style="min-height:0"></div>
+          <div class="n-c" id="stamp2"></div>
+          <p class="n-p n-c" style="font-style:italic;color:#f0d9a0">Mas a cena não termina aqui. O verdadeiro problema estava prestes a começar: a espera pela resposta.</p>
+          <div class="n-row"><button class="n-btn ghost sm" type="button" id="re2">↺ rever a contagem</button><button class="n-btn" type="button" data-go="4">Cena 3 ▸</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · CENA 3 -->
+    <section class="n-stage" data-i="4">
+      <div class="n-wrap">
+        <p class="n-kicker">cena 3 · 25 de dezembro</p>
+        <h2 class="n-h">18 horas e 38 minutos de suspense</h2>
+        <div class="n-rule"></div>
+        <p class="n-narr"><small>narração</small>Mensagem enviada. Missão cumprida. Agora, só faltava uma coisinha: a resposta.</p>
+        <div class="n-clock" id="clk3">
+          <div class="n-digits" id="dg3">00:04</div>
+          <div class="sm" id="sm3">00h04 · mensagem enviada</div>
+          <div class="n-bar"><span id="bar3"></span></div>
+        </div>
+        <div class="n-log" id="log3" aria-live="polite"><div>› Status: sem resposta.</div></div>
+        <div class="n-c"><button class="n-btn" type="button" id="go3">Acompanhar a espera ▸</button></div>
+        <div class="n-hide" id="w3end" style="margin-top:16px">
+          <div class="n-who"><span>Gabriel →</span><span>← Ana ♥</span></div>
+          <div class="n-chat" id="chat3" style="min-height:0"></div>
+          <div class="n-pair">
+            <div><b>00h04</b>Mensagem enviada.</div>
+            <div><b>18h42</b>Resposta recebida.</div>
+          </div>
+          <p class="n-big">18 HORAS E 38 MINUTOS DE ESPERA</p>
+          <p class="n-narr"><small>narração</small>Enquanto um lado da história estava vivendo um suspense de Natal, o outro estava simplesmente tentando encontrar o celular.</p>
+          <div class="n-c"><button class="n-btn ghost" type="button" id="openCase">Abrir arquivo confidencial</button></div>
+          <div class="n-case n-hide" id="caseBox">
+            <h4>arquivo confidencial</h4>
+            <h3>O desaparecimento do celular de Ana</h3>
+            <button class="n-ev" type="button"><span class="h">▸ Evidência A · 00h04</span><span class="bd">“Feliz natal Anaa!” e “Que Deus abençoe vcs aí”, enviadas às 00h04. Resposta registrada na hora: nenhuma.</span></button>
+            <button class="n-ev" type="button"><span class="h">▸ Evidência B · 18h42</span><span class="bd">Primeira resposta da investigada: “Feliz Natal, Gabii!!”, com um coração. Tempo de espera: 18 horas e 38 minutos.</span></button>
+            <button class="n-ev" type="button"><span class="h">▸ Depoimento · 18h43</span><span class="bd">“Tinha perdido o cll”. “Achei agr”. “Por isso n respondi antes”.</span></button>
+            <button class="n-ev" type="button"><span class="h">▸ Conclusão da perícia</span><span class="bd">O celular foi encontrado. Ninguém ignorou ninguém. Nenhuma acusação real foi feita durante a produção deste especial.</span></button>
+            <div class="n-closed" id="closed3"></div>
+          </div>
+          <div class="n-row"><button class="n-btn ghost sm" type="button" id="re3">↺ rever a espera</button><button class="n-btn" type="button" data-go="5">Cena 4 ▸</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · CENA 4 -->
+    <section class="n-stage" data-i="5">
+      <div class="n-wrap">
+        <p class="n-kicker">cena 4 · 25 e 26 de dezembro</p>
+        <h2 class="n-h">A conversa que atravessou a madrugada</h2>
+        <div class="n-rule"></div>
+        <div class="n-tabs" id="actTabs">
+          <button type="button" class="on" data-act="1">Ato 1</button>
+          <button type="button" data-act="2">Ato 2</button>
+          <button type="button" data-act="3">Ato 3</button>
+          <button type="button" data-act="4">Ato 4</button>
+        </div>
+        <p class="n-narr" id="actNarr"></p>
+        <div class="n-who"><span>Gabriel →</span><span>← Ana ♥</span></div>
+        <div class="n-chat" id="chat4"></div>
+        <div class="n-ctrl" id="ctrl4">
+          <button class="n-btn sm" type="button" data-a="next">Próxima mensagem ▸</button>
+          <button class="n-btn sm ghost" type="button" data-a="play">▶ Reproduzir</button>
+          <button class="n-btn sm ghost" type="button" data-a="all">Mostrar tudo</button>
+        </div>
+        <p class="n-narr n-hide" id="actCap"><small>legenda</small></p>
+        <div class="n-c" style="margin-top:12px"><button class="n-btn" type="button" data-go="6">Arquivos da operação ▸</button></div>
+      </div>
+    </section>
+
+    <!-- 6 · ARQUIVOS -->
+    <section class="n-stage" data-i="6">
+      <div class="n-wrap">
+        <p class="n-kicker">arquivos da operação</p>
+        <h2 class="n-h">Linha do tempo e galeria</h2>
+        <div class="n-rule"></div>
+        <div class="n-tabs" id="arqTabs">
+          <button type="button" class="on" data-t="tl">Linha do tempo</button>
+          <button type="button" data-t="gal">Galeria de lembranças</button>
+        </div>
+        <div id="tlBox" class="n-tl"></div>
+        <div id="galBox" class="n-hide">
+          <p class="n-p n-c" style="font-size:17px;font-style:italic;opacity:.85">Os prints reais, como registros históricos. Toque para ampliar.</p>
+          <div class="n-gal" id="galGrid"></div>
+        </div>
+        <div class="n-c" style="margin-top:24px"><button class="n-btn" type="button" data-go="7">Um ano depois ▸</button></div>
+      </div>
+    </section>
+
+    <!-- 7 · UM ANO DEPOIS -->
+    <section class="n-stage" data-i="7">
+      <div class="n-wrap">
+        <div class="n-year">
+          <p class="dt" id="yrDt">25 de dezembro</p>
+          <span class="yr" id="yrNum">2025</span>
+        </div>
+        <div class="n-c" id="yrBtnBox"><button class="n-btn" type="button" id="yrBtn">Avançar um ano ▸</button></div>
+        <div class="n-hide" id="after">
+          <p class="n-after">UM ANO DEPOIS...</p>
+          <p class="n-p n-c" style="font-size:17px;font-style:italic;opacity:.85">Toque em cada cartão para virar: de um lado 2025, do outro 2026.</p>
+          <div id="cards" style="margin-top:14px"></div>
+          <div class="n-hide" id="afterEnd">
+            <p class="n-narr"><small>narração</small>Naquela noite, Gabriel só queria desejar Feliz Natal. Ele não fazia ideia de que, um ano depois, teria tantas histórias para contar sobre a mesma pessoa.</p>
+            <div class="n-c" style="margin-top:20px"><button class="n-btn" type="button" data-go="8">Antes de qualquer história ▸</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · O VERDADEIRO NATAL -->
+    <section class="n-stage" data-i="8">
+      <div class="n-sky" id="sky"></div>
+      <div class="n-wrap" style="position:relative;z-index:2">
+        <p class="n-kicker" style="color:#f0d9a0">o verdadeiro Natal</p>
+        <svg class="n-star" id="nStar" viewBox="0 0 120 120" role="button" tabindex="0" aria-label="Acender a estrela">
+          <g stroke-linecap="round">
+            <line class="ray" x1="60" y1="2" x2="60" y2="118"/><line class="ray" x1="2" y1="60" x2="118" y2="60"/>
+            <line class="ray" x1="20" y1="20" x2="100" y2="100"/><line class="ray" x1="100" y1="20" x2="20" y2="100"/>
+          </g>
+          <polygon class="core" points="60,14 68,46 100,60 68,74 60,106 52,74 20,60 52,46"/>
+        </svg>
+        <h2 class="n-real-h">Antes de qualquer história, existe a maior de todas.</h2>
+        <div class="n-rule"></div>
+        <p class="n-p n-c" id="starHint" style="font-style:italic;opacity:.8">Toque na estrela.</p>
+        <div id="realBox">
+          <p class="n-key n-rv">Em meio a tantas lembranças, mensagens, encontros e momentos especiais, existe algo que jamais pode ficar em segundo plano. O Natal não começou com uma mensagem enviada à meia-noite. O Natal existe porque Jesus nasceu. Antes de qualquer presente, encontro ou história, existe o maior presente que Deus deu à humanidade: Cristo.</p>
+          <div class="n-verse n-rv"><q>O anjo, porém, lhes disse: Não temais; eis aqui vos trago boa-nova de grande alegria, que o será para todo o povo: é que hoje vos nasceu, na cidade de Davi, o Salvador, que é Cristo, o Senhor.</q><cite>Lucas 2:10–11 · ARA</cite></div>
+          <p class="n-p n-rv">O anjo não anunciou uma ideia bonita nem uma data especial. Anunciou um Salvador. A criança na manjedoura é Deus que se aproximou de nós: nós não subimos até Ele, Ele desceu até nós.</p>
+          <div class="n-verse n-rv"><q>E o Verbo se fez carne e habitou entre nós, cheio de graça e de verdade; e vimos a sua glória, glória como do unigênito do Pai.</q><cite>João 1:14 · ARA</cite></div>
+          <p class="n-p n-rv">Esse é o amor de Deus pela humanidade: Ele veio antes de qualquer merecimento nosso. O menino que nasceu em Belém veio para nos reconciliar com o Pai. A esperança e a salvação do Natal não estão nas luzes, nos presentes ou nas mensagens bonitas. Estão nEle.</p>
+          <p class="n-p n-rv">Por isso, antes de lembrar de qualquer conversa, quero agradecer: obrigado, Senhor, pelo Teu Filho. E, depois dEle, obrigado por tudo o que o Senhor permitiu viver durante este ano, inclusive pela vida da Ana. Ela é motivo de gratidão no meu coração, mas não ocupa o lugar que pertence somente a Deus.</p>
+          <p class="n-key n-rv" style="font-size:clamp(20px,5.4vw,25px)">O Natal tem um centro, e esse centro é Jesus.</p>
+          <div class="n-c n-rv" style="margin-top:22px"><button class="n-btn" type="button" data-go="9">Uma carta ▸</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · CARTA -->
+    <section class="n-stage" data-i="9">
+      <div class="n-wrap n-letter">
+        <p class="n-kicker">cena final</p>
+        <h2 class="n-h">Se eu pudesse falar com o Gabriel de 2025</h2>
+        <div class="n-rule"></div>
+        <p class="sal n-line">Gabriel de 2025,</p>
+        <p class="n-line">Eu sei que tu está aí, planejando como desejar Feliz Natal. Pensando tanto numa mensagem tão simples que provavelmente nem imagina o quanto ela vai render.</p>
+        <p class="n-line">Tu vai mandar, esperar e ficar curioso. E, quando ela finalmente responder, vão começar uma conversa que acaba atravessando a madrugada.</p>
+        <p class="n-line">Naquela época, tu não fazia ideia de tudo o que ainda viveriam.</p>
+        <p class="n-line">Não imaginava as músicas que cantariam juntos, os momentos com as famílias, as fotografias, os abraços, os retiros, as viagens, as conversas e todas as histórias que ainda teriam para contar.</p>
+        <div class="n-polas n-line">
+          <div><img src="fotos/foto35.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+          <div><img src="fotos/foto41.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+          <div><img src="fotos/foto46.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+          <div><img src="fotos/foto43.JPG" alt="" onerror="this.parentNode.style.display='none'"></div>
+          <div><img src="fotos/foto55.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
+        </div>
+        <p class="n-line">Hoje, olhando para aquela conversa, percebo o quanto as coisas mudaram. Aquela mensagem de Natal parecia tão importante. E era. Mas hoje consigo enxergar que ela foi apenas uma pequena parte de uma história muito maior.</p>
+        <p class="n-line">Ainda existe muita coisa pela frente. Ainda estamos esperando, aprendendo e confiando no tempo de Deus.</p>
+        <p class="n-line">E, acima de tudo, quero continuar agradecendo a Ele. Porque o maior motivo do Natal continua sendo Jesus Cristo, e é nEle que quero construir tudo aquilo que ainda está por vir.</p>
+        <p class="sig n-line">Feliz Natal, Ana.<br>Obrigado por fazer parte de mais um capítulo da minha vida.</p>
+        <p class="end n-line">Um ano depois, a história continua.</p>
+        <div class="n-row n-line"><button class="n-btn ghost" type="button" data-go="10">Ver créditos ▸</button><button class="n-btn" type="button" onclick="closeNatal()">Voltar ao livro</button></div>
+      </div>
+    </section>
+
+    <!-- 10 · CRÉDITOS -->
+    <section class="n-stage" data-i="10">
+      <div class="n-wrap n-credits" id="credits">
+        <p class="n-kicker">créditos finais</p>
+        <h2 class="n-h">Operação: Feliz Natal</h2>
+        <div class="n-rule"></div>
+        <div class="cr"><small>protagonista</small><span>Gabriel</span></div>
+        <div class="cr"><small>protagonista que perdeu o celular</small><span>Ana</span></div>
+        <div class="cr"><small>participação especial</small><span>O celular, encontrado às 18h43</span></div>
+        <div class="cr"><small>gênero</small><span>Comédia romântica baseada em fatos reais</span></div>
+        <div class="cr"><small>duração</small><span>Um ano de histórias e contando</span></div>
+        <div class="cr hl"><small>roteiro</small><span>Deus conduzindo cada capítulo</span></div>
+        <div class="cr"><small>e o motivo de tudo isso</small><span>Jesus nasceu. Feliz Natal.</span></div>
+        <div class="n-row" style="margin-top:28px"><button class="n-btn ghost" type="button" data-go="0">↺ Rever do início</button><button class="n-btn" type="button" onclick="closeNatal()">Voltar ao livro</button></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="n-nav" aria-label="Navegação do especial">
+    <div class="n-nav-in">
+      <button class="n-btn ghost" type="button" id="nPrev">← Anterior</button>
+      <button class="n-btn" type="button" id="nNext">Próxima ▸</button>
+    </div>
+  </nav>
+
+  <div id="nLight" role="dialog" aria-label="Imagem ampliada">
+    <button class="lx" type="button" aria-label="Fechar">×</button>
+    <button class="lp" type="button" aria-label="Anterior">‹</button>
+    <button class="ln" type="button" aria-label="Próxima">›</button>
+    <img id="nLightImg" alt="">
+    <p id="nLightCap"></p>
+  </div>
+</div>
+
+<script id="natal-js">
+/* ═══════════ ESPECIAL DE NATAL — lógica ═══════════ */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var root = document.getElementById('natal');
+  if (!root) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TH = ['green','green','green','green','green','green','green','warm','night','warm','warm'];
+  var LBL = ['Pôster','Prólogo','Cena 1','Cena 2','Cena 3','Cena 4','Arquivos','Um ano depois','O verdadeiro Natal','Carta','Créditos'];
+  var cur = 0, timers = [];
+  function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ── luzes de Natal ── */
+  var L = $('#nLights'); for (var i = 0; i < 16; i++) L.appendChild(document.createElement('i'));
+
+  /* ── neve ── */
+  var cv = $('#nSnow'), cx = cv.getContext('2d'), flakes = [], raf = 0, W = 0, H = 0, DPR = 1;
+  function size() { DPR = Math.min(window.devicePixelRatio || 1, 2); W = root.clientWidth; H = root.clientHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+  function snowTick() {
+    cx.clearRect(0, 0, W, H);
+    if (root.getAttribute('data-theme') !== 'night') {
+      cx.fillStyle = 'rgba(255,255,255,.75)';
+      flakes.forEach(function (f) {
+        f.y += f.v; f.x += Math.sin((f.y + f.p) / 40) * .35;
+        if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+        cx.globalAlpha = f.a; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
+      });
+      cx.globalAlpha = 1;
+    }
+    raf = requestAnimationFrame(snowTick);
+  }
+  function snowStart() {
+    if (reduce) return;
+    size(); flakes = [];
+    var n = W < 600 ? 38 : 60;
+    for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, v: .35 + Math.random() * .8, p: Math.random() * 100, a: .35 + Math.random() * .5 });
+    cancelAnimationFrame(raf); snowTick();
+  }
+  function snowStop() { cancelAnimationFrame(raf); }
+  addEventListener('resize', function () { if (root.classList.contains('on')) size(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) snowStop(); else if (root.classList.contains('on') && !reduce) { cancelAnimationFrame(raf); snowTick(); } });
+
+  /* ── dados do chat ── */
+  var A = 'Ana ♥', G = 'Gabriel';
+  function g(t, h, o) { o = o || {}; o.s = 'g'; o.t = t; o.h = h; return o; }
+  function a(t, h, o) { o = o || {}; o.s = 'a'; o.t = t; o.h = h; return o; }
+  function qa(t) { return { qa: A, qt: t }; } // citando a Ana
+  function qg(t) { return { qa: G, qt: t }; } // citando o Gabriel
+    var D = {};
+  D.ig = [
+    { s: 'g', reel: 'Eu depois de ir com a mesma roupa pra igreja pela 18384038º vez' },
+    g('Bem assim KKKKKKKKKK'),
+    { sep: '24 DEZ 2025' },
+    a('Fale por ti'),
+    a('KSKSSKSKSKSKSK'),
+    g('Falo msm KKKKKKK', '', qa('Fale por ti')),
+    g('Desculpa se tu tem uma roupa pra cada domingo do ano'),
+    g('KKKKKK'),
+    { sep: '24 DEZ · 17:29' },
+    a('Eu n', '', qg('Desculpa se tu tem uma roupa pra cada domingo do ano')),
+    a('KSKSKSKSJKK')
+  ];
+  D.m2 = [
+    g('Feliz natal Anaa!', '00:04'),
+    g('Que Deus abençoe vcs aí', '00:04')
+  ];
+  D.m3 = [
+    a('Feliz Natal, Gabii!!', '18:42', { rx: '❤' }),
+    a('Vcs tbmm', '18:42', qg('Que Deus abençoe vcs aí')),
+    a('Tinha perdido o cll', '18:43'),
+    a('Achei agr', '18:43'),
+    a('Por isso n respondi antes', '18:43')
+  ];
+  D.acts = {
+    1: { narr: 'A conversa finalmente engatou e, de repente, era uma investigação: João, comentários, e a casa que tinham alugado.', msgs: [
+      { sep: '25 DEZ 2025' },
+      g('Ss o João comentou', '19:31', qa('Tinha perdido o cll')),
+      g('Eu fui perguntar, pq vá q né tenham inventado algo meu de novo KKKKKKKK', '19:32'),
+      g('Cpzz bem tranquilo', '19:32', qa('Por isso n respondi antes')),
+      g('Imaginei q vcs tavam aproveitando, já q tão na casa q vcs alugaram né??', '19:33'),
+      g('Bem a tua cara KKKKKKKKK', '19:34', qa('Tinha perdido o cll'))
+    ] },
+    2: { narr: 'Às 23h55, a Ana voltou com as respostas. A conversa seguia viva, e o dia 25 ainda não tinha acabado.', msgs: [
+      a('Cpz KSKSKSSKKSK', '23:55', qg('Eu fui perguntar, pq vá q né tenham inventado algo meu de novo KKKKKKKK')),
+      a('Simm', '23:55', qg('Imaginei q vcs tavam aproveitando, já q tão na casa q vcs alugaram né??')),
+      a('Viemos ontem', '23:55'),
+      a('N te entendi', '23:55', qg('Bem a tua cara KKKKKKKKK'))
+    ] },
+    3: { narr: 'Meia-noite e dezoito. Já era 26 de dezembro, e a conversa tinha virado outra coisa: família, domingo e um mistério.', cap: 'Uma das primeiras grandes demonstrações de que Gabriel também sabia deixar alguém curioso. O assunto prometido nunca aparece na conversa, e, um ano depois, o mistério continua sem resposta nos registros.', msgs: [
+      { sep: '26 DEZ 2025' },
+      g('Q trii', '00:18', qa('Viemos ontem')),
+      g('Tá tua família td aí né', '00:18'),
+      g('O', '00:19'),
+      g('Tu vai domingo?', '00:19'),
+      g('Tenho q te contar uns ngc', '00:19'),
+      a('Por parte de mãe simm', '00:31', qg('Tá tua família td aí né')),
+      a('Vouu', '00:31', qg('Tu vai domingo?')),
+      a('Ah n', '00:31', qg('Tenho q te contar uns ngc')),
+      a('Pq falou', '00:31'),
+      a('Se n vai contar agr', '00:31'),
+      g('Falando nisso, esse domingo vai ter estações', '00:37', qa('Vouu')),
+      g('Pq sim', '00:38', qa('Pq falou')),
+      g('Pra tu saber q domingo vou te contar algo', '00:38'),
+      a('Mas eu qria saber agr', '00:40', qg('Pra tu saber q domingo vou te contar algo')),
+      a('', '00:41', { stk: 'figurinha: a coruja do Duolingo chorando' }),
+      g('É q tem coisa q é mais lgl contar presencialmente', '00:45', qa('Mas eu qria saber agr')),
+      g('To certo??', '00:45'),
+      a('Sim', '00:59', qg('To certo??')),
+      a('Mas ent n fala antes', '00:59'),
+      a('Fala na hora', '00:59'),
+      g('Mas essa é a graça', '00:59', qa('Mas ent n fala antes')),
+      g('Deixar a outra pessoa ansiosa', '00:59'),
+      a('Pq minha dinda tem q trabalhar', '00:59'),
+      a('Só tu acha', '01:00', qg('Mas essa é a graça'))
+    ] },
+    4: { narr: 'Depois de começar, nenhum dos dois parecia ter pressa para encerrar. Trabalho, horários, comida demais e a hora de dormir (que não chegava).', msgs: [
+      g('Sro??', '01:00', qa('Pq minha dinda tem q trabalhar')),
+      g('Mas no intervalo do ano novo', '01:00'),
+      g('E do natal', '01:00'),
+      g('Bah querem acabar com ela', '01:00'),
+      a('Ela é CLT', '01:01', qg('Sro??')),
+      g('Bah ontem cheguei a passar mal de tanto q comi', '01:09'),
+      g('Eu deitei na cama era meia noite e meia, e fui dormir só as 1:30 da manhã', '01:10'),
+      g('Pq a minha barriga tava mto cheia KKKKKKKK', '01:10'),
+      a('Mds sim', '01:12', qg('Bah ontem cheguei a passar mal de tanto q comi')),
+      a('Eu tbm', '01:12'),
+      a('Comi mt', '01:12'),
+      a('Eu fui dormir às 07:00', '01:12', qg('Eu deitei na cama era meia noite e meia, e fui dormir só as 1:30 da manhã')),
+      g('Mds tu é lk', '01:12', qa('Eu fui dormir às 07:00')),
+      a('SIM', '01:12', qg('Natal é a melhor data')),
+      { sep: '26 DEZ · 02:22' },
+      g('O pior q é mto tri', '02:22'),
+      a('Pior q é', '02:22'),
+      a('KSKSKSKSKS', '02:22'),
+      g('Eu tenho q ir dormir agr', '02:22', qg('O')),
+      a('Taa', '02:23'),
+      g('Boa noitee', '02:23', { rx: '❤' }),
+      a('Boa noitee', '02:23', { rx: '❤' })
+    ] }
+  };
+
+  /* ── renderização de mensagens ── */
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function el(m) {
+    var d = document.createElement('div');
+    if (m.sep) { d.className = 'sep'; d.textContent = m.sep; return d; }
+    d.className = 'msg ' + m.s + (m.rx ? ' has-rx' : '');
+    var h = '<div class="b">';
+    if (m.reel) h += '<span class="reel"><b>▶ reels</b>“' + esc(m.reel) + '”</span>';
+    if (m.qa) h += '<span class="q"><b>' + esc(m.qa) + '</b>' + esc(m.qt) + '</span>';
+    if (m.stk) h += '<span class="stk">' + esc(m.stk) + '</span>';
+    if (m.t) h += esc(m.t);
+    if (m.h) h += '<span class="t">' + esc(m.h) + (m.s === 'g' ? ' ✓✓' : '') + '</span>';
+    if (m.rx) h += '<span class="rx">' + m.rx + '</span>';
+    d.innerHTML = h + '</div>';
+    return d;
+  }
+  function Player(box, ctrl, onEnd) {
+    var P = { box: box, msgs: [], i: 0, run: false, tm: 0 };
+    function bottom() { box.scrollTop = box.scrollHeight; }
+    P.load = function (msgs) { P.stop(); box.innerHTML = ''; P.msgs = msgs; P.i = 0; P.sync(); };
+    P.sync = function () {
+      if (!ctrl) return;
+      var n = ctrl.querySelector('[data-a="next"]'), p = ctrl.querySelector('[data-a="play"]'), al = ctrl.querySelector('[data-a="all"]');
+      var done = P.i >= P.msgs.length;
+      n.disabled = done || P.run; al.disabled = done; p.disabled = done && !P.run;
+      p.textContent = P.run ? '❚❚ Pausar' : (done ? '↺ Rever' : '▶ Reproduzir');
+      p.disabled = false;
+    };
+    P.one = function () {
+      if (P.i >= P.msgs.length) return false;
+      var m = P.msgs[P.i++]; box.appendChild(el(m)); bottom();
+      if (P.i >= P.msgs.length && onEnd) onEnd();
+      return true;
+    };
+    P.stop = function () { P.run = false; clearTimeout(P.tm); var t = box.querySelector('.typing'); if (t) t.remove(); };
+    P.play = function () {
+      if (P.i >= P.msgs.length) { var ms = P.msgs; P.load(ms); }
+      P.run = true; P.sync();
+      (function step() {
+        if (!P.run) return;
+        if (P.i >= P.msgs.length) { P.stop(); P.sync(); return; }
+        var m = P.msgs[P.i];
+        if (m.sep) { P.one(); P.tm = setTimeout(step, 350); return; }
+        var t = document.createElement('div'); t.className = 'typing ' + m.s; t.innerHTML = '<i></i><i></i><i></i>';
+        var wrap = document.createElement('div'); wrap.style.overflow = 'hidden'; wrap.className = 'typing-wrap'; wrap.appendChild(t); wrap.style.minHeight = '30px';
+        box.appendChild(wrap); bottom();
+        P.tm = setTimeout(function () { wrap.remove(); P.one(); P.sync(); P.tm = setTimeout(step, reduce ? 80 : 650); }, reduce ? 50 : 750);
+      })();
+    };
+    P.all = function () { P.stop(); while (P.i < P.msgs.length) P.one(); P.sync(); };
+    if (ctrl) ctrl.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; var act = b.getAttribute('data-a');
+      if (act === 'next') { P.one(); P.sync(); while (P.i < P.msgs.length && P.msgs[P.i].sep) P.one(); P.sync(); }
+      else if (act === 'play') { if (P.run) { P.stop(); P.sync(); } else P.play(); }
+      else if (act === 'all') P.all();
+    });
+    return P;
+  }
+
+  /* ── navegação ── */
+  var stages = $$('.n-stage'), dotsBox = $('#nDots'), N = stages.length;
+  stages.forEach(function (s, i) { var b = document.createElement('b'); b.title = LBL[i]; b.addEventListener('click', function () { if (i > 0) go(i); }); dotsBox.appendChild(b); });
+  function paint() {
+    $$('b', dotsBox).forEach(function (b, i) { b.className = i === cur ? 'now' : (i < cur ? 'done' : ''); });
+    $('#nLbl').textContent = LBL[cur] + ' · ' + cur + '/' + (N - 1);
+    $('#nPrev').style.visibility = cur <= 0 ? 'hidden' : 'visible';
+    $('#nNext').style.visibility = cur >= N - 1 ? 'hidden' : 'visible';
+  }
+  var onEnter = {};
+  function go(i) {
+    if (i < 0 || i >= N) return;
+    cur = i;
+    stages.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    root.classList.toggle('lab', i > 0);
+    root.setAttribute('data-theme', i === 7 && !yrDone ? 'green' : TH[i]);
+    $('.n-stage.on').scrollTop = 0;
+    paint();
+    if (onEnter[i]) onEnter[i]();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('#natal [data-go]'); if (t) go(+t.getAttribute('data-go'));
+  });
+  $('#nPrev').onclick = function () { go(cur - 1); };
+  $('#nNext').onclick = function () { go(cur + 1); };
+  $('#nStart').onclick = function () { go(1); };
+
+  /* ── abrir / fechar ── */
+  window.openNatal = function () {
+    root.classList.add('on'); root.setAttribute('aria-hidden', 'false'); document.body.classList.add('natal-open');
+    snowStart(); go(0);
+  };
+  window.closeNatal = function () {
+    clearTimers(); P1.stop(); P2.stop(); P3.stop(); P4.stop();
+    root.classList.remove('on', 'lab'); root.setAttribute('aria-hidden', 'true'); document.body.classList.remove('natal-open');
+    snowStop();
+  };
+  document.addEventListener('keydown', function (e) {
+    if (!root.classList.contains('on')) return;
+    if (e.key === 'Escape') { if ($('#nLight').classList.contains('on')) closeLight(); else closeNatal(); }
+    else if (e.key === 'ArrowRight' && cur < N - 1 && cur > 0) go(cur + 1);
+    else if (e.key === 'ArrowLeft' && cur > 0) go(cur - 1);
+  });
+
+  /* ── prólogo ── */
+  onEnter[1] = function () {
+    clearTimers();
+    $$('.n-line', stages[1]).forEach(function (l, k) { l.classList.remove('in'); later(function () { l.classList.add('in'); }, reduce ? 0 : 500 + k * 1500); });
+  };
+
+  /* ── cena 1 ── */
+  var P1 = Player($('#chat1'), $('#ctrl1'), function () { later(function () { $('#c1end').classList.remove('n-hide'); $('#c1end').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); }, 500); });
+  onEnter[2] = function () { P1.load(D.ig); $('#c1end').classList.add('n-hide'); };
+
+  /* ── cena 2: contagem até 00h04 ── */
+  var P2 = Player($('#chat2'), null, function () { later(function () { var s = $('#stamp2'); s.innerHTML = '<span class="n-stamp">MISSÃO CONCLUÍDA.</span>'; }, 500); });
+  function resetM() {
+    clearTimers(); P2.stop();
+    $('#dg2').textContent = '23:56'; $('#sm2').textContent = '24 DEZ 2025 · janela de envio: 00h04';
+    $('#log2').innerHTML = '<div>› Aguardando início da contagem.</div>';
+    $('#m2end').classList.add('n-hide'); $('#stamp2').innerHTML = ''; $('#chat2').innerHTML = '';
+    $('#go2').disabled = false; $('#go2').textContent = 'Iniciar contagem ▸';
+  }
+  onEnter[3] = resetM;
+  function logTo(box, txt) { var d = document.createElement('div'); d.textContent = txt; box.appendChild(d); box.scrollTop = box.scrollHeight; }
+  $('#go2').onclick = function () {
+    resetM(); var btn = this; btn.disabled = true; btn.textContent = 'Contagem em andamento…';
+    var lg = $('#log2'); lg.innerHTML = '';
+    var start = 23 * 3600 + 56 * 60, end = 24 * 3600 + 4 * 60, now = start;
+    var marks = [[start, '› Operação: Feliz Natal. Alvo: Ana.'], [23 * 3600 + 58 * 60, '› Status: aguardando a virada do dia.'], [24 * 3600, '› Virada confirmada: 25 de dezembro.'], [24 * 3600 + 2 * 60, '› Mensagem pronta para envio.'], [end, '› Janela aberta. Envio autorizado.']];
+    var mi = 0, step = reduce ? 480 : 3;
+    function tick() {
+      now = Math.min(end, now + step);
+      var t = now % 86400, hh = Math.floor(t / 3600), mm = Math.floor(t % 3600 / 60);
+      $('#dg2').textContent = pad(hh) + ':' + pad(mm);
+      var left = end - now, lm = Math.floor(left / 60), ls = left % 60;
+      $('#sm2').textContent = (now >= 86400 ? '25' : '24') + ' DEZ 2025 · faltam ' + pad(lm) + ':' + pad(ls) + ' para 00h04';
+      while (mi < marks.length && now >= marks[mi][0]) { logTo(lg, marks[mi][1]); mi++; }
+      if (now >= end) {
+        $('#sm2').textContent = '25 DEZ 2025 · 00h04 · envio autorizado';
+        var c = $('#clk2'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+        later(function () { $('#m2end').classList.remove('n-hide'); P2.load(D.m2); P2.play(); $('#m2end').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); btn.textContent = 'Contagem concluída ✓'; }, 700);
+        return;
+      }
+      later(tick, 45);
+    }
+    tick();
+  };
+  $('#re2').onclick = function () { resetM(); $('#go2').click(); };
+
+  /* ── cena 3: a espera até 18h42 ── */
+  var P3 = Player($('#chat3'), null, function () { later(revealW3, 400); });
+  function revealW3() { $$('.n-pair, .n-big, #w3end > .n-narr, #w3end > .n-c, #w3end > .n-row', $('#w3end')).forEach(function (e) { e.style.display = ''; }); }
+  function resetW() {
+    clearTimers(); P3.stop();
+    $('#dg3').textContent = '00:04'; $('#sm3').textContent = '00h04 · mensagem enviada'; $('#bar3').style.width = '0';
+    $('#log3').innerHTML = '<div>› Status: sem resposta.</div>';
+    $('#w3end').classList.add('n-hide'); $('#chat3').innerHTML = '';
+    $('#go3').disabled = false; $('#go3').textContent = 'Acompanhar a espera ▸';
+  }
+  onEnter[4] = resetW;
+  $('#go3').onclick = function () {
+    resetW(); var btn = this; btn.disabled = true; btn.textContent = 'Esperando…';
+    var start = 4, end = 18 * 60 + 42, now = start, lg = $('#log3');
+    var phrases = ['› Status: continua sem resposta.', '› Status: nenhuma novidade.', '› Status: sem sinal.', '› Status: ainda sem resposta.', '› Status: silêncio absoluto.', '› Status: sem resposta (de novo).'];
+    var lastH = 0, pi = 0, step = reduce ? 1200 : 5;
+    function tick() {
+      now = Math.min(end, now + step);
+      var hh = Math.floor(now / 60), mm = now % 60, el = now - start;
+      $('#dg3').textContent = pad(hh) + ':' + pad(mm);
+      $('#sm3').textContent = Math.floor(el / 60) + 'h ' + pad(el % 60) + 'min de espera';
+      $('#bar3').style.width = (el / (end - start) * 100) + '%';
+      if (hh >= lastH + 3 && hh < 18) { lastH = hh - (hh % 3); logTo(lg, phrases[pi++ % phrases.length]); }
+      if (now >= end) {
+        $('#sm3').textContent = '18h42 · resposta recebida · 18h 38min de espera';
+        var c = $('#clk3'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+        logTo(lg, '› RESPOSTA RECEBIDA.');
+        later(function () { var w = $('#w3end'); w.classList.remove('n-hide'); hideW3(); P3.load(D.m3); P3.play(); w.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); btn.textContent = 'Espera concluída ✓'; }, 700);
+        return;
+      }
+      later(tick, 40);
+    }
+    tick();
+  };
+  function hideW3() { $$('.n-pair, .n-big, #w3end > .n-narr, #w3end > .n-c, #w3end > .n-row', $('#w3end')).forEach(function (e) { e.style.display = 'none'; }); }
+  $('#re3').onclick = function () { resetW(); $('#go3').click(); };
+  $('#openCase').onclick = function () { $('#caseBox').classList.remove('n-hide'); this.style.display = 'none'; $('#caseBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); };
+  $$('.n-ev').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.classList.toggle('open');
+      if ($$('.n-ev.open').length === 4) $('#closed3').innerHTML = '<span class="n-stamp">CASO ENCERRADO</span>';
+    });
+  });
+
+  /* ── cena 4: atos ── */
+  var curAct = 1;
+  var P4 = Player($('#chat4'), $('#ctrl4'), function () { var c = D.acts[curAct].cap; if (c) { var e = $('#actCap'); e.innerHTML = '<small>legenda</small>' + esc(c); e.classList.remove('n-hide'); } });
+  function loadAct(n) {
+    curAct = n; $$('#actTabs button').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-act') === n); });
+    var d = D.acts[n]; $('#actNarr').innerHTML = '<small>narração</small>' + esc(d.narr || 'Ato ' + n);
+    $('#actCap').classList.add('n-hide'); P4.load(d.msgs);
+    // abre com a primeira mensagem para a caixa não ficar vazia
+    P4.one(); while (P4.i < P4.msgs.length && P4.msgs[P4.i].sep) P4.one(); P4.sync();
+  }
+  $('#actTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) loadAct(+b.getAttribute('data-act')); });
+  onEnter[5] = function () { loadAct(1); };
+
+  /* ── arquivos: linha do tempo + galeria ── */
+  var TL = [
+    ['24 de dezembro de 2025', [['17:29', 'Ana responde ao reels: “Eu n”.']]],
+    ['25 de dezembro de 2025', [['00:04', 'Gabriel envia “Feliz natal Anaa!” e “Que Deus abençoe vcs aí”.'], ['18:42', 'Ana responde: “Feliz Natal, Gabii!!”, com um coração.'], ['18:43', '“Tinha perdido o cll”, “Achei agr”, “Por isso n respondi antes”.'], ['19:31', 'Gabriel retoma: “Ss o João comentou”.'], ['23:55', 'Ana volta à conversa: “Viemos ontem”.']]],
+    ['26 de dezembro de 2025', [['00:18', 'A conversa recomeça: “Q trii”.'], ['00:19', '“Tenho q te contar uns ngc”.'], ['00:59', '“Mas essa é a graça. Deixar a outra pessoa ansiosa”.'], ['02:23', '“Boa noitee”, com coração dos dois.']]]
+  ];
+  var tl = $('#tlBox');
+  TL.forEach(function (d) {
+    var h = document.createElement('div'); h.className = 'n-day'; h.textContent = d[0]; tl.appendChild(h);
+    d[1].forEach(function (e) { var x = document.createElement('div'); x.className = 'n-ev-t'; x.innerHTML = '<b>' + e[0] + '</b>' + esc(e[1]); tl.appendChild(x); });
+  });
+  var PICS = [
+    ['fotos/natal_01.jpg', 'Instagram · 24 de dezembro: “Fale por ti” e “Eu n”'],
+    ['fotos/natal_02.jpg', 'Instagram · 24 de dezembro: “Desculpa se tu tem uma roupa pra cada domingo do ano”'],
+    ['fotos/natal_03.jpg', 'A mensagem às 00h04 e a resposta às 18h42'],
+    ['fotos/natal_04.jpg', '26 de dezembro: “Tenho q te contar uns ngc”'],
+    ['fotos/natal_05.jpg', 'A conversa termina às 02h23, com “Boa noitee”']
+  ];
+  var CAP = ['“Fale por ti”', 'a provocação', '00h04 → 18h42', 'o mistério', 'boa noite ♥'];
+  var gg = $('#galGrid'), lix = 0;
+  PICS.forEach(function (p, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ampliar: ' + p[1]);
+    b.innerHTML = '<img src="' + p[0] + '" alt="' + esc(p[1]) + '" loading="lazy"><span>' + CAP[i] + '</span>';
+    b.addEventListener('click', function () { openLight(i); });
+    gg.appendChild(b);
+  });
+  function openLight(i) { lix = (i + PICS.length) % PICS.length; $('#nLightImg').src = PICS[lix][0]; $('#nLightImg').alt = PICS[lix][1]; $('#nLightCap').textContent = PICS[lix][1]; $('#nLight').classList.add('on'); }
+  function closeLight() { $('#nLight').classList.remove('on'); }
+  $('#nLight .lx').onclick = closeLight; $('#nLight .lp').onclick = function () { openLight(lix - 1); }; $('#nLight .ln').onclick = function () { openLight(lix + 1); };
+  $('#nLight').addEventListener('click', function (e) { if (e.target === this) closeLight(); });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('#natal [data-print]'); if (t) { go(6); setTimeout(function () { $$('#arqTabs button')[1].click(); openLight(+t.getAttribute('data-print')); }, 50); }
+  });
+  $('#arqTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var t = b.getAttribute('data-t');
+    $$('#arqTabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    $('#tlBox').classList.toggle('n-hide', t !== 'tl'); $('#galBox').classList.toggle('n-hide', t !== 'gal');
+  });
+
+  /* ── um ano depois ── */
+  var yrDone = false;
+  var CARDS = [
+    ['A mensagem', 'Gabriel planejava cuidadosamente mandar uma mensagem de Feliz Natal e ficou esperando a resposta.', 'Os dois já disseram “eu te amo”. O primeiro “eu te amo” aconteceu em 24 de maio de 2026, por meio do livro/site que Gabriel preparou, e o primeiro pessoalmente aconteceu em 7 de junho de 2026.'],
+    ['A família', 'As conversas incluíam assuntos sobre a família e o que cada um estava fazendo no Natal.', 'Ana já está muito próxima da família de Gabriel. A mãe dele e Ana são próximas, ela participa de momentos familiares e esteve presente em acontecimentos importantes, como a formatura de Gabriel.'],
+    ['A igreja', 'Eles conversavam sobre o domingo e os compromissos da igreja.', 'Já cantaram juntos em diversos cultos, apresentações e momentos de adoração. A música e a fé se tornaram partes muito importantes da história dos dois.'],
+    ['A intimidade', 'Uma conversa de Natal já era motivo de expectativa.', 'Conversam diariamente, compartilham acontecimentos, brincadeiras, preocupações e detalhes do cotidiano. A presença um do outro já faz parte da rotina.'],
+    ['As lembranças', 'Algumas mensagens, brincadeiras e conversas que pareciam comuns.', 'Um livro inteiro sendo construído com as histórias que viveram.'],
+    ['O futuro', 'Gabriel ainda não imaginava tudo o que poderia acontecer entre eles.', 'Os dois continuam esperando o momento certo para oficializar o relacionamento, respeitando o tempo de Deus. Na época dos acontecimentos mais recentes, faltavam aproximadamente sete meses para esse momento.']
+  ];
+  var cards = $('#cards'), flipped = 0;
+  CARDS.forEach(function (c) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'fc'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<div class="fc-in"><div class="face front"><div class="y">25 dez 2025</div><h3>' + esc(c[0]) + '</h3><p>' + esc(c[1]) + '</p><div class="tip">toque para virar ▸ 2026</div></div>' +
+      '<div class="face back"><div class="y">25 dez 2026</div><h3>' + esc(c[0]) + '</h3><p>' + esc(c[2]) + '</p></div></div>';
+    b.addEventListener('click', function () {
+      var f = b.classList.toggle('flipped'); b.setAttribute('aria-pressed', f);
+      if (f && !b.dataset.seen) { b.dataset.seen = 1; flipped++; if (flipped === CARDS.length) $('#afterEnd').classList.remove('n-hide'); }
+    });
+    cards.appendChild(b);
+  });
+  onEnter[7] = function () {
+    root.setAttribute('data-theme', yrDone ? 'warm' : 'green');
+  };
+  $('#yrBtn').onclick = function () {
+    var y = $('#yrNum'); this.disabled = true;
+    y.classList.remove('flip'); void y.offsetWidth; y.classList.add('flip');
+    later(function () { y.textContent = '2026'; root.setAttribute('data-theme', 'warm'); }, reduce ? 0 : 750);
+    later(function () { yrDone = true; $('#yrBtnBox').style.display = 'none'; $('#after').classList.remove('n-hide'); $('#after').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, reduce ? 0 : 1500);
+  };
+
+  /* ── o verdadeiro Natal ── */
+  var sky = $('#sky'); for (var s = 0; s < 40; s++) { var st = document.createElement('i'); st.style.left = Math.random() * 100 + '%'; st.style.top = Math.random() * 100 + '%'; st.style.animationDelay = (Math.random() * 4) + 's'; st.style.opacity = .3 + Math.random() * .6; sky.appendChild(st); }
+  var starLit = false;
+  function lightStar() {
+    if (starLit) return; starLit = true;
+    $('#nStar').classList.add('lit'); $('#starHint').style.display = 'none';
+    $$('.n-rv', $('#realBox')).forEach(function (e, k) { e.classList.add('show'); later(function () { e.classList.add('in'); if (k === 0) e.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }, reduce ? 0 : 1400 + k * 2400); });
+  }
+  $('#nStar').addEventListener('click', lightStar);
+  $('#nStar').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lightStar(); } });
+  onEnter[8] = function () { if (starLit) $$('.n-rv', $('#realBox')).forEach(function (e) { e.classList.add('show', 'in'); }); };
+
+  /* ── carta ── */
+  onEnter[9] = function () {
+    clearTimers();
+    $$('.n-line', stages[9]).forEach(function (l, k) { l.classList.remove('in'); later(function () { l.classList.add('in'); }, reduce ? 0 : 300 + k * 1000); });
+  };
+
+  /* ── créditos ── */
+  onEnter[10] = function () {
+    var c = $('#credits'); c.classList.remove('go'); void c.offsetWidth;
+    $$('.cr', c).forEach(function (e, k) { e.style.animationDelay = (reduce ? 0 : .4 + k * .6) + 's'; });
+    c.classList.add('go');
+  };
+})();
+
+</script>
+<!-- /natal-end -->
 </body>
 
 </html>
