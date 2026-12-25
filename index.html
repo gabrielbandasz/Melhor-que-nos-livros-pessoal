@@ -1679,13 +1679,13 @@ body.natal-open { overflow: hidden; }
 .n-ev-t::before { content: ''; position: absolute; left: -23px; top: 18px; width: 8px; height: 8px; border-radius: 50%; background: #d9566a; }
 .n-ev-t b { font-family: 'Jost', sans-serif; font-weight: 300; font-size: 11px; letter-spacing: 2px; color: #ffe9b0; margin-right: 6px; }
 .n-gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.n-gal button { border: 1px solid rgba(212,174,106,.35) !important; border-radius: 10px; overflow: hidden; background: #fffdf8 !important; padding: 6px 6px 26px; position: relative; box-shadow: 0 8px 18px rgba(0,0,0,.4); }
+.n-gal button { border: 1px solid rgba(212,174,106,.35) !important; border-radius: 10px; overflow: hidden; background: #fffdf8 !important; padding: 6px 6px 28px; position: relative; box-shadow: 0 8px 18px rgba(0,0,0,.4); }
 .n-gal button:nth-child(odd) { transform: rotate(-1.4deg); } .n-gal button:nth-child(even) { transform: rotate(1.3deg); }
-.n-gal img { width: 100%; height: 150px; object-fit: cover; object-position: top; display: block; border-radius: 4px; }
+.n-gal .n-chat { border-radius: 6px; text-align: left; }
 .n-gal span { position: absolute; left: 4px; right: 4px; bottom: 5px; text-align: center; font-family: 'Pinyon Script', cursive; font-size: 14px; color: #5d4030; line-height: 1.1; }
 #nLight { position: absolute; inset: 0; z-index: 30; display: none; background: rgba(0,0,0,.92); align-items: center; justify-content: center; flex-direction: column; padding: 16px; }
 #nLight.on { display: flex; animation: nIn .3s ease; }
-#nLight img { max-width: 100%; max-height: 76vh; border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+#nLight .n-chat { width: min(460px, 92%); max-height: 70vh; padding: 16px 12px; }
 #nLight p { margin-top: 12px; font-style: italic; text-align: center; color: var(--n-gold2); max-width: 420px; font-size: 17px; line-height: 1.5; }
 #nLight .lx { position: absolute; top: 14px; right: 14px; font-size: 28px; width: 44px; height: 44px; color: var(--n-cream); }
 #nLight .lp, #nLight .ln { position: absolute; top: 50%; font-size: 32px; width: 44px; height: 64px; margin-top: -32px; color: var(--n-gold2); }
@@ -1753,6 +1753,111 @@ body.natal-open { overflow: hidden; }
 @media (min-width: 700px) { .n-gal { grid-template-columns: repeat(3, 1fr); } }
 
 .n-letter p.n-kicker { font-size: 9.5px; line-height: 1.4; margin-bottom: 10px; color: var(--n-gold); }
+
+</style>
+<style id="y26-css">
+/* ═══════════ ESPECIAL 2026 — ENTRE A QUÍMICA E A PROVIDÊNCIA ═══════════ */
+body.y26-open{overflow:hidden}
+#y26{--wine:#5a1524;--wine2:#7b2234;--green:#0f2a22;--green2:#17382d;--gold:#d4ae6a;--gold2:#f0d9a0;--cream:#fdf4e7;--black:#0a0907;
+ position:fixed;inset:0;z-index:1100;display:none;color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;background:var(--black);-webkit-font-smoothing:antialiased}
+#y26.on{display:block;animation:yIn .6s ease both}
+@keyframes yIn{from{opacity:0}to{opacity:1}}
+#y26 *{box-sizing:border-box}
+#y26 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#y26 button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.y-bg{position:absolute;inset:0;transition:background 1.2s ease;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(212,174,106,.18),transparent 70%),linear-gradient(180deg,#3a0f19,#1d070d)}
+#y26[data-theme=green] .y-bg{background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(212,174,106,.16),transparent 70%),linear-gradient(180deg,#143328,#0b1f19)}
+#y26[data-theme=black] .y-bg{background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(212,174,106,.12),transparent 70%),linear-gradient(180deg,#14110d,#050403)}
+#y26[data-theme=night] .y-bg{background:radial-gradient(ellipse 60% 40% at 50% 15%,rgba(240,217,160,.24),transparent 70%),linear-gradient(180deg,#0e1a17,#0b1512 60%,#16241f)}
+.y-grain{position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 1px,transparent 1px 3px)}
+.y-top{position:absolute;top:0;left:0;right:0;z-index:5;padding:12px 16px 10px;background:linear-gradient(var(--hdr,rgba(20,8,12,.96)) 70%,transparent)}
+#y26[data-theme=green] .y-top{--hdr:rgba(11,31,25,.96)}#y26[data-theme=black] .y-top{--hdr:rgba(8,6,4,.96)}#y26[data-theme=night] .y-top{--hdr:rgba(11,21,18,.96)}
+.y-top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.y-close{font:300 10px 'Jost',sans-serif!important;letter-spacing:3px;text-transform:uppercase;color:var(--gold)!important;padding:6px 0}
+.y-lbl{font:300 9px 'Jost',sans-serif;letter-spacing:3px;text-transform:uppercase;color:rgba(253,244,231,.55)}
+.y-dots{display:flex;gap:4px}.y-dots i{flex:1;height:2px;background:rgba(253,244,231,.16);transition:background .4s}.y-dots i.d{background:rgba(212,174,106,.5)}.y-dots i.c{background:var(--gold2)}
+.y-main{position:absolute;inset:0}
+.y-stage{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:78px 0 84px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.y-stage.on{opacity:1;visibility:visible}
+.y-wrap{max-width:560px;margin:0 auto;padding:0 22px}
+.y-kick{font:300 9px 'Jost',sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin:6px 0 8px;opacity:.9}
+.y-h{font:500 clamp(30px,8.5vw,42px)/1.05 'Marcellus',serif;color:var(--cream);margin:0 0 6px;letter-spacing:1px;font-weight:400}
+.y-h3{font:400 13px 'Jost',sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:30px 0 10px;font-weight:300}
+.y-tag{font:italic 400 clamp(17px,4.6vw,20px)/1.4 'Cormorant Garamond',serif;color:var(--gold2);margin:0 0 20px}
+.y-free{font-size:18px;line-height:1.6;color:rgba(253,244,231,.85);margin:0 0 16px;border-left:2px solid var(--gold);padding-left:12px}
+.y-feed{list-style:none;margin:0;padding:0;border-left:1px solid rgba(212,174,106,.35)}
+.y-feed li{position:relative;padding:2px 0 16px 18px}
+.y-feed li::before{content:'';position:absolute;left:-4px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.y-feed b,.y-cases b,.y-react b{display:block;font:300 9px 'Jost',sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:3px;font-weight:400}
+.y-feed span,.y-cases span,.y-react span{font-size:clamp(17px,4.5vw,19px);line-height:1.55;color:rgba(253,244,231,.92)}
+.y-hl{margin:8px 0 18px;padding:16px 18px;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(212,174,106,.16),rgba(90,21,36,.3));text-align:center}
+.y-hl span{font:300 9px 'Jost',sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold2)}
+.y-hl p{margin:8px 0 0;font-size:20px;line-height:1.5}.y-hl b{font:400 26px 'Pinyon Script',cursive;color:var(--gold2)}
+.y-pov{margin:22px 0 0;padding:16px 18px;background:rgba(253,244,231,.06);border:1px solid rgba(253,244,231,.12);border-radius:2px}
+.y-pov span{font:300 9px 'Jost',sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.y-pov p{margin:8px 0 0;font:400 clamp(24px,6.5vw,30px)/1.25 'Pinyon Script',cursive;color:var(--cream)}
+/* pôster */
+.y-poster{min-height:calc(100vh - 170px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.y-reel{display:flex;gap:10px;margin-bottom:22px}.y-reel i{width:16px;height:22px;border:1.5px solid var(--gold);border-radius:3px;opacity:.7;animation:yRl 3s ease-in-out infinite}.y-reel i:nth-child(2n){animation-delay:.5s}
+@keyframes yRl{50%{opacity:.2}}
+.y-title{font:400 clamp(58px,19vw,92px)/.95 'Marcellus',serif;color:var(--cream);margin:0;letter-spacing:4px}
+.y-title span{display:block;font:400 clamp(15px,4.6vw,21px)/1.4 'Marcellus',serif;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-top:14px}
+.y-title.small{font-size:clamp(44px,14vw,64px)}
+.y-rule{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto}
+.y-sub{font:italic 400 clamp(18px,5vw,22px) 'Cormorant Garamond',serif;color:var(--gold2);margin:0 0 18px}
+.y-open{font-size:clamp(17px,4.6vw,19px);line-height:1.6;color:rgba(253,244,231,.75);max-width:340px;margin:0 auto 28px}
+.y-btn{font:300 11px 'Jost',sans-serif!important;letter-spacing:4px;text-transform:uppercase;color:var(--gold)!important;border:1px solid rgba(212,174,106,.55)!important;padding:14px 32px}
+.y-btn:hover{background:rgba(212,174,106,.12)}
+.y-hint{font:300 9px 'Jost',sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:rgba(253,244,231,.4);margin-top:26px}
+/* fotos/vídeos */
+.y-gal{display:grid;gap:18px;margin:20px 0}.y-gal.two{grid-template-columns:1fr 1fr;gap:12px}
+.y-frame{margin:0}.y-film{position:relative;background:#000;padding:15px 9px;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.y-film::before,.y-film::after{content:'';position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(240,217,160,.55) 5px 9px,transparent 9px 14px);opacity:.75}
+.y-film::before{top:3px}.y-film::after{bottom:3px}
+.y-film img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#111}
+.y-frame figcaption,.y-vid figcaption{font:italic 400 15px/1.4 'Cormorant Garamond',serif;color:rgba(253,244,231,.75);margin-top:8px}
+.y-vintro{font:italic 400 clamp(18px,4.8vw,21px)/1.55 'Cormorant Garamond',serif;color:var(--gold2);margin:26px 0 10px;border-left:2px solid var(--gold);padding-left:12px}
+.y-vid{margin:0 0 18px}.y-vid.wide{max-width:260px;margin:10px auto 18px}
+.y-play{position:relative;display:block;width:100%;padding:0!important;background:#000!important;overflow:hidden;border:1px solid rgba(212,174,106,.5)!important;aspect-ratio:9/16}
+.y-vid.land .y-play{aspect-ratio:16/9}
+.y-play img,.y-play video{width:100%;height:100%;object-fit:cover;display:block}
+.y-vid.land video{object-fit:contain;background:#000}
+.y-ptri{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(10,9,7,.6);border:1.5px solid var(--gold2)}
+.y-ptri::after{content:'';position:absolute;left:22px;top:17px;border-left:17px solid var(--gold2);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.y-play.live{cursor:default}
+/* incidentes */
+.y-cases{list-style:none;margin:0;padding:0;counter-reset:c}.y-cases li{padding:11px 14px;margin-bottom:8px;background:rgba(253,244,231,.05);border:1px dashed rgba(212,174,106,.4)}
+/* laboratório */
+.y-tbl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.y-el{position:relative;aspect-ratio:1;border:1px solid rgba(212,174,106,.5)!important;background:rgba(212,174,106,.07)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px!important;transition:background .25s,transform .25s}
+.y-el i{position:absolute;top:3px;left:5px;font:300 9px 'Jost',sans-serif;color:var(--gold);font-style:normal}
+.y-el b{font:400 clamp(22px,7vw,30px) 'Marcellus',serif;color:var(--gold2)}.y-el em{font:300 7px 'Jost',sans-serif;letter-spacing:.5px;text-transform:uppercase;font-style:normal;color:rgba(253,244,231,.7);margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.y-el.sel{background:rgba(90,21,36,.8)!important;border-color:var(--gold2)!important;transform:scale(1.05)}
+.y-detail{margin-top:12px;padding:14px 16px;border:1px solid rgba(212,174,106,.35);min-height:76px}
+.y-detail b{display:block;font:400 22px 'Marcellus',serif;color:var(--gold2);margin-bottom:4px}.y-detail span{font-size:18px;line-height:1.5;color:rgba(253,244,231,.9)}
+.y-react{list-style:none;padding:0;margin:0}.y-react li{margin-bottom:12px;padding-left:14px;border-left:2px solid var(--wine2)}.y-react em{color:var(--gold2)}
+.y-formula{margin:28px 0 0;padding:22px 16px;text-align:center;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.y-formula small{font:300 9px 'Jost',sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.y-formula p{margin:10px 0 0;font:400 clamp(19px,5.4vw,24px)/1.35 'Marcellus',serif;opacity:0;transform:translateY(8px);transition:all .8s ease}
+.y-formula.on p{opacity:1;transform:none}.y-formula.on p:nth-of-type(2){transition-delay:.5s}.y-formula.on p:nth-of-type(3){transition-delay:1s}
+.y-eq{color:var(--gold)}.y-res{font:400 clamp(26px,7.5vw,34px)/1.2 'Pinyon Script',cursive!important;color:var(--gold2)}
+/* deus */
+.y-god p{font-size:clamp(19px,5vw,22px);line-height:1.6;margin:0 0 14px}
+.y-verses blockquote{margin:0 0 18px;padding:14px 16px;border-left:2px solid var(--gold);background:rgba(253,244,231,.05)}
+.y-verses blockquote p{margin:0 0 6px;font:italic 400 clamp(19px,5vw,22px)/1.5 'Cormorant Garamond',serif}
+.y-verses cite{display:block;font:300 10px 'Jost',sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-style:normal}
+.y-verses small{display:block;font-size:16px;line-height:1.5;color:rgba(253,244,231,.7);margin-top:6px}
+/* carta */
+.y-letter p{font-size:clamp(19px,5vw,22px);line-height:1.65;margin:0 0 16px;color:rgba(253,244,231,.95)}
+.y-letter .y-quote{font:400 clamp(24px,6.6vw,30px)/1.3 'Pinyon Script',cursive;color:var(--gold2);margin:26px 0;padding:18px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);text-align:center}
+.y-letter .y-sign{font:400 34px 'Pinyon Script',cursive;text-align:right;color:var(--gold2)}
+.y-credits{min-height:calc(100vh - 170px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.y-credits dl{margin:0 0 26px}.y-credits dt{font:300 9px 'Jost',sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:14px}.y-credits dd{margin:3px 0 0;font-size:20px}
+.y-nav{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;padding:14px 20px 18px;background:linear-gradient(transparent,rgba(5,4,3,.9) 60%);pointer-events:none}
+.y-nav button{pointer-events:auto;width:46px;height:46px;border:1px solid rgba(212,174,106,.5)!important;border-radius:50%;font-size:26px;line-height:1;color:var(--gold)!important;background:rgba(10,9,7,.6)!important}
+.y-nav button[disabled]{opacity:.25;cursor:default}
+@media(min-width:760px){.y-wrap{max-width:640px}.y-tbl{gap:9px}}
+@media(prefers-reduced-motion:reduce){#y26 *{animation:none!important;transition:none!important}}
 
 </style>
 </head>
@@ -6374,6 +6479,42 @@ body.natal-open { overflow: hidden; }
 
     </div><!-- /spread-natal -->
 
+    <!-- ══════════════ SPREAD 2026 — Entre a Química e a Providência ══════════════ -->
+    <div class="spread-wrapper" id="spread-y26">
+      <div class="chapter-section">
+        <div class="book-page dark" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;background:radial-gradient(ellipse,rgba(122,34,52,.3) 0%,transparent 70%);pointer-events:none;"></div>
+          <p style="font-family:'Jost',sans-serif;font-weight:300;font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold-light);opacity:.8;margin-bottom:14px;position:relative;z-index:2;">edição especial</p>
+          <p style="font-family:'Marcellus',serif;font-size:clamp(46px,15vw,64px);color:var(--cream);line-height:1;letter-spacing:4px;text-align:center;position:relative;z-index:2;">2026</p>
+          <p style="font-family:'Marcellus',serif;font-size:clamp(12px,3.6vw,15px);letter-spacing:4px;text-transform:uppercase;color:var(--gold-light);text-align:center;margin:10px 0 0;line-height:1.6;position:relative;z-index:2;">Entre a Química<br>e a Providência</p>
+          <div style="width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent);margin:16px 0;position:relative;z-index:2;"></div>
+          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(14px,3.8vw,17px);color:rgba(253,244,231,.7);text-align:center;line-height:1.8;max-width:250px;margin-bottom:24px;position:relative;z-index:2;">Uma comédia romântica baseada em fatos reais.</p>
+          <button type="button" onclick="openY26()" style="position:relative;z-index:2;cursor:pointer;font-family:'Jost',sans-serif;font-weight:300;font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold-light);background:transparent;border:1px solid rgba(212,174,106,.4);padding:13px 30px;">abrir o especial ✦</button>
+        </div>
+      </div>
+      <div class="page-gap"></div>
+      <div class="chapter-section">
+        <div class="book-page pg-right" style="display:flex;flex-direction:column;justify-content:center;padding:48px 28px;">
+          <p class="running-head">Melhor que nos Livros</p>
+          <span class="chapter-num" style="opacity:.18;">✦</span>
+          <h2 class="chapter-title" style="margin-top:8px;">Entre a Química e a Providência</h2>
+          <div class="body-text" style="margin-top:20px">
+            <p>Algumas histórias não precisam ser inventadas. Só precisam ser lembradas da maneira certa.</p>
+            <p>Janeiro a dezembro de 2026, mês a mês, com vídeos, fotos, um laboratório de mentirinha, o departamento de incidentes e uma carta.</p>
+            <p style="font-style:italic;opacity:.7">No centro de tudo, Jesus Cristo.</p>
+          </div>
+          <div class="pull-quote" style="margin-top:18px;">Ainda existem tantas páginas por escrever.</div>
+          <div class="ornament" style="margin-top:auto;">✦ ✦ ✦</div>
+        </div>
+      </div>
+    </div><!-- /spread-y26 -->
+
+
+
+
+
+
+
 
 
 
@@ -6906,7 +7047,7 @@ body.natal-open { overflow: hidden; }
 
     /* keyboard */
     document.addEventListener('keydown', e => {
-      if (document.body.classList.contains('natal-open')) return;
+      if (document.body.classList.contains('natal-open') || document.body.classList.contains('y26-open')) return;
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(current - 1, true);
     });
@@ -6918,7 +7059,7 @@ body.natal-open { overflow: hidden; }
       ty = e.touches[0].clientY;
     }, { passive: true });
     document.addEventListener('touchend', e => {
-      if (document.body.classList.contains('natal-open')) return;
+      if (document.body.classList.contains('natal-open') || document.body.classList.contains('y26-open')) return;
       const dx = e.changedTouches[0].clientX - tx;
       const dy = e.changedTouches[0].clientY - ty;
       if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 44) {
@@ -7001,7 +7142,7 @@ body.natal-open { overflow: hidden; }
         <p class="n-p n-line">Existe uma história que começou com um reels, passou por uma mensagem enviada quase à meia-noite e envolveu uma espera que parecia interminável.</p>
         <p class="n-p n-line">Na época, o protagonista não fazia ideia de que aquela simples conversa seria lembrada um ano depois.</p>
         <p class="n-p n-line">Esta é a história de uma operação muito importante: desejar Feliz Natal para uma pessoa especial.</p>
-        <p class="n-narr n-line"><small>narração · Gabriel, dezembro de 2026</small>Para quem está lendo: sim, tudo isso aconteceu mesmo. Os prints estão aqui como prova.</p>
+        <p class="n-narr n-line"><small>narração · Gabriel, dezembro de 2026</small>Para quem está lendo: sim, tudo isso aconteceu mesmo. As mensagens estão aqui como prova.</p>
         <div class="n-c n-line" style="margin-top:22px"><button class="n-btn" type="button" data-go="2">Cena 1 ▸</button></div>
       </div>
     </section>
@@ -7023,7 +7164,7 @@ body.natal-open { overflow: hidden; }
         <div class="n-hide" id="c1end">
           <p class="n-narr"><small>narração</small>Uma conversa completamente comum. Quase.</p>
           <p class="n-p n-c" style="font-style:italic;color:#f0d9a0">Mas aquela conversa era só o começo. Porque, enquanto a véspera de Natal continuava, havia uma mensagem que Gabriel estava planejando enviar.</p>
-          <div class="n-row"><button class="n-btn ghost sm" type="button" data-print="0">ver o print original</button><button class="n-btn" type="button" data-go="3">Cena 2 ▸</button></div>
+          <div class="n-row"><button class="n-btn ghost sm" type="button" data-print="0">ver nos registros</button><button class="n-btn" type="button" data-go="3">Cena 2 ▸</button></div>
         </div>
       </div>
     </section>
@@ -7125,7 +7266,7 @@ body.natal-open { overflow: hidden; }
         </div>
         <div id="tlBox" class="n-tl"></div>
         <div id="galBox" class="n-hide">
-          <p class="n-p n-c" style="font-size:17px;font-style:italic;opacity:.85">Os prints reais, como registros históricos. Toque para ampliar.</p>
+          <p class="n-p n-c" style="font-size:17px;font-style:italic;opacity:.85">As mensagens reais, recriadas como registros históricos. Toque para ampliar.</p>
           <div class="n-gal" id="galGrid"></div>
         </div>
         <div class="n-c" style="margin-top:24px"><button class="n-btn" type="button" data-go="7">Um ano depois ▸</button></div>
@@ -7196,7 +7337,6 @@ body.natal-open { overflow: hidden; }
           <div><img src="fotos/foto41.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
           <div><img src="fotos/foto46.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
           <div><img src="fotos/foto43.JPG" alt="" onerror="this.parentNode.style.display='none'"></div>
-          <div><img src="fotos/foto55.jpg" alt="" onerror="this.parentNode.style.display='none'"></div>
         </div>
         <p class="n-line">Hoje, olhando para aquela conversa, percebo o quanto as coisas mudaram. Aquela mensagem de Natal parecia tão importante. E era. Mas hoje consigo enxergar que ela foi apenas uma pequena parte de uma história muito maior.</p>
         <p class="n-line">Ainda existe muita coisa pela frente. Ainda estamos esperando, aprendendo e confiando no tempo de Deus.</p>
@@ -7236,7 +7376,7 @@ body.natal-open { overflow: hidden; }
     <button class="lx" type="button" aria-label="Fechar">×</button>
     <button class="lp" type="button" aria-label="Anterior">‹</button>
     <button class="ln" type="button" aria-label="Próxima">›</button>
-    <img id="nLightImg" alt="">
+    <div class="n-chat" id="nLightBody"></div>
     <p id="nLightCap"></p>
   </div>
 </div>
@@ -7603,27 +7743,33 @@ body.natal-open { overflow: hidden; }
     var h = document.createElement('div'); h.className = 'n-day'; h.textContent = d[0]; tl.appendChild(h);
     d[1].forEach(function (e) { var x = document.createElement('div'); x.className = 'n-ev-t'; x.innerHTML = '<b>' + e[0] + '</b>' + esc(e[1]); tl.appendChild(x); });
   });
-  var PICS = [
-    ['fotos/natal_01.jpg', 'Instagram · 24 de dezembro: “Fale por ti” e “Eu n”'],
-    ['fotos/natal_02.jpg', 'Instagram · 24 de dezembro: “Desculpa se tu tem uma roupa pra cada domingo do ano”'],
-    ['fotos/natal_03.jpg', 'A mensagem às 00h04 e a resposta às 18h42'],
-    ['fotos/natal_04.jpg', '26 de dezembro: “Tenho q te contar uns ngc”'],
-    ['fotos/natal_05.jpg', 'A conversa termina às 02h23, com “Boa noitee”']
+  var SN = [
+    ['“Fale por ti”', 'Instagram · 24 de dezembro: “Fale por ti” e “Eu n”', function () { return D.ig.slice(3, 11); }, 0],
+    ['00h04', 'A mensagem enviada às 00h04', function () { return D.m2; }, 0],
+    ['18h42', 'A resposta, 18 horas e 38 minutos depois', function () { return D.m3; }, 0],
+    ['o mistério', '26 de dezembro: “Tenho q te contar uns ngc”', function () { var m = D.acts[3].msgs; return m.slice(1, 15); }, 4],
+    ['boa noite ♥', 'A conversa termina às 02h23, com “Boa noitee”', function () { var m = D.acts[4].msgs; return m.slice(m.length - 8); }, 7]
   ];
-  var CAP = ['“Fale por ti”', 'a provocação', '00h04 → 18h42', 'o mistério', 'boa noite ♥'];
   var gg = $('#galGrid'), lix = 0;
-  PICS.forEach(function (p, i) {
+  SN.forEach(function (p, i) {
     var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ampliar: ' + p[1]);
-    b.innerHTML = '<img src="' + p[0] + '" alt="' + esc(p[1]) + '" loading="lazy"><span>' + CAP[i] + '</span>';
+    var prev = document.createElement('div'); prev.className = 'n-chat'; prev.style.cssText = 'min-height:84px;display:flex;flex-direction:column;justify-content:center;pointer-events:none;padding:12px 8px;background:rgba(6,16,12,.85)';
+    prev.appendChild(el(p[2]()[p[3]]));
+    b.appendChild(prev);
+    var s = document.createElement('span'); s.textContent = p[0]; b.appendChild(s);
     b.addEventListener('click', function () { openLight(i); });
     gg.appendChild(b);
   });
-  function openLight(i) { lix = (i + PICS.length) % PICS.length; $('#nLightImg').src = PICS[lix][0]; $('#nLightImg').alt = PICS[lix][1]; $('#nLightCap').textContent = PICS[lix][1]; $('#nLight').classList.add('on'); }
+  function openLight(i) {
+    lix = (i + SN.length) % SN.length;
+    var box = $('#nLightBody'); box.innerHTML = ''; SN[lix][2]().forEach(function (m) { box.appendChild(el(m)); });
+    $('#nLightCap').textContent = SN[lix][1]; $('#nLight').classList.add('on');
+  }
   function closeLight() { $('#nLight').classList.remove('on'); }
   $('#nLight .lx').onclick = closeLight; $('#nLight .lp').onclick = function () { openLight(lix - 1); }; $('#nLight .ln').onclick = function () { openLight(lix + 1); };
   $('#nLight').addEventListener('click', function (e) { if (e.target === this) closeLight(); });
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('#natal [data-print]'); if (t) { go(6); setTimeout(function () { $$('#arqTabs button')[1].click(); openLight(+t.getAttribute('data-print')); }, 50); }
+    var t = e.target.closest && e.target.closest('#natal [data-print]'); if (t) { go(6); setTimeout(function () { $$('#arqTabs button')[1].click(); openLight(0); }, 50); }
   });
   $('#arqTabs').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var t = b.getAttribute('data-t');
@@ -7690,6 +7836,132 @@ body.natal-open { overflow: hidden; }
 
 </script>
 <!-- /natal-end -->
+<!-- Y26 overlay -->
+<div id="y26" role="dialog" aria-modal="true" aria-label="2026 — Entre a Química e a Providência" aria-hidden="true" data-theme="wine">
+<div class="y-bg"></div><div class="y-grain"></div>
+<header class="y-top"><div class="y-top-row"><button class="y-close" type="button" onclick="closeY26()">← livro</button><span class="y-lbl" id="yLbl"></span></div><div class="y-dots" id="yDots"></div></header>
+<main class="y-main" id="yMain"><section class="y-stage" data-i="0" data-id="poster" data-theme="wine"><div class="y-wrap"><div class="y-poster"><div class="y-reel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="y-kick">um filme de 2026</p><h1 class="y-title">2026<span>Entre a Química e a Providência</span></h1>
+<div class="y-rule"></div><p class="y-sub">Uma comédia romântica baseada em fatos reais.</p>
+<p class="y-open">Algumas histórias não precisam ser inventadas. Só precisam ser lembradas da maneira certa.</p><button class="y-btn" type="button" data-next>começar ✦</button>
+<p class="y-hint">Nada aqui foi inventado: tudo é lembrança.</p></div></div></section><section class="y-stage" data-i="1" data-id="jan" data-theme="green"><div class="y-wrap"><p class="y-kick">Cena 1</p><h2 class="y-h">Janeiro</h2><p class="y-tag">O ano começou sem pedir licença.</p><ol class="y-feed"><li><b>1 jan</b><span>A conversa do dia 1º foi até as 4h47 da manhã.</span></li><li><b>Janeiro</b><span>Mandei a retrospectiva pra você, com uma foto.</span></li><li><b>Janeiro</b><span>Confraternização do CEPE: eu acredito que fiz um gol, e foi a primeira vez que dediquei um pra você.</span></li><li><b>Janeiro</b><span>A primeira foto &quot;zoada&quot; sua, na casa dos meus tios.</span></li></ol>
+<aside class="y-pov"><span>Ponto de vista: o primeiro dia do ano</span><p>Um ano que começa com uma conversa que só termina às 4h47 já avisa o que vem pela frente.</p></aside></div></section><section class="y-stage" data-i="2" data-id="fev" data-theme="green"><div class="y-wrap"><p class="y-kick">Cena 2</p><h2 class="y-h">Fevereiro</h2><p class="y-tag">Lado a lado, pela primeira vez.</p><ol class="y-feed"><li><b>Fevereiro</b><span>A primeira vez que a gente sentou lado a lado. Existe foto.</span></li><li><b>Fevereiro</b><span>Aniversário da Andriely.</span></li><li><b>Fevereiro</b><span>Aniversário do Baruk: a primeira vez de carro comigo e com a minha mãe, seu irmão presente, uma situação desagradável com um amigo e basquete.</span></li><li><b>Fevereiro</b><span>Congresso de jovens em Gramado: três dias na mesma casa. Na máquina de garra, a última tentativa ganhou o ursinho pra você. O nome dele: Tom.</span></li><li><b>Fevereiro</b><span>Viagem de formatura ao Beto Carrero: o elefante de pelúcia, o Dum.</span></li></ol><div class="y-hl"><span>✦ destaque</span><p><b>Tom e Dum</b><br>E até hoje você dorme com o Tom e com o Dum.</p></div>
+<aside class="y-pov"><span>Ponto de vista: a máquina de garra</span><p>Era a última tentativa. E foi a que valeu.</p></aside></div></section><section class="y-stage" data-i="3" data-id="mar" data-theme="green"><div class="y-wrap"><p class="y-kick">Cena 3</p><h2 class="y-h">Março</h2><p class="y-tag">O mês sem acontecimento grande.</p><p class="y-free">Março é o mês em que eu não consigo apontar um acontecimento grande. E eu prefiro contar isso do que inventar um.</p><ol class="y-feed"><li><b>Março</b><span>Cantei um solo pela primeira vez.</span></li><li><b>Março</b><span>Nos cultos, a gente estava sempre junto.</span></li><li><b>Março</b><span>Existem fotos.</span></li></ol>
+<aside class="y-pov"><span>Ponto de vista: o mês quieto</span><p>Nem todo capítulo precisa de um acontecimento. Alguns são só a gente, junto, de novo e de novo.</p></aside></div></section><section class="y-stage" data-i="4" data-id="abr" data-theme="green"><div class="y-wrap"><p class="y-kick">Cena 4</p><h2 class="y-h">Abril</h2><p class="y-tag">Uma ponte, uma deixa, duas vozes.</p><ol class="y-feed"><li><b>19 abr</b><span>&quot;Dono da Minha Afeição&quot; (fhop).</span></li><li><b>19 abr</b><span>Meu solo na ponte, a deixa pra você entrar e as vozes perfeitas.</span></li><li><b>Depois</b><span>A foto do violão e do microfone virou o papel de parede do meu relógio.</span></li></ol>
+<aside class="y-pov"><span>Ponto de vista: a deixa</span><p>Na ponte eu cantava sozinho. A deixa era o seu sinal pra entrar, e as vozes se encontraram.</p></aside></div></section><section class="y-stage" data-i="5" data-id="mai" data-theme="wine"><div class="y-wrap"><p class="y-kick">Cena 5</p><h2 class="y-h">Maio</h2><p class="y-tag">Melhor que os livros.</p><ol class="y-feed"><li><b>24 mai</b><span>O livro. Eu chorei enquanto construía.</span></li><li><b>24 mai</b><span>Você demorou uns 30 minutos pra responder, e a resposta começou com &quot;GABRIEL&quot;.</span></li><li><b>24 mai</b><span>Você chorou. Foi a primeira vez que a gente chorou junto.</span></li><li><b>24 mai</b><span>A página escondida, com o &quot;te amo&quot;. A primeira declaração dos dois. E o &quot;melhor que os livros&quot;.</span></li><li><b>25 mai</b><span>Conversei com o meu pai sobre as minhas intenções, de um relacionamento cristão, no tempo certo. Você queria o mesmo. E vieram as piadas de &quot;pré-contrato&quot;.</span></li></ol>
+<aside class="y-pov"><span>Ponto de vista: os 30 minutos</span><p>Trinta minutos é bastante tempo pra esperar uma resposta. A primeira palavra foi o meu nome.</p></aside></div></section><section class="y-stage" data-i="6" data-id="jun" data-theme="wine"><div class="y-wrap"><p class="y-kick">Cena 6</p><h2 class="y-h">Junho</h2><p class="y-tag">O primeiro &quot;eu te amo&quot; ao vivo.</p><ol class="y-feed"><li><b>7 jun</b><span>Eu estava introspectivo na igreja. Teve ligação, e foi ali o primeiro &quot;eu te amo&quot; pessoalmente.</span></li><li><b>20 jun</b><span>Aniversário no salchipão: camiseta branca, cartão feito à mão, jogo do Brasil, a pegadinha do spray de pum, minha avó e meu primo pequeno, o empréstimo do moletom, Block Blast, Termo e Contexto, a cabeça no ombro e o &quot;tempo de Deus&quot;.</span></li><li><b>21 jun</b><span>No dia seguinte, a gente cantou &quot;Digno (Worthy)&quot;.</span></li></ol>
+<aside class="y-pov"><span>Ponto de vista: o &quot;tempo de Deus&quot;</span><p>Entre o jogo, o Termo e a cabeça no ombro, ficou uma frase: tempo de Deus.</p></aside></div></section><section class="y-stage" data-i="7" data-id="jul" data-theme="green"><div class="y-wrap"><p class="y-kick">Cena 7</p><h2 class="y-h">Julho</h2><p class="y-tag">Pneu furado, boliche e Street Fighter.</p><ol class="y-feed"><li><b>Julho</b><span>Aniversário de um amigo.</span></li><li><b>Julho</b><span>Um pneu furado, os argentinos e o boliche.</span></li><li><b>Julho</b><span>Street Fighter: você ganhou a primeira, eu ganhei as duas seguintes.</span></li><li><b>Julho</b><span>Boliche em equipe, o &quot;esporte deles&quot;.</span></li><li><b>Julho</b><span>O meu pai me deixou levar você pra casa dirigindo.</span></li></ol>
+<aside class="y-pov"><span>Ponto de vista: a placa de resultado</span><p>Street Fighter: você abriu o placar, e eu virei.</p></aside></div></section><section class="y-stage" data-i="8" data-id="ago" data-theme="green"><div class="y-wrap"><p class="y-kick">Cena 8</p><h2 class="y-h">Agosto</h2><p class="y-tag">A tempestade que cancelou a feira.</p><ol class="y-feed"><li><b>6 ago</b><span>Seu aniversário. Um texto longo, à meia-noite, só pra você.</span></li><li><b>6 ago</b><span>Uma tempestade e a Defesa Civil cancelaram a feira.</span></li><li><b>Agosto</b><span>A festa na pizzaria, com os presentes: o livro &quot;Se Eu Pudesse Contar as Estrelas&quot;, o colar com a sua inicial e o porta-joias.</span></li><li><b>Agosto</b><span>Um sábado juntos: Madero, McDonald&#x27;s em Canoas, sorvete e Termo.</span></li><li><b>Agosto</b><span>A gente cantou junto, inclusive num culto de domingo, pela primeira vez.</span></li><li><b>Agosto</b><span>O recorde no Block Blast e a piada do &quot;Paraná&quot;.</span></li></ol>
+<aside class="y-pov"><span>Ponto de vista: a meia-noite</span><p>À meia-noite, um texto longo, escrito só pra você.</p></aside></div></section><section class="y-stage" data-i="9" data-id="set" data-theme="green"><div class="y-wrap"><p class="y-kick">Cena 9</p><h2 class="y-h">Agosto e Setembro</h2><p class="y-tag">Batismo, corujão e 24 horas de adoração.</p><ol class="y-feed"><li><b>Agosto/Set</b><span>O batismo e o aniversário da minha mãe: o primeiro violão na sede de Porto Alegre, e pastel.</span></li><li><b>Agosto/Set</b><span>O Corujão dos Conectes.</span></li><li><b>Agosto/Set</b><span>As 24 horas de adoração: açaí por iFood, o dente que você extraiu e eu dirigindo.</span></li></ol>
+<aside class="y-pov"><span>Ponto de vista: as 24 horas</span><p>Vinte e quatro horas de adoração e, no meio, açaí pedido por iFood.</p></aside></div></section><section class="y-stage" data-i="10" data-id="dez" data-theme="green"><div class="y-wrap"><p class="y-kick">Cena 10</p><h2 class="y-h">Dezembro</h2><p class="y-tag">Já está nos capítulos 51 a 61. Aqui, o que ficou de imagem.</p>
+<ol class="y-feed"><li><b>Dez</b><span>Porta-palhetas, trends, "Sobre as Águas", batismo e fotos, cantata, parque com vôlei, o susto, retiro, a ida e a volta da formatura, o presente de formatura e o casamento.</span></li>
+<li><b>19 dez</b><span>O casamento de Carol e Bruno, com data na cabine de fotos: 19/12/2026.</span></li></ol>
+<div class="y-gal"><figure class="y-frame"><div class="y-film"><img loading="lazy" src="fotos/y26/cabine.jpg" alt="Tira de fotos do casamento de Carol e Bruno"></div><figcaption>A tira da cabine de fotos.</figcaption></figure><figure class="y-frame"><div class="y-film"><img loading="lazy" src="fotos/y26/selfie_casal.jpg" alt="Selfie do casal na grama"></div><figcaption>Selfie na grama.</figcaption></figure><figure class="y-frame"><div class="y-film"><img loading="lazy" src="fotos/y26/ana_pavilhao.jpg" alt="Ana sob o pavilhão do casamento"></div><figcaption>Sob o pavilhão.</figcaption></figure><figure class="y-frame"><div class="y-film"><img loading="lazy" src="fotos/y26/ana_careta.jpg" alt="Ana fazendo careta"></div><figcaption>E a careta, claro.</figcaption></figure></div>
+<aside class="y-pov"><span>Ponto de vista: a cabine</span><p>Uma tira de fotos guarda uma noite inteira em poucos quadros.</p></aside></div></section><section class="y-stage" data-i="11" data-id="inc" data-theme="black"><div class="y-wrap"><p class="y-kick">arquivo confidencial</p><h2 class="y-h">Departamento de Incidentes Românticos</h2><p class="y-tag">Ocorrências registradas ao longo de 2026. Nenhuma foi arquivada.</p>
+<ol class="y-cases">
+<li><b>BO #001</b><span>Recorde no Block Blast (agosto). Evidência abaixo.</span></li>
+<li><b>BO #002</b><span>A piada do "Paraná" (agosto). Quem estava lá sabe.</span></li>
+<li><b>BO #003</b><span>A primeira foto "zoada" (janeiro), na casa dos meus tios.</span></li>
+<li><b>BO #004</b><span>O gol dedicado (janeiro), no CEPE. Eu acredito que foi gol.</span></li>
+<li><b>BO #005</b><span>As trends que a gente nem lembrava mais. Evidência abaixo.</span></li>
+<li><b>BO #006</b><span>As implicâncias diárias: o Termo, o Contexto, o Street Fighter, o "esporte deles".</span></li></ol>
+<div class="y-gal two"><figure class="y-frame"><div class="y-film"><img loading="lazy" src="fotos/y26/jogo_ana.jpg" alt="Tela de fim de jogo, ana em primeiro com 129 pontos"></div><figcaption>Tela final: &quot;ana&quot;, 1º lugar, 129 pts.</figcaption></figure><figure class="y-frame"><div class="y-film"><img loading="lazy" src="fotos/y26/jogo_bandasz.jpg" alt="Tela de fim de jogo, Bandasz em primeiro com 122 pontos"></div><figcaption>Outra tela final: Bandasz 122, Lua 120, ana 117.</figcaption></figure></div>
+<p class="y-vintro">Tem coisas que eu poderia tentar descrever por páginas e páginas. Mas algumas lembranças ficam melhores quando você simplesmente aperta o play.</p>
+<div class="y-gal two"><figure class="y-vid port"><button type="button" class="y-play" data-src="fotos/y26/trend1.mp4" data-poster="fotos/y26/trend1.jpg" aria-label="Reproduzir vídeo: Trend nº 1."><img loading="lazy" src="fotos/y26/trend1.jpg" alt=""><span class="y-ptri"></span></button><figcaption>Trend nº 1.</figcaption></figure><figure class="y-vid port"><button type="button" class="y-play" data-src="fotos/y26/trend2.mp4" data-poster="fotos/y26/trend2.jpg" aria-label="Reproduzir vídeo: Trend nº 2."><img loading="lazy" src="fotos/y26/trend2.jpg" alt=""><span class="y-ptri"></span></button><figcaption>Trend nº 2.</figcaption></figure></div>
+<figure class="y-vid port wide"><button type="button" class="y-play" data-src="fotos/y26/louca.mp4" data-poster="fotos/y26/louca.jpg" aria-label="Reproduzir vídeo: Uma memória sem data: eu lavando louça. Sem data confirmada, então fica aqui, no arquivo."><img loading="lazy" src="fotos/y26/louca.jpg" alt=""><span class="y-ptri"></span></button><figcaption>Uma memória sem data: eu lavando louça. Sem data confirmada, então fica aqui, no arquivo.</figcaption></figure></div></section><section class="y-stage" data-i="12" data-id="lab" data-theme="black"><div class="y-wrap"><p class="y-kick">química de mentirinha</p><h2 class="y-h">Laboratório: Nós</h2><p class="y-tag">Isto não é ciência de verdade. Os fatos, sim.</p>
+<div class="y-tbl"><button type="button" class="y-el" data-t="Fé" data-d="Tudo que a gente construiu tem o mesmo ponto de partida."><i>1</i><b>Fé</b><em>Fé</em></button><button type="button" class="y-el" data-t="Amizade" data-d="Um dos ingredientes da fórmula."><i>2</i><b>Am</b><em>Amizade</em></button><button type="button" class="y-el" data-t="Tempo" data-d="Esperar no tempo de Deus."><i>3</i><b>Tp</b><em>Tempo</em></button><button type="button" class="y-el" data-t="Companheirismo" data-d="Nos cultos, a gente estava sempre junto (março)."><i>4</i><b>Co</b><em>Companheirismo</em></button><button type="button" class="y-el" data-t="Tom" data-d="O ursinho da máquina de garra, Gramado (fevereiro). Ela dorme com ele até hoje."><i>5</i><b>Tm</b><em>Tom</em></button><button type="button" class="y-el" data-t="Dum" data-d="O elefante do Beto Carrero (fevereiro). Também dorme com ela."><i>6</i><b>Dm</b><em>Dum</em></button><button type="button" class="y-el" data-t="Livro" data-d="24 de maio. Melhor que os livros."><i>7</i><b>Lv</b><em>Livro</em></button><button type="button" class="y-el" data-t="Te amo" data-d="7 de junho: o primeiro, pessoalmente."><i>8</i><b>Te</b><em>Te amo</em></button><button type="button" class="y-el" data-t="Pizzaria" data-d="A festa de 6 de agosto e os presentes."><i>9</i><b>Pz</b><em>Pizzaria</em></button><button type="button" class="y-el" data-t="Boliche" data-d="Julho. O &quot;esporte deles&quot;."><i>10</i><b>Bl</b><em>Boliche</em></button><button type="button" class="y-el" data-t="Termo" data-d="Block Blast, Termo e Contexto, sempre."><i>11</i><b>Tr</b><em>Termo</em></button><button type="button" class="y-el" data-t="Paraná" data-d="A piada de agosto."><i>12</i><b>Pj</b><em>Paraná</em></button><button type="button" class="y-el" data-t="Digno" data-d="21 de junho: &quot;Digno (Worthy)&quot;."><i>13</i><b>Dg</b><em>Digno</em></button><button type="button" class="y-el" data-t="Dono" data-d="19 de abril: &quot;Dono da Minha Afeição&quot;."><i>14</i><b>Dn</b><em>Dono</em></button><button type="button" class="y-el" data-t="Garra" data-d="A última tentativa que valeu."><i>15</i><b>Gr</b><em>Garra</em></button><button type="button" class="y-el" data-t="Volante" data-d="O meu pai deixou eu levar a Ana pra casa dirigindo (julho)."><i>16</i><b>Vl</b><em>Volante</em></button></div><div class="y-detail" id="yDet" aria-live="polite"><b>Toque num elemento.</b><span>Cada quadrinho guarda um momento real.</span></div>
+<h3 class="y-h3">Reações registradas</h3>
+<ol class="y-react">
+<li><b>24 mai</b><span>Livro + uns 30 minutos de espera + "GABRIEL" → <em>choro compartilhado</em></span></li>
+<li><b>7 jun</b><span>Igreja + ligação → <em>o primeiro "eu te amo" pessoalmente</em></span></li>
+<li><b>Fev</b><span>Máquina de garra + última tentativa → <em>Tom</em></span></li>
+<li><b>Jul</b><span>Boliche + Street Fighter + pneu furado → <em>uma noite de julho</em></span></li></ol>
+<div class="y-formula" id="yForm"><small>fórmula (fictícia)</small><p>Fé + amizade + tempo + companheirismo</p><p class="y-eq">=</p><p class="y-res">uma história que continua sendo construída.</p></div></div></section><section class="y-stage" data-i="13" data-id="deus" data-theme="night"><div class="y-wrap"><p class="y-kick">o centro</p><h2 class="y-h">No centro, Jesus Cristo</h2><p class="y-tag">Antes de qualquer capítulo, existe a ordem das coisas.</p>
+<div class="y-god"><p>Nada disso deveria ocupar o lugar de Deus. O centro é Jesus Cristo, e a nossa história só faz sentido se continuar girando em volta d'Ele.</p>
+<p>Eu não digo que Deus garantiu um futuro romântico pra gente. Eu não sei. O que eu sei é que eu quero esperar no tempo d'Ele.</p></div>
+<div class="y-verses">
+<blockquote><p>"Confie no Senhor de todo o seu coração e não se apoie em seu próprio entendimento; reconheça o Senhor em todos os seus caminhos, e ele endireitará as suas veredas."</p><cite>Provérbios 3:5-6 (NVI)</cite><small>Contexto: um conselho de sabedoria sobre confiar em Deus em vez de confiar só no que a gente entende.</small></blockquote>
+<blockquote><p>"Há um momento certo para tudo, um tempo para cada propósito debaixo do céu."</p><cite>Eclesiastes 3:1 (NVI)</cite><small>Contexto: o texto fala sobre as estações da vida. Eu leio aqui um convite a esperar.</small></blockquote>
+<blockquote><p>"Busquem, pois, em primeiro lugar o Reino de Deus e a sua justiça, e todas essas coisas lhes serão acrescentadas."</p><cite>Mateus 6:33 (NVI)</cite><small>Contexto: Jesus ensinando sobre as preocupações da vida. A ordem importa: primeiro o Reino.</small></blockquote></div>
+<p class="y-vintro">Uma lembrança que não precisa de legenda: um culto.</p>
+<figure class="y-vid land"><button type="button" class="y-play" data-src="fotos/y26/culto.mp4" data-poster="fotos/y26/culto.jpg" aria-label="Reproduzir vídeo: Um culto, em vídeo. O som é parte da lembrança."><img loading="lazy" src="fotos/y26/culto.jpg" alt=""><span class="y-ptri"></span></button><figcaption>Um culto, em vídeo. O som é parte da lembrança.</figcaption></figure></div></section><section class="y-stage" data-i="14" data-id="carta" data-theme="wine"><div class="y-wrap"><p class="y-kick">carta</p><h2 class="y-h">Ana,</h2>
+<div class="y-letter">
+<p>Eu poderia ter escrito esta carta como se fosse um final. Mas não é, e eu não quero que pareça.</p>
+<p>O ano começou com uma conversa que só terminou às 4h47. Passou por um gol que eu acredito que foi gol, por um ursinho numa última tentativa, por uma ponte em que eu cantava e você entrava na deixa. E teve um livro, e uns 30 minutos de espera, e uma resposta que começou com o meu nome.</p>
+<p>Teve o primeiro "eu te amo" pessoalmente, em junho. Teve um sábado de Madero e sorvete, um pneu furado, um placar de Street Fighter que eu virei, e uma tempestade que cancelou a feira no dia do seu aniversário.</p>
+<p>Eu sei de quem é o centro disso tudo. Não somos nós. Eu não vou dizer que sei o que vem pela frente, porque não sei. O que eu quero é esperar no tempo de Deus, com você por perto.</p>
+<p>Você dorme com o Tom e com o Dum até hoje. Pra mim, esse detalhe diz muito sobre o ano que a gente viveu.</p>
+<p class="y-quote">Ainda não chegamos ao final. E, sinceramente, é uma das partes que eu mais gosto nessa história: saber que ainda existem tantas páginas que a gente nem começou a escrever.</p>
+<p class="y-sign">Gabriel</p></div></div></section><section class="y-stage" data-i="15" data-id="fim" data-theme="black"><div class="y-wrap"><div class="y-credits"><p class="y-kick">fim do primeiro tempo</p><h2 class="y-title small">2026<span>Entre a Química e a Providência</span></h2>
+<div class="y-rule"></div>
+<dl><dt>Roteiro</dt><dd>os fatos</dd><dt>Elenco</dt><dd>Ana · Gabriel · Tom · Dum</dd><dt>Trilha</dt><dd>"Dono da Minha Afeição" · "Digno (Worthy)"</dd><dt>Direção</dt><dd>Deus, no centro</dd></dl>
+<p class="y-open">As próximas páginas ainda estão em branco.</p><button class="y-btn" type="button" onclick="closeY26()">voltar ao livro ✦</button></div></div></section></main>
+<footer class="y-nav"><button type="button" id="yPrev" aria-label="Anterior">‹</button><button type="button" id="yNext" aria-label="Próximo">›</button></footer>
+</div>
+<script id="y26-js">
+/* ═══════════ ESPECIAL 2026 — lógica ═══════════ */
+(function(){
+  'use strict';
+  var root=document.getElementById('y26'); if(!root) return;
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var META={"labels": ["Pôster", "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Agosto e Setembro", "Dezembro", "Incidentes", "Laboratório", "No centro", "Carta", "Créditos"], "themes": ["wine", "green", "green", "green", "green", "wine", "wine", "green", "green", "green", "green", "black", "black", "night", "wine", "black"]}, st=$$('.y-stage',root), cur=0;
+  var dots=$('#yDots'); st.forEach(function(){dots.appendChild(document.createElement('i'))});
+  function stopVideos(){ $$('video',root).forEach(function(v){ try{v.pause()}catch(e){} }); }
+  function show(i){
+    i=Math.max(0,Math.min(st.length-1,i)); stopVideos(); cur=i;
+    st.forEach(function(s,k){ s.classList.toggle('on',k===i); });
+    st[i].scrollTop=0;
+    root.setAttribute('data-theme',META.themes[i]);
+    $('#yLbl').textContent=META.labels[i];
+    $$('i',dots).forEach(function(d,k){ d.className=k===i?'c':(k<i?'d':''); });
+    $('#yPrev').disabled=i===0; $('#yNext').disabled=i===st.length-1;
+    var f=$('#yForm',st[i]); if(f){ f.classList.remove('on'); setTimeout(function(){ if(cur===i) f.classList.add('on'); },600); }
+  }
+  $('#yPrev').onclick=function(){show(cur-1)}; $('#yNext').onclick=function(){show(cur+1)};
+  $$('[data-next]',root).forEach(function(b){ b.onclick=function(){show(cur+1)}; });
+  /* vídeos: criados só no clique (sem autoplay, sem carregar antes) */
+  $$('.y-play',root).forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.classList.contains('live')) return;
+      stopVideos();
+      var v=document.createElement('video');
+      v.src=b.getAttribute('data-src'); v.poster=b.getAttribute('data-poster');
+      v.controls=true; v.playsInline=true; v.setAttribute('playsinline',''); v.preload='auto';
+      b.innerHTML=''; b.appendChild(v); b.classList.add('live');
+      var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    });
+  });
+  /* tabela periódica */
+  $$('.y-el',root).forEach(function(el){
+    el.addEventListener('click',function(){
+      $$('.y-el',root).forEach(function(x){x.classList.remove('sel')}); el.classList.add('sel');
+      var d=$('#yDet'); d.innerHTML=''; var b=document.createElement('b'); b.textContent=el.getAttribute('data-t');
+      var s=document.createElement('span'); s.textContent=el.getAttribute('data-d'); d.appendChild(b); d.appendChild(s);
+    });
+  });
+  window.openY26=function(){
+    root.classList.add('on'); root.setAttribute('aria-hidden','false'); document.body.classList.add('y26-open'); show(0);
+  };
+  window.closeY26=function(){
+    stopVideos(); root.classList.remove('on'); root.setAttribute('aria-hidden','true'); document.body.classList.remove('y26-open');
+  };
+  document.addEventListener('keydown',function(e){
+    if(!root.classList.contains('on')) return;
+    if(e.key==='Escape') closeY26();
+    else if(e.key==='ArrowRight') show(cur+1);
+    else if(e.key==='ArrowLeft') show(cur-1);
+  });
+  var tx=0,ty=0;
+  root.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  root.addEventListener('touchend',function(e){
+    if(e.target.closest&&e.target.closest('video')) return;
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2) show(cur+(dx<0?1:-1));
+  },{passive:true});
+})();
+
+</script>
+<!-- /y26-end -->
 </body>
 
 </html>
